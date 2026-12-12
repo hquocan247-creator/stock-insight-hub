@@ -162,6 +162,10 @@ section{margin:14px 0}
 .pfr .sp{flex:1}
 .pfr .sc{font-weight:700;font-size:17px;min-width:30px;text-align:right}
 .pfr .meta{font-size:13px;color:var(--tx2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.pfr .det{font-size:13px;color:#cfd5e0;margin-top:4px;display:grid;gap:3px}
+.why{background:#0f141c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 6px}
+.why ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:#d9dde6}
+.why li{margin:4px 0}
 .blur{filter:blur(4px);user-select:none;color:var(--tx)}
 .mini{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px}
 .locks{list-style:none;margin:0 0 14px;padding:0}
@@ -336,6 +340,26 @@ function pfMsg(P, focus) {
   const lines = P.rows.map(x => `- ${x.code}${x.cost ? ' giá ' + nf(x.cost, x.cost < 1000 ? 2 : 0) : ''}${P.rows.length > 1 ? ', ' + Math.round(x.w) + '%' : ''}`);
   return `Chào An, danh mục của mình:\n${lines.join('\n')}\nTrang Stock Insight Hub chấm ${n0(P.total)}/100. Xử lý thế nào với cổ phiếu ${focus} vậy An?`;
 }
+// Phần mở cho khách: vì sao danh mục ra điểm này (chỉ dùng số đã hiện trên trang)
+function pfWhy(P) {
+  const sc = P.rows.filter(x => x.score != null), out = [];
+  if (!sc.length) return '';
+  if (sc.length >= 2) {
+    const o = sc.slice().sort((a, b) => b.score - a.score), hi = o[0], lo = o[o.length - 1];
+    out.push(`Mã mạnh nhất là ${esc(hi.code)} (${n0(hi.score)} điểm), yếu nhất là ${esc(lo.code)} (${n0(lo.score)} điểm).`);
+  } else out.push(`${esc(sc[0].code)} được ${n0(sc[0].score)} điểm, mức ${GRADE[sc[0].grade][0].toLowerCase()}.`);
+  const wd = P.rows.filter(x => x.grade !== 'na'), wData = wd.reduce((a, x) => a + x.w, 0), ww = wd.filter(x => x.warn);
+  if (ww.length && wData) out.push(`${Math.round(ww.reduce((a, x) => a + x.w, 0) / wData * 100)}% tỷ trọng đang có cảnh báo hoặc đánh giá tiêu cực (${ww.map(x => esc(x.code)).join(', ')}).`);
+  const dn = sc.filter(x => x.s.trend === 'giam');
+  if (dn.length) out.push(`${dn.length}/${sc.length} mã đang trong xu hướng giảm${dn.length < sc.length ? ': ' + dn.map(x => esc(x.code)).join(', ') : ''}.`);
+  if (D.market.regime === 'down') out.push('VN-Index đang trong nhịp giảm, rủi ro chung của thị trường cao hơn bình thường.');
+  const big = P.rows.filter(x => x.w > 40).sort((a, b) => b.w - a.w)[0];
+  if (big) out.push(`${esc(big.code)} chiếm ${Math.round(big.w)}% danh mục, quá mức 40%, riêng mã này giảm là cả danh mục bị ảnh hưởng.`);
+  const gw = {}; P.rows.filter(x => x.s).forEach(x => gw[x.s.group] = (gw[x.s.group] || 0) + x.w);
+  const g = Object.entries(gw).sort((a, b) => b[1] - a[1])[0];
+  if (g && g[1] >= 60 && P.rows.length >= 2 && g[0] !== 'Khác') out.push(`${Math.round(g[1])}% vốn dồn vào nhóm ${esc(g[0])}, các mã cùng ngành thường lên xuống cùng nhau.`);
+  return `<div class="why"><div class="pfk">Vì sao danh mục được ${n0(P.total)} điểm</div><ul>${out.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+}
 function pfResult() {
   const P = pfCalc();
   if (!P.rows.length) return '';
@@ -353,23 +377,32 @@ function pfResult() {
       <div><div class="pfk">Sức mạnh cổ phiếu</div><div class="v num">${n0(P.strength)}/100</div><div class="small" style="color:${scColor(P.strength)}">${scLabel(P.strength)}</div></div>
       <div><div class="pfk">Rủi ro danh mục</div><div class="v num">${n0(P.risk)}/100</div><div class="small" style="color:${rkColor(P.risk)}">${rkLabel(P.risk)}</div></div>
     </div>
+    ${pfWhy(P)}
     ${rows.map(x => {
       const g = GRADE[x.grade], meta = [];
+      let detail = '';
       if (!x.s) meta.push(`Mã ngoài VN30, trang chưa chấm tự động <a class="btn mini js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(x.code)}">Xử lý thế nào với ${esc(x.code)}?</a>`);
       else {
+        const s = x.s, t = TREND[s.trend] || TREND.di_ngang;
         meta.push(`<span style="color:${g[1]}">${g[0]}</span>`);
-        if (x.tech) meta.push('<span class="ref">⚠️ Có cảnh báo kỹ thuật</span>');
-        if (x.pnl != null && x.pnl <= -7) meta.push('<span class="dn">Đang lỗ từ 7% trở lên</span>');
-        if (!x.cost) meta.push('chưa nhập giá mua');
-        meta.push('<span>🔒 Hướng xử lý: <span class="blur" aria-hidden="true">giữ tiếp, theo dõi mốc 00,0</span></span>');
+        meta.push(`<span><i class="dot" style="background:${t[1]}"></i> Xu hướng ${t[0].toLowerCase()}</span>`);
+        if (s.rsi14 != null) meta.push(`<span>RSI ${nf(s.rsi14, 0)}, ${s.rsi14 > 70 ? 'vùng nóng' : s.rsi14 < 30 ? 'vùng quá bán' : 'trung tính'}</span>`);
+        if (!x.cost) meta.push('<span>chưa nhập giá mua</span>');
+        const why = (s.hub && s.hub.why) || [], L = [];
+        why.forEach(w => L.push(`<div class="ref">⚠️ ${esc(w.charAt(0).toUpperCase() + w.slice(1))}</div>`));
+        if (x.pnl != null && x.pnl <= -7) L.push(`<div class="dn">Đang lỗ ${nf(-x.pnl, 1)}% so với giá mua</div>`);
+        const sp = (s.supports || [])[0], rs = (s.resistances || [])[0];
+        if (sp != null || rs != null) L.push(`<div class="num">${sp != null ? `Hỗ trợ gần ${nf(sp)} (${pctTxt((sp / s.price - 1) * 100)})` : ''}${sp != null && rs != null ? ' · ' : ''}${rs != null ? `Kháng cự gần ${nf(rs)} (${pctTxt((rs / s.price - 1) * 100)})` : ''}</div>`);
+        L.push('<div>🔒 Hướng xử lý: <span class="blur" aria-hidden="true">giữ tiếp, theo dõi mốc 00,0</span></div>');
+        detail = `<div class="det">${L.join('')}</div>`;
       }
       return `<div class="pfr"><div class="l1"><b>${esc(x.code)}</b><span class="small muted num">${Math.round(x.w)}%</span><span class="sp"></span>
         <span class="num small" style="color:${x.pnl == null ? 'var(--tx2)' : x.pnl >= 0 ? 'var(--up)' : 'var(--dn)'}">${x.pnl == null ? '–' : pctTxt(x.pnl)}</span><span class="sc num" style="color:${g[1]}">${n0(x.score)}</span></div>
-        ${x.s ? bar(x.score, g[1]) : ''}<div class="meta">${meta.join('')}</div></div>`;
+        ${x.s ? bar(x.score, g[1]) : ''}<div class="meta">${meta.join('')}</div>${detail}</div>`;
     }).join('')}
     <div class="hook" style="margin-top:16px">
       <h3>${nWarn ? `Danh mục có ${nWarn} mã đang có cảnh báo. Bạn đã có kế hoạch cho ${esc(focus)} chưa?` : P.total != null && P.total >= 60 ? 'Danh mục đang khỏe. Giữ đến lúc nào thì chốt?' : 'Điểm chưa cao. Mã nào giữ, mã nào cần xử lý trước?'}</h3>
-      <ul class="locks"><li>🔒 Mã nào giữ tiếp, mã nào cần xử lý trước</li><li>🔒 Mốc giá theo dõi và mốc cắt lỗ cho từng mã</li><li>🔒 Tỷ trọng hợp với số vốn và khẩu vị của bạn</li></ul>
+      <ul class="locks"><li>🔒 Mã nào giữ tiếp, mã nào cần xử lý trước</li><li>🔒 Mốc cắt lỗ, chốt lời theo đúng giá mua của bạn</li><li>🔒 Tỷ trọng hợp với số vốn và khẩu vị của bạn</li></ul>
       <div class="acts"><a class="btn gold js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(focus)}" data-msg="${esc(pfMsg(P, focus))}">Xử lý thế nào với cổ phiếu ${esc(focus)}?</a></div>
       <p class="small muted" style="margin:10px 0 0">Bấm nút là danh mục của bạn được copy sẵn, mở Zalo dán vào gửi An.</p>
     </div>
@@ -595,7 +628,7 @@ function renderStock(code) {
     ${s.hub && s.hub.sc != null ? `<section class="card"><div class="sscore">
       <div><div class="pfk">Điểm theo bộ tiêu chí của An</div>
         <div class="pfbig num" style="color:${GRADE[s.hub.g][1]}">${n0(s.hub.sc)} <small>/100 · ${GRADE[s.hub.g][0]}</small></div>
-        ${s.hub.w ? '<div class="small ref">⚠️ Đang có cảnh báo kỹ thuật</div>' : ''}</div>
+        ${(s.hub.why || []).map(w => `<div class="small ref">⚠️ ${esc(w.charAt(0).toUpperCase() + w.slice(1))}</div>`).join('')}</div>
       <button class="btn" id="addPf">${pfRows.some(r => r.c.trim().toUpperCase() === s.code) ? 'Xem danh mục của bạn' : '+ Thêm vào danh mục chấm điểm'}</button>
     </div>${bar(s.hub.sc, GRADE[s.hub.g][1])}</section>` : ''}
 
