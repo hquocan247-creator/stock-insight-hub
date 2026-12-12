@@ -44,6 +44,7 @@ header.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
 .btn:hover{border-color:#2c3546}
 .btn.gold{background:var(--acc);border-color:var(--acc);color:#111}
 .btn.gold:hover{filter:brightness(1.06)}
+#topZalo{white-space:nowrap;padding:0 12px;font-size:13.5px}
 .btn:focus-visible,.chip:focus-visible,th button:focus-visible,tr.row:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* cards */
@@ -137,6 +138,35 @@ section{margin:14px 0}
 .hook p{margin:0 0 14px;color:#d9dde6}
 .hook .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hook .tel{font-size:14px;color:var(--tx2)}
+/* chấm điểm danh mục */
+.pf .lead{margin:-4px 0 12px;color:var(--tx2);font-size:14px}
+.pfin{display:grid;grid-template-columns:1.1fr 1fr .8fr 44px;gap:8px;align-items:center}
+.pfin .h{font-size:12.5px;color:var(--tx2)}
+.pfin input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0f141c;color:var(--tx);padding:0 10px;font:inherit;font-size:16px}
+.pfin input.code{text-transform:uppercase;font-weight:600}
+.pfin .x{min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--tx2)}
+.pfacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pfres{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.pfhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pfk{font-size:13px;color:var(--tx2)}
+.pfbig{font-size:40px;font-weight:700;line-height:1.1}
+.pfbig small{font-size:16px;color:var(--tx2);font-weight:500}
+.pfbar{height:8px;border-radius:5px;background:#0f141c;overflow:hidden;margin:8px 0}
+.pfbar i{display:block;height:100%;border-radius:5px}
+.pfsub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pfsub>div{background:#0f141c;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pfsub .v{font-size:19px;font-weight:700}
+.pfr{padding:10px 0;border-bottom:1px solid var(--line)}
+.pfr .l1{display:flex;align-items:baseline;gap:10px}
+.pfr .l1 b{font-size:16px}
+.pfr .sp{flex:1}
+.pfr .sc{font-weight:700;font-size:17px;min-width:30px;text-align:right}
+.pfr .meta{font-size:13px;color:var(--tx2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.blur{filter:blur(4px);user-select:none;color:var(--tx)}
+.mini{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px}
+.locks{list-style:none;margin:0 0 14px;padding:0}
+.locks li{margin:6px 0;color:#d9dde6}
+.sscore{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .disc{font-size:13px;color:var(--tx2);border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
 footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 30px;font-size:13px;color:var(--tx2)}
 footer p{margin:4px 0}
@@ -157,6 +187,8 @@ footer p{margin:4px 0}
   .tbl td,.tbl th button{padding-left:5px;padding-right:5px}
   .tbl .nm2{max-width:118px}
   .trend{gap:5px}
+  .pfin{grid-template-columns:1fr 1fr .75fr 40px;gap:6px}
+  .pfin input{padding:0 8px}
 }
 @media (max-width:380px){
   .brand span{display:none}
@@ -170,7 +202,7 @@ footer p{margin:4px 0}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><b>Stock Insight Hub</b><span>Hồ Quốc An</span></a>
-  <a class="btn gold js-zalo" href="https://zalo.me/0708581794" target="_blank" rel="noopener" data-code="">Nhắn An</a>
+  <a class="btn gold js-zalo" id="topZalo" href="https://zalo.me/0708581794" target="_blank" rel="noopener" data-code="">Hỏi cách xử lý</a>
 </div></header>
 
 <main class="wrap" id="app">
@@ -238,10 +270,135 @@ function recentAdd(code) { try { const r = recentGet().filter(c => c !== code); 
 document.addEventListener('click', e => {
   const z = e.target.closest('.js-zalo'); if (!z) return;
   const code = z.dataset.code;
-  const msg = code ? `Chào An, mình muốn hỏi về mã ${code}` : 'Chào An, mình muốn hỏi về cổ phiếu';
+  const msg = z.dataset.msg || (code ? `Chào An, mình đang có cổ phiếu ${code}, xử lý thế nào với mã này vậy An?` : 'Chào An, mình đang có cổ phiếu cần hỏi cách xử lý.');
   const ok = copyText(msg);
-  toast(ok ? 'Đã copy câu hỏi, dán vào Zalo nhé' : 'Mở Zalo để nhắn An nhé');
+  toast(ok ? 'Đã copy câu hỏi, mở Zalo dán vào là xong' : 'Mở Zalo để nhắn An nhé');
 });
+
+/* ---------- chấm điểm danh mục ----------
+   Điểm từng mã (hub.sc), mức màu (hub.g), cờ cảnh báo kỹ thuật (hub.w) do máy An tính sẵn mỗi sáng.
+   Phần dưới chỉ ghép theo tỷ trọng, giống thẻ điểm danh mục trong công cụ của An. */
+const GRADE = { pos: ['Tích cực', 'var(--up)'], mid: ['Trung tính', '#F39C3D'], neg: ['Tiêu cực', 'var(--dn)'], na: ['Chưa chấm', 'var(--tx2)'] };
+const scColor = v => v == null ? 'var(--tx2)' : v >= 60 ? 'var(--up)' : v >= 50 ? 'var(--ref)' : 'var(--dn)';
+const scLabel = v => v == null ? 'Chưa đủ dữ liệu' : v >= 60 ? 'Tốt' : v >= 50 ? 'Trung bình' : 'Yếu';
+const rkColor = v => v == null ? 'var(--tx2)' : v < 30 ? 'var(--up)' : v <= 60 ? 'var(--ref)' : 'var(--dn)';
+const rkLabel = v => v == null ? 'Chưa đủ dữ liệu' : v < 30 ? 'Thấp' : v <= 60 ? 'Cần theo dõi' : 'Cao';
+function pfLoad() { try { const r = JSON.parse(localStorage.getItem('sih_pf') || '[]'); return Array.isArray(r) ? r.filter(x => x && typeof x === 'object').slice(0, 20).map(x => ({ c: String(x.c || ''), p: String(x.p || ''), w: String(x.w || '') })) : []; } catch (e) { return []; } }
+let pfRows = pfLoad();
+function pfSave() { try { localStorage.setItem('sih_pf', JSON.stringify(pfRows)); } catch (e) {} }
+// "27.500" -> 27500 · "27,5" -> 27.5 · "27.5" -> 27.5
+function numIn(v) {
+  let t = String(v == null ? '' : v).trim().replace(/\s/g, ''); if (!t) return null;
+  t = t.replace(/\.(?=\d{3}(?!\d))/g, '').replace(',', '.');
+  const x = parseFloat(t); return isFinite(x) && x > 0 ? x : null;
+}
+function pfCalc() {
+  const regime = D.market.regime;
+  const rows = pfRows.filter(r => r.c.trim()).map(r => {
+    const code = r.c.trim().toUpperCase(), s = D.stocks.find(x => x.code === code) || null;
+    const price = s ? s.price : null;
+    let cost = numIn(r.p); if (cost != null && price != null && price < 1000 && cost >= 1000) cost = cost / 1000;   // gõ 27500 hay 27,5 đều được
+    const pnl = price != null && cost ? (price / cost - 1) * 100 : null;
+    const h = s && s.hub ? s.hub : null;
+    const score = h ? h.sc : null, grade = h && h.sc != null ? h.g : 'na';
+    const warn = !!(h && h.w) || (pnl != null && pnl <= -7) || grade === 'neg';
+    return { code, s, price, cost, pnl, score, grade, warn, tech: !!(h && h.w), wIn: numIn(r.w) };
+  });
+  const given = rows.filter(x => x.wIn != null), sumGiven = given.reduce((a, x) => a + x.wIn, 0), nMiss = rows.length - given.length;
+  const rem = 100 - sumGiven, each = nMiss ? (rem > 0 ? rem / nMiss : 100 / rows.length) : 0;
+  rows.forEach(x => { x.w = x.wIn != null ? x.wIn : (given.length ? each : 100 / rows.length); });
+  const tot = rows.reduce((a, x) => a + x.w, 0) || 1; rows.forEach(x => { x.w = x.w / tot * 100; });
+  const wavg = f => { const L = rows.filter(x => f(x) != null); const w = L.reduce((a, x) => a + x.w, 0); return w ? L.reduce((a, x) => a + f(x) * x.w, 0) / w : null; };
+  const strength = wavg(x => x.score), pnl = wavg(x => x.pnl);
+  const withData = rows.filter(x => x.grade !== 'na'), wData = withData.reduce((a, x) => a + x.w, 0);
+  let risk = null;
+  if (wData > 0) {
+    risk = withData.filter(x => x.warn).reduce((a, x) => a + x.w, 0) / wData * 100;
+    if (regime === 'down') risk += 20;
+    if (rows.some(x => x.w > 40)) risk += 10;
+    risk = Math.min(100, risk);
+  }
+  const total = strength != null && risk != null ? 0.7 * strength + 0.3 * (100 - risk) : null;
+  return { rows, strength, risk, pnl, total };
+}
+const bar = (v, c) => `<div class="pfbar"><i style="width:${v == null ? 0 : Math.max(2, Math.min(100, v)).toFixed(0)}%;background:${c}"></i></div>`;
+const n0 = v => v == null ? '–' : Math.round(v);
+function pfInputs() {
+  if (!pfRows.length) pfRows = [{ c: '', p: '', w: '' }, { c: '', p: '', w: '' }, { c: '', p: '', w: '' }];
+  return `<div class="pfin"><span class="h">Mã</span><span class="h">Giá mua</span><span class="h">Tỷ trọng %</span><span></span>
+    ${pfRows.map((r, i) => `<input class="code" data-i="${i}" data-f="c" value="${esc(r.c)}" placeholder="FPT" list="vn30list" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Mã dòng ${i + 1}">
+      <input data-i="${i}" data-f="p" value="${esc(r.p)}" placeholder="vd 95,5" inputmode="decimal" aria-label="Giá mua dòng ${i + 1}">
+      <input data-i="${i}" data-f="w" value="${esc(r.w)}" placeholder="chia đều" inputmode="decimal" aria-label="Tỷ trọng dòng ${i + 1}">
+      <button class="x" data-del="${i}" aria-label="Xoá dòng ${i + 1}">✕</button>`).join('')}</div>
+    <datalist id="vn30list">${D.stocks.map(s => `<option value="${esc(s.code)}">${esc(s.name)}</option>`).join('')}</datalist>`;
+}
+function pfMsg(P, focus) {
+  const lines = P.rows.map(x => `- ${x.code}${x.cost ? ' giá ' + nf(x.cost, x.cost < 1000 ? 2 : 0) : ''}${P.rows.length > 1 ? ', ' + Math.round(x.w) + '%' : ''}`);
+  return `Chào An, danh mục của mình:\n${lines.join('\n')}\nTrang Stock Insight Hub chấm ${n0(P.total)}/100. Xử lý thế nào với cổ phiếu ${focus} vậy An?`;
+}
+function pfResult() {
+  const P = pfCalc();
+  if (!P.rows.length) return '';
+  const rows = P.rows.slice().sort((a, b) => b.w - a.w || (b.score || 0) - (a.score || 0));
+  const nWarn = P.rows.filter(x => x.warn && x.grade !== 'na').length;
+  // Mã nên hỏi trước: có cảnh báo và tỷ trọng lớn nhất, không có thì mã điểm thấp nhất
+  const focusRow = P.rows.filter(x => x.warn && x.grade !== 'na').sort((a, b) => b.w - a.w)[0]
+    || P.rows.filter(x => x.score != null).sort((a, b) => a.score - b.score)[0] || P.rows[0];
+  const focus = focusRow.code;
+  return `<div class="pfres">
+    <div class="pfhead"><div><div class="pfk">Điểm danh mục</div><div class="pfbig num" style="color:${scColor(P.total)}">${n0(P.total)} <small>/100</small></div></div>
+      <div style="text-align:right"><div class="pfk">Lãi/lỗ tạm tính</div><div class="num" style="font-size:20px;font-weight:700;color:${P.pnl == null ? 'var(--tx2)' : P.pnl >= 0 ? 'var(--up)' : 'var(--dn)'}">${P.pnl == null ? '–' : pctTxt(P.pnl)}</div></div></div>
+    ${bar(P.total, scColor(P.total))}
+    <div class="pfsub">
+      <div><div class="pfk">Sức mạnh cổ phiếu</div><div class="v num">${n0(P.strength)}/100</div><div class="small" style="color:${scColor(P.strength)}">${scLabel(P.strength)}</div></div>
+      <div><div class="pfk">Rủi ro danh mục</div><div class="v num">${n0(P.risk)}/100</div><div class="small" style="color:${rkColor(P.risk)}">${rkLabel(P.risk)}</div></div>
+    </div>
+    ${rows.map(x => {
+      const g = GRADE[x.grade], meta = [];
+      if (!x.s) meta.push(`Mã ngoài VN30, trang chưa chấm tự động <a class="btn mini js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(x.code)}">Xử lý thế nào với ${esc(x.code)}?</a>`);
+      else {
+        meta.push(`<span style="color:${g[1]}">${g[0]}</span>`);
+        if (x.tech) meta.push('<span class="ref">⚠️ Có cảnh báo kỹ thuật</span>');
+        if (x.pnl != null && x.pnl <= -7) meta.push('<span class="dn">Đang lỗ từ 7% trở lên</span>');
+        if (!x.cost) meta.push('chưa nhập giá mua');
+        meta.push('<span>🔒 Hướng xử lý: <span class="blur" aria-hidden="true">giữ tiếp, theo dõi mốc 00,0</span></span>');
+      }
+      return `<div class="pfr"><div class="l1"><b>${esc(x.code)}</b><span class="small muted num">${Math.round(x.w)}%</span><span class="sp"></span>
+        <span class="num small" style="color:${x.pnl == null ? 'var(--tx2)' : x.pnl >= 0 ? 'var(--up)' : 'var(--dn)'}">${x.pnl == null ? '–' : pctTxt(x.pnl)}</span><span class="sc num" style="color:${g[1]}">${n0(x.score)}</span></div>
+        ${x.s ? bar(x.score, g[1]) : ''}<div class="meta">${meta.join('')}</div></div>`;
+    }).join('')}
+    <div class="hook" style="margin-top:16px">
+      <h3>${nWarn ? `Danh mục có ${nWarn} mã đang có cảnh báo. Bạn đã có kế hoạch cho ${esc(focus)} chưa?` : P.total != null && P.total >= 60 ? 'Danh mục đang khỏe. Giữ đến lúc nào thì chốt?' : 'Điểm chưa cao. Mã nào giữ, mã nào cần xử lý trước?'}</h3>
+      <ul class="locks"><li>🔒 Mã nào giữ tiếp, mã nào cần xử lý trước</li><li>🔒 Mốc giá theo dõi và mốc cắt lỗ cho từng mã</li><li>🔒 Tỷ trọng hợp với số vốn và khẩu vị của bạn</li></ul>
+      <div class="acts"><a class="btn gold js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(focus)}" data-msg="${esc(pfMsg(P, focus))}">Xử lý thế nào với cổ phiếu ${esc(focus)}?</a></div>
+      <p class="small muted" style="margin:10px 0 0">Bấm nút là danh mục của bạn được copy sẵn, mở Zalo dán vào gửi An.</p>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">Danh mục được lưu trên máy của bạn. Điểm tự cập nhật 8h sáng mỗi ngày giao dịch, sáng mai mở lại trang là có điểm mới.</p>
+    <details class="small muted" style="margin-top:8px"><summary>Cách tính điểm</summary>
+      <p style="margin:6px 0 0">Điểm từng mã (0–100) tổng hợp từ bộ tiêu chí kỹ thuật An dùng hằng ngày, theo giá đóng cửa phiên ${esc(dmy(D.lastSession))}. Điểm danh mục kết hợp sức mạnh các mã theo tỷ trọng với mức rủi ro: mã có cảnh báo kỹ thuật hoặc đang lỗ từ 7%, VN-Index đang giảm, một mã chiếm quá 40% danh mục. Đây là cách tổng hợp cho dễ nhìn, không nói trước giá sẽ lên hay xuống. Lãi/lỗ tính theo giá thô, chưa trừ phí.</p></details>
+  </div>`;
+}
+function renderPf(show) {
+  const box = $('#pf'); if (!box) return;
+  if (!D.stocks.some(s => s.hub && s.hub.sc != null)) { box.innerHTML = '<h2>Chấm điểm danh mục của bạn</h2><p class="muted" style="margin:0">Ô chấm điểm đang cập nhật, bạn quay lại sau ít phút nhé.</p>'; return; }
+  const has = pfRows.some(r => r.c.trim());
+  box.innerHTML = `<h2>Chấm điểm danh mục của bạn</h2>
+    <p class="lead">Nhập mã, giá mua và tỷ trọng (bỏ trống thì chia đều). Trang chấm bằng cùng bộ tiêu chí An dùng hằng ngày.</p>
+    ${pfInputs()}
+    <div class="pfacts"><button class="btn" id="pfAdd">+ Thêm mã</button><button class="btn gold" id="pfGo">Chấm điểm</button></div>
+    <div id="pfOut">${show && has ? pfResult() : ''}</div>`;
+  box.querySelectorAll('input[data-f]').forEach(el => el.addEventListener('input', () => {
+    const r = pfRows[+el.dataset.i]; if (!r) return;
+    r[el.dataset.f] = el.dataset.f === 'c' ? el.value.toUpperCase() : el.value; pfSave();
+  }));
+  box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { pfRows.splice(+b.dataset.del, 1); pfSave(); renderPf(true); }));
+  $('#pfAdd').addEventListener('click', () => { pfRows.push({ c: '', p: '', w: '' }); pfSave(); renderPf(false); const ins = box.querySelectorAll('input.code'); ins[ins.length - 1].focus(); });
+  $('#pfGo').addEventListener('click', () => {
+    pfRows = pfRows.map(r => ({ c: r.c.trim().toUpperCase(), p: r.p.trim(), w: r.w.trim() })); pfSave();
+    if (!pfRows.some(r => r.c)) { toast('Bạn nhập ít nhất 1 mã nhé'); return; }
+    renderPf(true); const o = $('#pfOut .pfres'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
 
 /* ---------- sparkline ---------- */
 function spark(arr, up) {
@@ -274,6 +431,7 @@ function renderHome() {
       <p class="summary">${esc(m.summary)}</p>
       <div class="stamp">Cập nhật ${esc(vnTime(D.generatedAt))} · dữ liệu phiên ${esc(dmy(D.lastSession))}</div>
     </section>
+    <section class="card pf" id="pf"></section>
     <section>
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -292,6 +450,7 @@ function renderHome() {
       <p class="small muted">Giá đơn vị nghìn đồng. KL: khối lượng khớp phiên gần nhất. Bấm vào một mã để xem chi tiết.</p>
     </section>`;
   renderRows();
+  renderPf(true);
   const q = $('#q');
   q.addEventListener('input', () => { state.q = q.value; renderRows(); renderSugg(); });
   q.addEventListener('keydown', e => {
@@ -433,11 +592,18 @@ function renderStock(code) {
       <ul class="risks">${s.notes.risks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     </section>
 
+    ${s.hub && s.hub.sc != null ? `<section class="card"><div class="sscore">
+      <div><div class="pfk">Điểm theo bộ tiêu chí của An</div>
+        <div class="pfbig num" style="color:${GRADE[s.hub.g][1]}">${n0(s.hub.sc)} <small>/100 · ${GRADE[s.hub.g][0]}</small></div>
+        ${s.hub.w ? '<div class="small ref">⚠️ Đang có cảnh báo kỹ thuật</div>' : ''}</div>
+      <button class="btn" id="addPf">${pfRows.some(r => r.c.trim().toUpperCase() === s.code) ? 'Xem danh mục của bạn' : '+ Thêm vào danh mục chấm điểm'}</button>
+    </div>${bar(s.hub.sc, GRADE[s.hub.g][1])}</section>` : ''}
+
     <section class="hook">
-      <h3>Muốn biết mã ${esc(s.code)} nên vào lúc nào, mua bao nhiêu cho phù hợp với vốn của bạn?</h3>
-      <p>Vùng mua chi tiết, tỷ trọng và điểm cắt lỗ cho danh mục riêng → nhắn trực tiếp An.</p>
+      <h3>Đang cầm ${esc(s.code)} hay định giải ngân thêm?</h3>
+      <p>Mốc giá theo dõi, tỷ trọng và điểm cắt lỗ hợp với vốn của bạn → An xem giúp qua Zalo.</p>
       <div class="acts">
-        <a class="btn gold js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(s.code)}">Nhắn An qua Zalo</a>
+        <a class="btn gold js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(s.code)}">Xử lý thế nào với cổ phiếu ${esc(s.code)}?</a>
         <a class="btn" href="tel:${PHONE}">Gọi ${PHONE_TXT}</a>
         <span class="tel num">Zalo / điện thoại: ${PHONE_TXT}</span>
       </div>
@@ -445,6 +611,11 @@ function renderStock(code) {
 
     <section><button class="btn" id="copyLink">Copy link mã này</button></section>
     <p class="disc">${DISC}</p>`;
+  const ap = $('#addPf');
+  if (ap) ap.addEventListener('click', () => {
+    if (!pfRows.some(r => r.c.trim().toUpperCase() === s.code)) { pfRows = pfRows.filter(r => r.c.trim() || r.p.trim()); pfRows.push({ c: s.code, p: '', w: '' }); pfSave(); }
+    location.hash = 'danh-muc';
+  });
   $('#copyLink').addEventListener('click', () => toast(copyText(url) ? 'Đã copy link ' + s.code : 'Không copy được, bạn giữ lâu vào thanh địa chỉ để copy nhé'));
   $('#stock').querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
     state.range = +b.dataset.n;
@@ -486,11 +657,19 @@ function drawChart(s) {
 /* ---------- điều hướng ---------- */
 function route() {
   if (!D) return;
-  const code = decodeURIComponent(location.hash.replace(/^#/, '')).trim().toUpperCase();
-  const home = !code;
+  let code = decodeURIComponent(location.hash.replace(/^#/, '')).trim().toUpperCase();
+  const toPf = code === 'DANH-MUC'; if (toPf) code = '';
+  const home = !code, top = $('#topZalo');
   $('#home').hidden = !home; $('#stock').hidden = home;
-  if (home) { document.title = 'Stock Insight Hub – Phân tích VN30 mỗi sáng'; if (chart) { try { chart.remove(); } catch (e) {} chart = null; } renderHome(); $('.js-zalo').dataset.code = ''; }
-  else { renderStock(code); $('header .js-zalo').dataset.code = code; window.scrollTo(0, 0); }
+  if (home) {
+    document.title = 'Stock Insight Hub – Phân tích VN30 mỗi sáng'; if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
+    renderHome(); top.dataset.code = ''; top.textContent = 'Hỏi cách xử lý';
+    if (toPf) {
+      const pf = $('#pf'); pf.scrollIntoView({ block: 'start' });
+      const empty = [...pf.querySelectorAll('input[data-f="p"]')].reverse().find(el => !el.value); if (empty) empty.focus({ preventScroll: true });
+    }
+  }
+  else { renderStock(code); top.dataset.code = code; top.textContent = `Xử lý ${code} thế nào?`; window.scrollTo(0, 0); }
 }
 window.addEventListener('hashchange', route);
 
