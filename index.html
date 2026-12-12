@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stock Insight Hub – Phân tích VN30 mỗi sáng</title>
-<meta name="description" content="Tổng quan VN30 cập nhật mỗi sáng: xu hướng giá, chỉ báo cơ bản, sức khỏe tài chính và rủi ro cần để ý của từng mã.">
+<title>Stock Insight Hub – Phân tích cổ phiếu VN-Index mỗi sáng</title>
+<meta name="description" content="Tổng quan hơn 100 cổ phiếu VN-Index cập nhật mỗi sáng: xu hướng giá, chỉ báo cơ bản, sức khỏe tài chính và rủi ro cần để ý của từng mã.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stock Insight Hub – Phân tích VN30 mỗi sáng">
-<meta property="og:description" content="Xu hướng giá, chỉ số tài chính và rủi ro cần để ý của 30 mã VN30, tự cập nhật 8h sáng các ngày giao dịch. Hồ Quốc An.">
+<meta property="og:title" content="Stock Insight Hub – Phân tích cổ phiếu VN-Index mỗi sáng">
+<meta property="og:description" content="Xu hướng giá, chỉ số tài chính và rủi ro cần để ý của hơn 100 cổ phiếu VN-Index, tự cập nhật 8h sáng các ngày giao dịch. Hồ Quốc An.">
 <meta property="og:url" content="https://hquocan247-creator.github.io/stock-insight-hub/">
 <meta property="og:image" content="https://hquocan247-creator.github.io/stock-insight-hub/og.png">
 <meta property="og:image:width" content="1200">
@@ -236,7 +236,8 @@ footer p{margin:4px 0}
 'use strict';
 const PHONE = '0708581794', PHONE_TXT = '0708 581 794', ZALO = 'https://zalo.me/' + PHONE;
 const DISC = 'Thông tin chỉ mang tính tham khảo, không phải khuyến nghị mua bán. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.';
-const GROUPS = ['Tất cả', 'Ngân hàng', 'BĐS', 'Thép', 'Bán lẻ', 'Tiêu dùng', 'Công nghệ', 'Dầu khí', 'Chứng khoán', 'Khác'];
+const GROUPS = ['Tất cả', 'VN30', 'Ngân hàng', 'Chứng khoán', 'BĐS', 'KCN', 'Xây dựng', 'Thép', 'Dầu khí', 'Điện', 'Hóa chất', 'Bán lẻ', 'Tiêu dùng', 'Thủy sản', 'Vận tải', 'Công nghệ', 'Bảo hiểm', 'Khác'];
+const inGroup = (s, g) => g === 'Tất cả' || (g === 'VN30' ? s.vn30 : s.group === g);
 const TREND = { tang: ['Tăng', 'var(--up)'], giam: ['Giảm', 'var(--dn)'], di_ngang: ['Đi ngang', 'var(--ref)'] };
 let D = null, chart = null, state = { group: 'Tất cả', q: '', sort: 'code', dir: 1, range: 120 };
 
@@ -381,7 +382,7 @@ function pfResult() {
     ${rows.map(x => {
       const g = GRADE[x.grade], meta = [];
       let detail = '';
-      if (!x.s) meta.push(`Mã ngoài VN30, trang chưa chấm tự động <a class="btn mini js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(x.code)}">Xử lý thế nào với ${esc(x.code)}?</a>`);
+      if (!x.s) meta.push(`Mã này chưa có trên trang, chưa chấm tự động <a class="btn mini js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(x.code)}">Xử lý thế nào với ${esc(x.code)}?</a>`);
       else {
         const s = x.s, t = TREND[s.trend] || TREND.di_ngang;
         meta.push(`<span style="color:${g[1]}">${g[0]}</span>`);
@@ -456,7 +457,7 @@ function renderHome() {
   $('#home').innerHTML = `
     <section class="grid2">${idxCard('VN-Index', m.vnindex)}${idxCard('VN30', m.vn30)}</section>
     <section class="card">
-      <h2>Độ rộng rổ VN30</h2>
+      <h2>Độ rộng thị trường · ${tot} mã</h2>
       <div class="breadth" role="img" aria-label="${b.up} mã tăng, ${b.down} mã giảm, ${b.flat} mã đứng giá">
         <i style="width:${b.up / tot * 100}%;background:var(--up)"></i><i style="width:${b.flat / tot * 100}%;background:var(--ref)"></i><i style="width:${b.down / tot * 100}%;background:var(--dn)"></i>
       </div>
@@ -473,8 +474,8 @@ function renderHome() {
         <div class="sugg" id="sugg" role="listbox"></div>
       </div>
       ${rec.length ? `<div class="recent"><span>Đã xem gần đây:</span>${rec.map(c => `<a class="chip" href="#${esc(c)}">${esc(c)}</a>`).join('')}</div>` : ''}
-      <div class="chips" role="tablist" aria-label="Lọc theo ngành">${GROUPS.filter(g => g === 'Tất cả' || D.stocks.some(s => s.group === g)).map(g => `<button class="chip${g === state.group ? ' on' : ''}" data-g="${esc(g)}" role="tab" aria-selected="${g === state.group}">${esc(g)}</button>`).join('')}</div>
-      <table class="tbl" aria-label="Bảng giá VN30">
+      <div class="chips" role="tablist" aria-label="Lọc theo ngành">${GROUPS.filter(g => g === 'Tất cả' || D.stocks.some(s => inGroup(s, g))).map(g => `<button class="chip${g === state.group ? ' on' : ''}" data-g="${esc(g)}" role="tab" aria-selected="${g === state.group}">${esc(g)}</button>`).join('')}</div>
+      <table class="tbl" aria-label="Bảng giá cổ phiếu">
         <thead><tr>
           ${[['code', 'Mã'], ['price', 'Giá'], ['chgPct', '+/- %'], ['vol', 'KL'], ['trend', 'Xu hướng']].map(([k, t]) => `<th scope="col"${k === 'vol' ? ' class="hide-m"' : ''}><button data-sort="${k}"${state.sort === k ? ` aria-sort="${state.dir > 0 ? 'ascending' : 'descending'}" data-arrow="${state.dir > 0 ? '↑' : '↓'}"` : ''}>${t}</button></th>`).join('')}
         </tr></thead>
@@ -501,14 +502,14 @@ function renderSugg() {
   const box = $('#sugg'), q = state.q.trim();
   if (!q) { box.style.display = 'none'; return; }
   const list = D.stocks.filter(s => matches(s, q)).sort((a, b) => (b.code.startsWith(q.toUpperCase()) - a.code.startsWith(q.toUpperCase())) || (a.code < b.code ? -1 : 1)).slice(0, 6);
-  box.innerHTML = list.map((s, i) => `<button type="button" role="option" data-c="${esc(s.code)}"${i === 0 ? ' class="on"' : ''}><b>${esc(s.code)}</b><span class="muted small">${esc(s.name)}</span></button>`).join('') || '<div class="empty small">Không có mã này trong VN30</div>';
+  box.innerHTML = list.map((s, i) => `<button type="button" role="option" data-c="${esc(s.code)}"${i === 0 ? ' class="on"' : ''}><b>${esc(s.code)}</b><span class="muted small">${esc(s.name)}</span></button>`).join('') || '<div class="empty small">Không có mã này trên trang</div>';
   box.style.display = 'block';
   box.querySelectorAll('button').forEach(b => b.addEventListener('mousedown', e => { e.preventDefault(); location.hash = b.dataset.c; }));
 }
 function renderRows() {
   const tb = $('#tb'); if (!tb) return;
   const ord = { tang: 3, di_ngang: 2, giam: 1 };
-  const rows = D.stocks.filter(s => (state.group === 'Tất cả' || s.group === state.group) && matches(s, state.q)).sort((a, b) => {
+  const rows = D.stocks.filter(s => inGroup(s, state.group) && matches(s, state.q)).sort((a, b) => {
     const k = state.sort; let x = a[k], y = b[k];
     if (k === 'trend') { x = ord[a.trend] * 10 + a.trendStrength; y = ord[b.trend] * 10 + b.trendStrength; }
     if (x == null) return 1; if (y == null) return -1;
@@ -560,7 +561,7 @@ function faItems(f) {
 function faPeriodTxt(p) { const m = /^Q(\d)\/(\d{4})$/.exec(p || ''); return m ? `quý ${m[1]}/${m[2]}` : (p || ''); }
 function renderStock(code) {
   const s = D.stocks.find(x => x.code === code);
-  if (!s) { $('#stock').innerHTML = `<div class="back"><a class="btn" href="#">← VN30</a></div><div class="card empty">Không tìm thấy mã ${esc(code)} trong rổ VN30.</div>`; return; }
+  if (!s) { $('#stock').innerHTML = `<div class="back"><a class="btn" href="#">← Danh sách mã</a></div><div class="card empty">Không tìm thấy mã ${esc(code)} trên trang.</div>`; return; }
   recentAdd(code);
   document.title = `${s.code} – Stock Insight Hub`;
   const c = cls(s.chg, s.chgPct), t = TREND[s.trend] || TREND.di_ngang, f = s.fa;
@@ -572,7 +573,7 @@ function renderStock(code) {
   const strength = ['', 'yếu', 'vừa', 'mạnh'][s.trendStrength] || '';
   const url = location.href.split('#')[0] + '#' + s.code;
   $('#stock').innerHTML = `
-    <div class="back"><a class="btn" href="#">← VN30</a></div>
+    <div class="back"><a class="btn" href="#">← Danh sách mã</a></div>
     <section class="shead">
       <h1>${esc(s.code)}</h1>
       <div class="co">${esc(s.name)} · ${esc(s.sector)}</div>
@@ -658,8 +659,20 @@ function renderStock(code) {
   drawChart(s);
 }
 
-function drawChart(s) {
+const CH = {};
+async function chartData(code) {
+  if (!CH[code]) CH[code] = fetch('c/' + encodeURIComponent(code) + '.json?d=' + encodeURIComponent(D.lastSession || ''), { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete CH[code]; throw e; });
+  return CH[code];
+}
+async function drawChart(s) {
   const el = $('#chart'); if (!el) return;
+  if (!s.ohlcv) {
+    el.innerHTML = '<div class="empty small">Đang tải biểu đồ…</div>';
+    try { const c = await chartData(s.code); Object.assign(s, { ohlcv: c.ohlcv, ma20s: c.ma20s, ma50s: c.ma50s }); }
+    catch (e) { if ($('#chart') === el) el.innerHTML = '<div class="empty">Chưa tải được biểu đồ, bạn thử tải lại trang.</div>'; return; }
+    if ($('#chart') !== el) return;            // khách đã chuyển sang mã khác trong lúc tải
+  }
   if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
   el.innerHTML = '';
   if (!window.LightweightCharts) { el.innerHTML = '<div class="empty">Chưa tải được biểu đồ, bạn thử tải lại trang.</div>'; return; }
@@ -695,7 +708,7 @@ function route() {
   const home = !code, top = $('#topZalo');
   $('#home').hidden = !home; $('#stock').hidden = home;
   if (home) {
-    document.title = 'Stock Insight Hub – Phân tích VN30 mỗi sáng'; if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
+    document.title = 'Stock Insight Hub – Phân tích cổ phiếu VN-Index mỗi sáng'; if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
     renderHome(); top.dataset.code = ''; top.textContent = 'Hỏi cách xử lý';
     if (toPf) {
       const pf = $('#pf'); pf.scrollIntoView({ block: 'start' });
