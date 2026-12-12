@@ -13,13 +13,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FAF9F5" id="themeColor">
+<meta name="theme-color" content="#30353A" id="themeColor">
 <script>
 (function () {
   var d = document.documentElement;
   try {
     var t = localStorage.getItem('sih_theme');
-    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (!t) t = 'dark';
     d.dataset.theme = t;
     d.dataset.mode = localStorage.getItem('sih_mode') || 'short';
     d.lang = localStorage.getItem('sih_lang') === 'en' ? 'en' : 'vi';
@@ -28,21 +28,21 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAF9F5; --card:#FFFFFF; --soft:#F0EEE6; --line:#D9D6CC; --tx:#141413; --tx2:#87867F; --tx3:#3D3D3A;
-  --acc:#D97757; --accTx:#FFFFFF; --accBg:rgba(217,119,87,.10);
-  --up:#2E8A55; --dn:#C0392B; --ref:#B7791F; --ceil:#8E44AD; --floor:#1F8FA6;
-  --upBg:rgba(46,138,85,.10); --dnBg:rgba(192,57,43,.09); --refBg:rgba(183,121,31,.11);
-  --serif:"Lora",ui-serif,Georgia,serif; --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --r:12px; --bd:1.5px solid var(--line);
+  --bg:#F4F1EC; --deep:#E8E2D9; --card:#FBF9F6; --soft:#EEE9E1; --line:rgba(44,49,52,.16); --tx:#2C3134; --tx2:#6B6F72; --tx3:#43484B;
+  --acc:#9A7155; --accTx:#FFFFFF; --accBg:rgba(154,113,85,.10);
+  --up:#2E7D4F; --dn:#B5402F; --ref:#A8741A; --ceil:#8E44AD; --floor:#1F7F96;
+  --upBg:rgba(46,125,79,.10); --dnBg:rgba(181,64,47,.09); --refBg:rgba(168,116,26,.11);
+  --serif:"Noto Serif Display","Noto Serif",Georgia,serif; --sans:"Montserrat","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:2px; --bd:1px solid var(--line);
 }
 [data-theme=dark]{
-  --bg:#141413; --card:#1E1E1C; --soft:#272725; --line:#3A3A37; --tx:#F0EEE6; --tx2:#9C9A92; --tx3:#D1CFC5;
-  --acc:#E0896B; --accTx:#141413; --accBg:rgba(224,137,107,.14);
-  --up:#3DCB7E; --dn:#FF6B5E; --ref:#F0B429; --ceil:#C58CFF; --floor:#4FD1E8;
-  --upBg:rgba(61,203,126,.12); --dnBg:rgba(255,107,94,.12); --refBg:rgba(240,180,41,.12);
+  --bg:#3F4447; --deep:#30353A; --card:#474C50; --soft:#52575B; --line:rgba(255,255,255,.18); --tx:#F3F0EB; --tx2:#B9BDC0; --tx3:#DCD9D4;
+  --acc:#B69178; --accTx:#1E1A17; --accBg:rgba(182,145,120,.14);
+  --up:#6FD39A; --dn:#FF8A7A; --ref:#E9C46A; --ceil:#D3A6FF; --floor:#6BD6EA;
+  --upBg:rgba(111,211,154,.13); --dnBg:rgba(255,138,122,.13); --refBg:rgba(233,196,106,.13);
 }
 [data-mode=short] .dt{display:none !important}
 [data-mode=full] .sh{display:none !important}
@@ -282,10 +282,80 @@ footer p{margin:4px 0}
 [hidden]{display:none !important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+
+/* ===== phong cách sang: serif in hoa, đồng, đường mảnh ===== */
+body{font:400 15px/1.7 var(--sans);letter-spacing:.005em}
+h1,h2,h3{text-transform:uppercase;letter-spacing:.01em;font-weight:500}
+h2{font-size:34px;line-height:1.15;margin:4px 0 10px}
+.kicker{color:var(--acc);font-weight:500;letter-spacing:.18em;font-size:11px}
+hr.rule{margin:14px 0 22px}
+section{margin:0 0 64px}
+header.top{background:color-mix(in srgb,var(--deep) 94%,transparent)}
+header.top .wrap{min-height:64px}
+.brand b{text-transform:uppercase;letter-spacing:.08em;font-size:19px;font-weight:500}
+.brand span{text-transform:uppercase;letter-spacing:.22em;font-size:9.5px;margin-top:3px}
+.ib{border-radius:999px;background:transparent;font-size:11.5px;letter-spacing:.12em;min-height:34px;min-width:34px}
+.btn{border-radius:2px;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:500;background:transparent}
+.btn.acc{color:var(--accTx)}
+#topZalo{font-size:11.5px;letter-spacing:.16em;min-height:36px}
+.seg{border-radius:999px;background:transparent}
+.seg button{text-transform:uppercase;letter-spacing:.14em;font-size:11px;min-height:30px}
+.seg button.on{background:var(--acc);color:var(--accTx)}
+.pill{background:transparent;letter-spacing:.16em;font-size:10.5px}
+.hero{position:relative;padding:56px 0 40px;margin-top:22px;background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
+.hero h1{font-size:60px;line-height:1.08;margin:14px 0 16px;max-width:900px}
+.hero .sub{font-size:16px;color:var(--tx3)}
+.hero .kicker{display:block}
+.steps{gap:0;margin-top:34px;border-top:var(--bd)}
+.step{background:transparent;border:0;border-right:var(--bd);border-radius:0;padding:20px 22px 6px}
+.step:last-child{border-right:0}
+.step:hover{transform:none;background:var(--accBg)}
+.step .n{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--acc)}
+.step b{font-family:var(--serif);font-weight:500;text-transform:uppercase;font-size:19px;letter-spacing:.02em;margin:6px 0 6px}
+.step::after{top:20px}
+.band{gap:0;border-top:var(--bd);border-bottom:var(--bd);margin-top:40px}
+.stat{background:transparent;border:0;border-right:var(--bd);border-radius:0;padding:22px 22px 18px}
+.stat:last-child{border-right:0}
+.stat.hl{border-left:0;padding-left:22px;background:var(--accBg)}
+.stat .k{font-weight:500;letter-spacing:.16em;font-size:10.5px}
+.stat .v{font-size:40px;margin:10px 0 6px}
+.stat.hl .k{color:var(--acc)}
+.hls li{padding-bottom:20px}
+.hls li::before{border-radius:50%;width:7px;height:7px}
+.tk{border-radius:999px;background:transparent}
+.sec{border-radius:2px}
+.sec .v{font-size:22px}
+.card,.tblw,.pick,.hint,.ins>div,.why,.kv .it,.pfsub>div,.hook,.search input,.pfin input,.pfin .x,.sugg,.tabs button,.mini{border-radius:2px}
+.card{padding:22px}
+.chip{border-radius:999px;background:transparent;font-size:12.5px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--accTx)}
+.tbl th{background:transparent;letter-spacing:.14em;font-weight:500;font-size:10.5px}
+.tbl .code{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.03em;border-bottom-color:var(--acc)}
+.tbl tr.row:hover{background:var(--accBg)}
+.ins .h,.pfk{letter-spacing:.16em;font-weight:600;font-size:10.5px}
+.shead h1{font-size:56px;letter-spacing:.04em}
+.shead .px{font-size:40px}
+.hook{border-width:1px;padding:28px}
+.hook h3{font-size:24px}
+.pfbig{font-size:56px}
+footer{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);border-top:0}
 @media (max-width:760px){
   .band{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr}
-  .hero h1{font-size:30px}
+  .hero h1{font-size:36px}
+  .hero{padding:36px 0 28px}
+  header.top .wrap{gap:6px}
+  .brand b{font-size:15px;letter-spacing:.04em}
+  .brand span{letter-spacing:.14em}
+  .ib{min-width:32px;min-height:32px;padding:0 6px}
+  #topZalo{padding:0 10px;letter-spacing:.08em;min-height:34px}
+  h2{font-size:26px}
+  .step{border-right:0;border-bottom:var(--bd);padding:16px 4px}
+  .stat{border-bottom:var(--bd)}
+  .stat:nth-child(2n){border-right:0}
+  .stat .v{font-size:30px}
+  .shead h1{font-size:40px}
+  .pfbig{font-size:44px}
   .kv{grid-template-columns:1fr 1fr}
   .kv3 .wide{grid-column:span 2}
   .grid2.stack,.ins{grid-template-columns:1fr}
@@ -420,7 +490,7 @@ document.addEventListener('click', e => {
 function setTheme(t) {
   document.documentElement.dataset.theme = t; lsSet('sih_theme', t);
   $('#tTheme').textContent = t === 'dark' ? '☀' : '☾';
-  $('#themeColor').setAttribute('content', t === 'dark' ? '#141413' : '#FAF9F5');
+  $('#themeColor').setAttribute('content', t === 'dark' ? '#30353A' : '#E8E2D9');
 }
 function setMode(m) { document.documentElement.dataset.mode = m; lsSet('sih_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m)); }
 function paintChrome() {
@@ -676,7 +746,7 @@ function renderPf(show) {
 let pickLine = null, pickSeries = null;
 function chartTheme() {
   return {
-    layout: { background: { type: 'solid', color: cssv('--card') }, textColor: cssv('--tx2'), fontFamily: 'Be Vietnam Pro, system-ui, sans-serif', fontSize: 12 },
+    layout: { background: { type: 'solid', color: cssv('--card') }, textColor: cssv('--tx2'), fontFamily: 'Montserrat, system-ui, sans-serif', fontSize: 12 },
     grid: { vertLines: { color: cssv('--soft') }, horzLines: { color: cssv('--soft') } },
     rightPriceScale: { borderColor: cssv('--line') }, timeScale: { borderColor: cssv('--line'), fixLeftEdge: true, fixRightEdge: true },
     localization: { locale: loc(), priceFormatter: p => nf(p) },
