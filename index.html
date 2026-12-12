@@ -13,115 +13,206 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0e13">
+<meta name="theme-color" content="#FAF9F5" id="themeColor">
+<script>
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('sih_theme');
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    d.dataset.theme = t;
+    d.dataset.mode = localStorage.getItem('sih_mode') || 'short';
+    d.lang = localStorage.getItem('sih_lang') === 'en' ? 'en' : 'vi';
+  } catch (e) { d.dataset.theme = 'light'; d.dataset.mode = 'short'; }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0e13; --card:#131821; --line:#1f2633; --tx:#e6e9ef; --tx2:#8a93a6;
-  --up:#00c076; --dn:#f6465d; --ref:#f0b90b; --ceil:#c26bff; --floor:#2ec7e6; --acc:#f0b90b;
-  --r:12px;
+  --bg:#FAF9F5; --card:#FFFFFF; --soft:#F0EEE6; --line:#D9D6CC; --tx:#141413; --tx2:#87867F; --tx3:#3D3D3A;
+  --acc:#D97757; --accTx:#FFFFFF; --accBg:rgba(217,119,87,.10);
+  --up:#2E8A55; --dn:#C0392B; --ref:#B7791F; --ceil:#8E44AD; --floor:#1F8FA6;
+  --upBg:rgba(46,138,85,.10); --dnBg:rgba(192,57,43,.09); --refBg:rgba(183,121,31,.11);
+  --serif:"Lora",ui-serif,Georgia,serif; --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px; --bd:1.5px solid var(--line);
 }
+[data-theme=dark]{
+  --bg:#141413; --card:#1E1E1C; --soft:#272725; --line:#3A3A37; --tx:#F0EEE6; --tx2:#9C9A92; --tx3:#D1CFC5;
+  --acc:#E0896B; --accTx:#141413; --accBg:rgba(224,137,107,.14);
+  --up:#3DCB7E; --dn:#FF6B5E; --ref:#F0B429; --ceil:#C58CFF; --floor:#4FD1E8;
+  --upBg:rgba(61,203,126,.12); --dnBg:rgba(255,107,94,.12); --refBg:rgba(240,180,41,.12);
+}
+[data-mode=short] .dt{display:none !important}
+[data-mode=full] .sh{display:none !important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-width:320px}
-.num,td.n,.tab-num{font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 var(--sans);min-width:320px;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+.num,td.n{font-variant-numeric:tabular-nums}
 a{color:var(--acc)}
 button{font:inherit;color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 .up{color:var(--up)} .dn{color:var(--dn)} .ref{color:var(--ref)} .ceil{color:var(--ceil)} .floor{color:var(--floor)}
-.muted{color:var(--tx2)}
-.small{font-size:13px}
+.muted{color:var(--tx2)} .small{font-size:13px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h2{font-size:23px;margin:0 0 4px;line-height:1.3}
+.kicker{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--tx2)}
+.lead{color:var(--tx3);margin:0 0 14px;font-size:14.5px}
+section{margin:0 0 40px}
+hr.rule{border:0;border-top:1px solid var(--line);margin:8px 0 18px}
 
-/* top bar */
-header.top{position:sticky;top:0;z-index:20;background:rgba(11,14,19,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:8px;min-height:58px}
 .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--tx);margin-right:auto}
-.brand b{font-size:17px;font-weight:700;letter-spacing:.1px}
-.brand span{font-size:12.5px;color:var(--tx2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;font-weight:600;font-size:14px;color:var(--tx)}
-.btn:hover{border-color:#2c3546}
-.btn.gold{background:var(--acc);border-color:var(--acc);color:#111}
-.btn.gold:hover{filter:brightness(1.06)}
+.brand b{font-family:var(--serif);font-size:19px;font-weight:600;white-space:nowrap}
+.brand span{font-size:12px;color:var(--tx2)}
+.ib{min-width:40px;min-height:40px;border-radius:10px;border:var(--bd);background:var(--card);cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.ib:hover{border-color:var(--tx2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:var(--bd);background:var(--card);cursor:pointer;text-decoration:none;font-weight:600;font-size:14px;color:var(--tx)}
+.btn:hover{border-color:var(--tx2)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--accTx)}
+.btn.acc:hover{filter:brightness(1.05)}
 #topZalo{white-space:nowrap;padding:0 12px;font-size:13.5px}
-.btn:focus-visible,.chip:focus-visible,th button:focus-visible,tr.row:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn:focus-visible,.ib:focus-visible,.chip:focus-visible,.tk:focus-visible,th button:focus-visible,tr.row:focus-visible,input:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* segmented: Gọn / Chi tiết */
+.viewbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.seg{display:inline-flex;border:var(--bd);border-radius:999px;background:var(--card);padding:3px}
+.seg button{border:0;background:none;border-radius:999px;min-height:34px;padding:0 14px;cursor:pointer;font-size:13.5px;color:var(--tx2);font-weight:500}
+.seg button.on{background:var(--tx);color:var(--bg);font-weight:600}
+.pill{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);background:var(--soft);border:var(--bd);border-radius:999px;padding:4px 11px;white-space:nowrap}
+
+/* hero */
+.hero{padding:26px 0 8px}
+.hero h1{font-size:40px;line-height:1.15;margin:8px 0 10px}
+.hero .sub{color:var(--tx3);font-size:15.5px;margin:0}
+.hero .stamp{font-size:13px;color:var(--tx2);margin-top:8px}
+
+/* how-to strip */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.step{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:var(--bd);border-radius:var(--r);padding:14px 16px;position:relative;transition:border-color .15s,transform .15s}
+.step:hover{border-color:var(--acc);transform:translateY(-1px)}
+.step .n{font-family:var(--serif);font-size:13px;color:var(--acc);font-weight:600}
+.step b{display:block;font-size:15px;margin:2px 0 3px}
+.step span{font-size:13px;color:var(--tx2);line-height:1.45;display:block;padding-right:16px}
+.step::after{content:"→";position:absolute;right:14px;top:14px;color:var(--acc);font-weight:600}
+.step.new b::after{content:attr(data-new);margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accTx);background:var(--acc);border-radius:999px;padding:2px 7px;vertical-align:2px}
+
+/* stat band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--card);border:var(--bd);border-radius:var(--r);padding:16px 18px 14px;min-width:0}
+.stat.hl{border-left:4px solid var(--acc);padding-left:15px}
+.stat .k{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2)}
+.stat .v{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.1;margin:6px 0 4px}
+.stat .c{font-size:13px;font-weight:600}
+.stat svg{display:block;width:100%;height:34px;margin-top:8px}
+.breadth{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--soft);margin:12px 0 6px}
+.breadth i{display:block;height:100%}
+
+/* highlights */
+.hls{list-style:none;margin:0;padding:0}
+.hls li{position:relative;padding:0 0 16px 24px;color:var(--tx3)}
+.hls li::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.hls li.g::before{background:var(--up)} .hls li.r::before{background:var(--dn)} .hls li.y::before{background:var(--ref)}
+.hls li strong{color:var(--tx);font-weight:600}
+.tks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:8px;border:var(--bd);background:var(--card);text-decoration:none;color:var(--tx);font-size:13.5px;white-space:nowrap;transition:border-color .15s}
+.tk b{font-weight:700}
+.tk::after{content:"›";color:var(--tx2);font-weight:600;margin-left:1px}
+.tk:hover{border-color:var(--acc)}
+.tk:hover::after{color:var(--acc)}
+
+/* sector map */
+.smap{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sec{border:var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;background:var(--card);min-height:64px;transition:transform .15s}
+.sec:hover{transform:translateY(-1px)}
+.sec b{display:block;font-size:13.5px;font-weight:600;color:var(--tx)}
+.sec .v{font-family:var(--serif);font-size:19px;font-weight:500}
+.sec .m{font-size:11.5px;color:var(--tx3);display:block}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);margin-top:10px}
+.legend2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 
 /* cards */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.card h2{font-size:15px;font-weight:600;margin:0 0 12px}
+.card{background:var(--card);border:var(--bd);border-radius:var(--r);padding:18px}
+.card h3{font-size:18px;margin:0 0 10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-section{margin:14px 0}
-
-/* market strip */
-.idx{padding:14px}
-.idx .nm{font-size:13px;color:var(--tx2);font-weight:500}
-.idx .v{font-size:22px;font-weight:700;margin:2px 0 0}
-.idx .c{font-size:13.5px;font-weight:600}
-.idx svg{display:block;width:100%;height:42px;margin-top:8px}
-.breadth{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 6px}
-.breadth i{display:block;height:100%}
-.blegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
-.summary{margin:12px 0 0;color:#cfd5e0}
-.stamp{font-size:13px;color:var(--tx2);margin-top:10px}
 
 /* search + table */
 .search{position:relative}
-.search input{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:0 14px 0 42px;font:inherit;font-size:16px}
+.search input{width:100%;min-height:48px;border-radius:10px;border:var(--bd);background:var(--card);color:var(--tx);padding:0 14px 0 42px;font:inherit;font-size:16px}
 .search svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:var(--tx2)}
-.sugg{position:absolute;left:0;right:0;top:52px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;z-index:15;display:none}
+.sugg{position:absolute;left:0;right:0;top:52px;background:var(--card);border:var(--bd);border-radius:10px;overflow:hidden;z-index:15;display:none;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .sugg button{display:flex;gap:10px;width:100%;text-align:left;min-height:46px;align-items:center;padding:6px 14px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}
 .sugg button:last-child{border-bottom:0}
-.sugg button:hover,.sugg button.on{background:#1a2030}
+.sugg button:hover,.sugg button.on{background:var(--soft)}
 .sugg b{min-width:44px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;color:var(--tx2);display:inline-flex;align-items:center}
-.chip.on{color:#111;background:var(--acc);border-color:var(--acc);font-weight:600}
-.recent{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--tx2);margin-top:8px}
-.recent .chip{min-height:32px;color:var(--tx)}
-.tbl{width:100%;border-collapse:collapse;margin-top:6px}
-.tbl th{font-size:12.5px;font-weight:500;color:var(--tx2);text-align:right;padding:0;border-bottom:1px solid var(--line)}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:var(--bd);background:var(--card);cursor:pointer;font-size:13.5px;color:var(--tx3);display:inline-flex;align-items:center;text-decoration:none}
+.chip.on{color:var(--bg);background:var(--tx);border-color:var(--tx);font-weight:600}
+.recent{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--tx2);margin-top:10px}
+.hint{display:flex;align-items:center;gap:8px;background:var(--accBg);color:var(--tx3);border-radius:10px;padding:9px 12px;font-size:13.5px;margin:10px 0 0}
+.hint b{color:var(--acc)}
+.tblw{background:var(--card);border:var(--bd);border-radius:var(--r);overflow:hidden;margin-top:10px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);text-align:right;padding:0;background:var(--soft);border-bottom:1px solid var(--line)}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
-.tbl th button{all:unset;cursor:pointer;display:block;padding:10px 8px;min-height:24px}
+.tbl th button{all:unset;cursor:pointer;display:block;padding:11px 8px}
 .tbl th button[aria-sort]::after{content:attr(data-arrow);margin-left:4px;color:var(--acc)}
-.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.tbl tr.row{cursor:pointer}
-.tbl tr.row:hover{background:#161c27}
-.tbl .code{font-weight:700;font-size:15px;display:block}
-.tbl .nm2{font-size:12.5px;color:var(--tx2);display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.row{cursor:pointer;transition:background .12s}
+.tbl tr.row:hover{background:var(--soft)}
+.tbl td:first-child{padding-left:14px}
+.tbl .code{font-weight:700;font-size:15px;display:inline-block;border-bottom:1.5px dotted currentColor;line-height:1.25}
+.tbl .nm2{font-size:12.5px;color:var(--tx2);display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.tbl td.go{width:28px;color:var(--tx2);font-size:18px;padding-right:12px}
+.tbl tr.row:hover td.go{color:var(--acc)}
 .trend{display:inline-flex;align-items:center;gap:6px;font-size:13px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.scb{display:inline-block;min-width:34px;padding:1px 7px;border-radius:6px;font-weight:700;font-size:13px;text-align:center}
 .empty{padding:24px;text-align:center;color:var(--tx2)}
 
+/* insight blocks */
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ins>div{border-radius:10px;padding:10px 12px}
+.ins .p{background:var(--upBg)} .ins .c{background:var(--refBg)} .ins .me{background:var(--accBg);grid-column:1/-1}
+.ins .h{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.ins .p .h{color:var(--up)} .ins .c .h{color:var(--ref)} .ins .me .h{color:var(--acc)}
+.ins ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--tx3)}
+.ins li{margin:3px 0}
+.caveat{font-size:12.5px;color:var(--tx2);margin:8px 0 0}
+
 /* stock page */
-.back{margin:14px 0 4px}
-.shead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px}
-.shead h1{font-size:26px;margin:0;font-weight:700}
+.back{margin:18px 0 6px}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 18px;margin-bottom:22px}
+.shead h1{font-size:40px;margin:0;line-height:1}
 .shead .co{color:var(--tx2);font-size:14px;width:100%}
-.shead .px{font-size:30px;font-weight:700}
+.shead .px{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1}
 .shead .ch{font-size:15px;font-weight:600}
 .tabs{display:flex;gap:6px}
-.tabs button{min-height:36px;min-width:48px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--tx2);font-size:13.5px}
-.tabs button.on{background:#1f2633;color:var(--tx);border-color:#2c3546}
+.tabs button{min-height:34px;min-width:46px;border-radius:8px;border:var(--bd);background:none;cursor:pointer;color:var(--tx2);font-size:13.5px}
+.tabs button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .chart{height:340px;margin-top:10px;position:relative}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .perf .r{display:grid;grid-template-columns:92px 1fr 64px;align-items:center;gap:10px;min-height:30px}
-.perf .bar{position:relative;height:10px;background:#0f141c;border-radius:5px}
+.perf .bar{position:relative;height:10px;background:var(--soft);border-radius:5px}
 .perf .bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
 .perf .bar i{position:absolute;top:0;bottom:0;border-radius:5px}
 .perf .v{text-align:right;font-weight:600;font-size:14px}
-.r52 .bar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#3a1f27,#1f2633,#123629);margin:24px 0 8px}
+.r52 .bar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--dnBg),var(--soft),var(--upBg));margin:26px 0 8px}
 .r52 .mk{position:absolute;top:-22px;transform:translateX(-50%);font-size:12.5px;font-weight:600;white-space:nowrap}
 .r52 .mk::after{content:"";position:absolute;left:50%;top:18px;width:2px;height:16px;background:var(--tx);transform:translateX(-50%)}
 .r52 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--tx2)}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kv .it{background:#0f141c;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv .it{background:var(--soft);border-radius:10px;padding:10px 12px}
 .kv .k{font-size:12.5px;color:var(--tx2)}
 .kv .v{font-size:17px;font-weight:700;margin-top:2px}
 .kv .x{font-size:12.5px;color:var(--tx2);margin-top:4px;line-height:1.4}
-.rsi{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(46,199,230,.35) 0 30%,#1f2633 30% 70%,rgba(246,70,93,.35) 70% 100%);margin:26px 0 6px}
+.rsi{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--upBg) 0 30%,var(--soft) 30% 70%,var(--dnBg) 70% 100%);margin:26px 0 6px}
 .rsi .mk{position:absolute;top:-22px;transform:translateX(-50%);font-size:12.5px;font-weight:700}
 .rsi .mk::after{content:"";position:absolute;left:50%;top:18px;width:2px;height:14px;background:var(--tx);transform:translateX(-50%)}
 .rsi-scale{position:relative;display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);min-height:18px}
@@ -129,74 +220,94 @@ section{margin:14px 0}
 .rsi-scale .t30{left:30%;transform:translateX(-50%)}
 .rsi-scale .t70{left:70%;transform:translateX(-50%)}
 .lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.lv span{border:1px dashed #3a4456;border-radius:8px;padding:4px 10px;font-size:13.5px}
-.note{margin:12px 0 0;color:#cfd5e0}
-.risks{margin:0;padding-left:20px}
+.lv span{border:1px dashed var(--tx2);border-radius:8px;padding:4px 10px;font-size:13.5px}
+.note{margin:12px 0 0;color:var(--tx3)}
+.risks{margin:0;padding-left:20px;color:var(--tx3)}
 .risks li{margin:6px 0}
-.hook{background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.55);border-radius:var(--r);padding:18px}
-.hook h3{margin:0 0 6px;font-size:17px;line-height:1.4}
-.hook p{margin:0 0 14px;color:#d9dde6}
+.hook{background:var(--accBg);border:1.5px solid var(--acc);border-radius:var(--r);padding:20px}
+.hook h3{margin:0 0 6px;font-size:20px;line-height:1.35}
+.hook p{margin:0 0 14px;color:var(--tx3)}
 .hook .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hook .tel{font-size:14px;color:var(--tx2)}
+.scorecard{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+
 /* chấm điểm danh mục */
-.pf .lead{margin:-4px 0 12px;color:var(--tx2);font-size:14px}
 .pfin{display:grid;grid-template-columns:1.1fr 1fr .8fr 44px;gap:8px;align-items:center}
-.pfin .h{font-size:12.5px;color:var(--tx2)}
-.pfin input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0f141c;color:var(--tx);padding:0 10px;font:inherit;font-size:16px}
+.pfin .h{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--tx2)}
+.pfin input{width:100%;min-height:46px;border-radius:10px;border:var(--bd);background:var(--bg);color:var(--tx);padding:0 10px;font:inherit;font-size:16px}
 .pfin input.code{text-transform:uppercase;font-weight:600}
-.pfin .x{min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--tx2)}
+.pfin input.price{background-image:linear-gradient(transparent,transparent);padding-right:30px}
+.pfin .pw{position:relative}
+.pfin .pw::after{content:"📈";position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.7;pointer-events:none}
+.pfin .x{min-height:46px;border-radius:10px;border:var(--bd);background:none;cursor:pointer;color:var(--tx2)}
+.pick{grid-column:1/-1;border:1.5px dashed var(--acc);border-radius:10px;padding:10px;background:var(--card)}
+.pickhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--tx3)}
+.pickhd b{color:var(--acc)}
+.pickhd .x{min-height:32px;min-width:32px}
+.pickc{height:200px;margin-top:8px}
+.pickmsg{margin-top:6px}
+.pickmsg b{color:var(--up)}
 .pfacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.pfres{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.pfres{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
 .pfhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.pfk{font-size:13px;color:var(--tx2)}
-.pfbig{font-size:40px;font-weight:700;line-height:1.1}
-.pfbig small{font-size:16px;color:var(--tx2);font-weight:500}
-.pfbar{height:8px;border-radius:5px;background:#0f141c;overflow:hidden;margin:8px 0}
+.pfk{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2)}
+.pfbig{font-family:var(--serif);font-size:46px;font-weight:500;line-height:1.05}
+.pfbig small{font-family:var(--sans);font-size:15px;color:var(--tx2);font-weight:500}
+.pfbar{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin:8px 0}
 .pfbar i{display:block;height:100%;border-radius:5px}
 .pfsub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.pfsub>div{background:#0f141c;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.pfsub .v{font-size:19px;font-weight:700}
-.pfr{padding:10px 0;border-bottom:1px solid var(--line)}
+.pfsub>div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.pfsub .v{font-family:var(--serif);font-size:22px;font-weight:500}
+.pfr{padding:14px 0;border-bottom:1px solid var(--line)}
 .pfr .l1{display:flex;align-items:baseline;gap:10px}
-.pfr .l1 b{font-size:16px}
+.pfr .l1 a{font-size:17px;font-weight:700;color:var(--tx);text-decoration:none;border-bottom:1.5px dotted currentColor}
 .pfr .sp{flex:1}
-.pfr .sc{font-weight:700;font-size:17px;min-width:30px;text-align:right}
-.pfr .meta{font-size:13px;color:var(--tx2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.pfr .det{font-size:13px;color:#cfd5e0;margin-top:4px;display:grid;gap:3px}
-.why{background:#0f141c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 6px}
-.why ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:#d9dde6}
+.pfr .sc{font-family:var(--serif);font-weight:500;font-size:22px;min-width:30px;text-align:right}
+.pfr .meta{font-size:13px;color:var(--tx2);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-bottom:8px}
+.why{background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 6px}
+.why ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--tx3)}
 .why li{margin:4px 0}
-.blur{filter:blur(4px);user-select:none;color:var(--tx)}
+.blur{filter:blur(4px);user-select:none}
 .mini{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px}
 .locks{list-style:none;margin:0 0 14px;padding:0}
-.locks li{margin:6px 0;color:#d9dde6}
-.sscore{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.locks li{margin:6px 0;color:var(--tx3)}
 .disc{font-size:13px;color:var(--tx2);border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
-footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 30px;font-size:13px;color:var(--tx2)}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 0 34px;font-size:13px;color:var(--tx2)}
 footer p{margin:4px 0}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1f2633;border:1px solid #2c3546;color:var(--tx);padding:12px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:92vw}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:92vw}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.sk{background:linear-gradient(90deg,#131821,#1a2030,#131821);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:10px}
+.sk{background:linear-gradient(90deg,var(--soft),var(--card),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:12px;margin-bottom:12px}
 @keyframes sk{to{background-position:-200% 0}}
-.err{padding:30px 16px;text-align:center}
+.err{padding:30px 16px;text-align:center;margin-top:24px}
 [hidden]{display:none !important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-@media (max-width:720px){
+@media (max-width:760px){
+  .band{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
   .kv{grid-template-columns:1fr 1fr}
   .kv3 .wide{grid-column:span 2}
-  .grid2.stack{grid-template-columns:1fr}
-  .chart{height:300px}
+  .grid2.stack,.ins{grid-template-columns:1fr}
+  .chart{height:290px}
   .hide-m{display:none}
   .tbl td,.tbl th button{padding-left:5px;padding-right:5px}
-  .tbl .nm2{max-width:118px}
-  .trend{gap:5px}
+  .tbl td:first-child{padding-left:12px}
+  .tbl .nm2{max-width:104px}
+  .tbl td,.tbl th button{padding-left:4px;padding-right:4px;font-size:14px}
+  .tbl td.go{width:16px;padding-right:8px;font-size:16px}
+  .trend{font-size:12.5px;gap:4px}
+  .tblw{overflow-x:auto}
   .pfin{grid-template-columns:1fr 1fr .75fr 40px;gap:6px}
   .pfin input{padding:0 8px}
+  .pfin input.price{padding-right:26px}
+  .smap{grid-template-columns:repeat(2,1fr)}
+  .shead h1{font-size:34px}
+  section{margin-bottom:34px}
 }
 @media (max-width:380px){
   .brand span{display:none}
-  .idx .v{font-size:19px}
+  .stat .v{font-size:25px}
   .tbl .nm2{max-width:96px}
   .tbl td{font-size:14px}
 }
@@ -206,14 +317,15 @@ footer p{margin:4px 0}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><b>Stock Insight Hub</b><span>Hồ Quốc An</span></a>
-  <a class="btn gold js-zalo" id="topZalo" href="https://zalo.me/0708581794" target="_blank" rel="noopener" data-code="">Hỏi cách xử lý</a>
+  <button class="ib" id="tLang" type="button" aria-label="English / Tiếng Việt">EN</button>
+  <button class="ib" id="tTheme" type="button" aria-label="Chế độ sáng / tối">☾</button>
+  <a class="btn acc js-zalo" id="topZalo" href="https://zalo.me/0708581794" target="_blank" rel="noopener" data-code="">Hỏi An</a>
 </div></header>
 
 <main class="wrap" id="app">
-  <div id="loading">
-    <section class="grid2"><div class="sk" style="height:128px"></div><div class="sk" style="height:128px"></div></section>
-    <div class="sk" style="height:96px"></div>
-    <section><div class="sk" style="height:48px"></div></section>
+  <div id="loading" style="padding-top:28px">
+    <div class="sk" style="height:110px"></div>
+    <div class="sk" style="height:120px"></div>
     <div class="sk" style="height:420px"></div>
   </div>
   <div id="error" class="card err" hidden>
@@ -226,7 +338,8 @@ footer p{margin:4px 0}
 
 <footer><div class="wrap">
   <p><b style="color:var(--tx)">Stock Insight Hub</b> · Hồ Quốc An · Zalo <a href="https://zalo.me/0708581794" target="_blank" rel="noopener">0708 581 794</a></p>
-  <p id="ftime">Dữ liệu tổng hợp.</p>
+  <p id="ftime"></p>
+  <p id="fdiscEn" hidden>Information is for reference only and is not a buy or sell recommendation. Investors are responsible for their own decisions.</p>
   <p>Thông tin chỉ mang tính tham khảo, không phải khuyến nghị mua bán. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</p>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -235,30 +348,51 @@ footer p{margin:4px 0}
 <script>
 'use strict';
 const PHONE = '0708581794', PHONE_TXT = '0708 581 794', ZALO = 'https://zalo.me/' + PHONE;
-const DISC = 'Thông tin chỉ mang tính tham khảo, không phải khuyến nghị mua bán. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.';
+const DISC_VI = 'Thông tin chỉ mang tính tham khảo, không phải khuyến nghị mua bán. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.';
+const DISC_EN = 'Information is for reference only and is not a buy or sell recommendation. Investors are responsible for their own decisions.';
 const GROUPS = ['Tất cả', 'VN30', 'Ngân hàng', 'Chứng khoán', 'BĐS', 'KCN', 'Xây dựng', 'Thép', 'Dầu khí', 'Điện', 'Hóa chất', 'Bán lẻ', 'Tiêu dùng', 'Thủy sản', 'Vận tải', 'Công nghệ', 'Bảo hiểm', 'Khác'];
+const G_EN = { 'Tất cả': 'All', VN30: 'VN30', 'Ngân hàng': 'Banks', 'Chứng khoán': 'Brokerages', 'BĐS': 'Real estate', KCN: 'Industrial parks', 'Xây dựng': 'Construction', 'Thép': 'Steel', 'Dầu khí': 'Oil & gas', 'Điện': 'Power', 'Hóa chất': 'Chemicals', 'Bán lẻ': 'Retail', 'Tiêu dùng': 'Consumer', 'Thủy sản': 'Seafood', 'Vận tải': 'Transport', 'Công nghệ': 'Technology', 'Bảo hiểm': 'Insurance', 'Khác': 'Other' };
+const WHY_EN = {
+  'động lượng tăng suy yếu (MACD vừa cắt xuống)': 'upward momentum is fading (MACD just crossed down)',
+  'giá vừa rời vùng quá mua': 'price just left the overbought zone',
+  'giá thủng đường trung bình 20 phiên': 'price broke below the 20-session average',
+  'khối lượng lớn nhưng giá không tăng, có thể là chốt lời hoặc xả hàng': 'heavy volume without a price rise, possibly profit-taking or distribution',
+  'xu hướng đang mất dần động lực': 'the trend is losing strength',
+};
 const inGroup = (s, g) => g === 'Tất cả' || (g === 'VN30' ? s.vn30 : s.group === g);
-const TREND = { tang: ['Tăng', 'var(--up)'], giam: ['Giảm', 'var(--dn)'], di_ngang: ['Đi ngang', 'var(--ref)'] };
-let D = null, chart = null, state = { group: 'Tất cả', q: '', sort: 'code', dir: 1, range: 120 };
+let D = null, chart = null, pickChart = null;
+let state = { group: 'Tất cả', q: '', sort: 'code', dir: 1, range: 120 };
+let LANG = document.documentElement.lang === 'en' ? 'en' : 'vi';
 
 /* ---------- tiện ích ---------- */
 const $ = s => document.querySelector(s);
+const L = (vi, en) => LANG === 'en' ? en : vi;
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = (v, d = 2) => v == null || !isFinite(v) ? '–' : Number(v).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const loc = () => LANG === 'en' ? 'en-US' : 'vi-VN';
+const nf = (v, d = 2) => v == null || !isFinite(v) ? '–' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+const f1 = v => v == null ? '–' : nf(v, 1);
 const sgn = v => v > 0 ? '+' : '';
 const pctTxt = v => v == null ? '–' : sgn(v) + nf(v) + '%';
 const cls = (chg, pct) => pct != null && pct >= 6.9 ? 'ceil' : pct != null && pct <= -6.9 ? 'floor' : chg > 0 ? 'up' : chg < 0 ? 'dn' : 'ref';
 const arrow = chg => chg > 0 ? '▲' : chg < 0 ? '▼' : '●';
-function volTxt(v) { if (v == null) return '–'; if (v >= 1e6) return nf(v / 1e6, 2) + ' tr'; if (v >= 1e3) return nf(v / 1e3, 1) + ' N'; return nf(v, 0); }
-function bnTxt(v) { if (v == null) return '–'; return v >= 1000 ? nf(v / 1000, 1) + ' nghìn tỷ' : nf(v, 0) + ' tỷ'; }
+const gName = g => LANG === 'en' ? (G_EN[g] || g) : g;
+const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+const whyTxt = w => cap1(LANG === 'en' ? (WHY_EN[w] || w) : w);
+const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+function volTxt(v) { if (v == null) return '–'; if (v >= 1e6) return nf(v / 1e6, 2) + L(' tr', 'M'); if (v >= 1e3) return nf(v / 1e3, 1) + L(' N', 'K'); return nf(v, 0); }
+function bnTxt(v) { if (v == null) return '–'; return v >= 1000 ? nf(v / 1000, 1) + L(' nghìn tỷ', ' trillion VND') : nf(v, 0) + L(' tỷ', ' billion VND'); }
 const DOW = ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'];
-function vnTime(iso) {   // iso có +07:00 -> "08:00 thứ Hai 14/12/2026"
+const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function vnTime(iso) {
   if (!iso) return '';
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/); if (!m) return iso;
   const dow = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay();
-  return `${m[4]}:${m[5]} ${DOW[dow]} ${m[3]}/${m[2]}/${m[1]}`;
+  return `${m[4]}:${m[5]} ${LANG === 'en' ? DOW_EN[dow] : DOW[dow]} ${m[3]}/${m[2]}/${m[1]}`;
 }
 const dmy = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+const dayName = d => { if (!d) return ''; const w = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10))).getUTCDay(); return LANG === 'en' ? DOW_EN[w] : DOW[w]; };
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
 function copyText(text) {
@@ -268,52 +402,161 @@ function copyText(text) {
 function fallbackCopy(text) {
   try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
 }
-function recentGet() { try { return JSON.parse(localStorage.getItem('sih_recent') || '[]').filter(c => typeof c === 'string').slice(0, 6); } catch (e) { return []; } }
-function recentAdd(code) { try { const r = recentGet().filter(c => c !== code); r.unshift(code); localStorage.setItem('sih_recent', JSON.stringify(r.slice(0, 6))); } catch (e) {} }
+function recentGet() { try { return JSON.parse(lsGet('sih_recent') || '[]').filter(c => typeof c === 'string').slice(0, 6); } catch (e) { return []; } }
+function recentAdd(code) { const r = recentGet().filter(c => c !== code); r.unshift(code); lsSet('sih_recent', JSON.stringify(r.slice(0, 6))); }
+const tk = (s, extra) => `<a class="tk" href="#${esc(s.code)}"><b>${esc(s.code)}</b>${extra || ''}</a>`;
+const pctSpan = v => `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : 'ref'} num">${pctTxt(v)}</span>`;
 
-/* Nút Zalo: copy sẵn câu hỏi rồi để liên kết tự mở Zalo (không chặn mặc định -> không bị trình duyệt chặn cửa sổ) */
+/* Nút Zalo: copy sẵn câu hỏi rồi để liên kết tự mở Zalo */
 document.addEventListener('click', e => {
   const z = e.target.closest('.js-zalo'); if (!z) return;
   const code = z.dataset.code;
   const msg = z.dataset.msg || (code ? `Chào An, mình đang có cổ phiếu ${code}, xử lý thế nào với mã này vậy An?` : 'Chào An, mình đang có cổ phiếu cần hỏi cách xử lý.');
   const ok = copyText(msg);
-  toast(ok ? 'Đã copy câu hỏi, mở Zalo dán vào là xong' : 'Mở Zalo để nhắn An nhé');
+  toast(ok ? L('Đã copy câu hỏi, mở Zalo dán vào là xong', 'Question copied — paste it in Zalo') : L('Mở Zalo để nhắn An nhé', 'Opening Zalo'));
 });
 
-/* ---------- chấm điểm danh mục ----------
-   Điểm từng mã (hub.sc), mức màu (hub.g), cờ cảnh báo kỹ thuật (hub.w) do máy An tính sẵn mỗi sáng.
-   Phần dưới chỉ ghép theo tỷ trọng, giống thẻ điểm danh mục trong công cụ của An. */
-const GRADE = { pos: ['Tích cực', 'var(--up)'], mid: ['Trung tính', '#F39C3D'], neg: ['Tiêu cực', 'var(--dn)'], na: ['Chưa chấm', 'var(--tx2)'] };
+/* ---------- 3 nút: ngôn ngữ, sáng/tối, gọn/chi tiết ---------- */
+function setTheme(t) {
+  document.documentElement.dataset.theme = t; lsSet('sih_theme', t);
+  $('#tTheme').textContent = t === 'dark' ? '☀' : '☾';
+  $('#themeColor').setAttribute('content', t === 'dark' ? '#141413' : '#FAF9F5');
+}
+function setMode(m) { document.documentElement.dataset.mode = m; lsSet('sih_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m)); }
+function paintChrome() {
+  $('#tLang').textContent = LANG === 'en' ? 'VI' : 'EN';
+  $('#tLang').setAttribute('aria-label', L('Chuyển sang tiếng Anh', 'Switch to Vietnamese'));
+  $('#tTheme').setAttribute('aria-label', L('Đổi chế độ sáng / tối', 'Toggle light / dark mode'));
+  $('#fdiscEn').hidden = LANG !== 'en';
+  if (D) $('#ftime').textContent = L('Dữ liệu tổng hợp, cập nhật lúc ', 'Compiled data, updated at ') + vnTime(D.generatedAt);
+}
+$('#tTheme').addEventListener('click', () => { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); if (D) route(true); });
+$('#tLang').addEventListener('click', () => { LANG = LANG === 'en' ? 'vi' : 'en'; document.documentElement.lang = LANG; lsSet('sih_lang', LANG); paintChrome(); if (D) route(true); });
+document.addEventListener('click', e => { const b = e.target.closest('.seg button[data-mode]'); if (b) setMode(b.dataset.mode); });
+setTheme(document.documentElement.dataset.theme || 'light');
+const viewbar = right => `<div class="viewbar"><div class="seg" role="group" aria-label="${L('Mức chi tiết', 'Detail level')}">
+  <button type="button" data-mode="short" class="${document.documentElement.dataset.mode !== 'full' ? 'on' : ''}">${L('Gọn', 'Short')}</button>
+  <button type="button" data-mode="full" class="${document.documentElement.dataset.mode === 'full' ? 'on' : ''}">${L('Chi tiết', 'Detailed')}</button></div>${right || ''}</div>`;
+
+/* ---------- câu nhận định tiếng Anh (cùng logic với bản tiếng Việt máy An viết sẵn) ---------- */
+function enTech(s) {
+  const out = [], p = s.price, m = s.ma;
+  if (m.ma20 != null && m.ma50 != null) {
+    const ls = [['MA20', m.ma20], ['MA50', m.ma50], ['MA200', m.ma200]].filter(x => x[1] != null);
+    const up = ls.filter(x => p >= x[1]).map(x => x[0]), dn = ls.filter(x => p < x[1]).map(x => x[0]);
+    const join = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
+    let t = `Price ${nf(p)} is ` + [up.length ? 'above ' + join(up) : '', dn.length ? (up.length ? 'but below ' : 'below ') + join(dn) : ''].filter(Boolean).join(' ');
+    t += s.trend === 'tang' ? ', an uptrend structure.' : s.trend === 'giam' ? ', a downtrend structure.' : ', moving sideways with no clear direction.';
+    out.push(t);
+  }
+  const bits = [];
+  if (s.rsi14 != null) bits.push(s.rsi14 > 70 ? `RSI ${f1(s.rsi14)} is in the hot zone, prone to swings` : s.rsi14 < 30 ? `RSI ${f1(s.rsi14)} is oversold` : `RSI ${f1(s.rsi14)} is neutral`);
+  if (s.macd.cross === 'up') bits.push('MACD crossed above its signal line in the last 5 sessions');
+  else if (s.macd.cross === 'down') bits.push('MACD crossed below its signal line in the last 5 sessions');
+  if (bits.length) out.push(bits.join('; ') + '.');
+  if (s.vol20) { const x = s.vol / s.vol20; if (x > 1.5) out.push(`Volume spiked to ${f1(x)}x the 20-session average.`); else if (x < 0.5) out.push('Latest volume was under half the 20-session average.'); }
+  return out.slice(0, 3).join(' ');
+}
+function enFund(s) {
+  const f = s.fa, med = D.medianPE; if (!f) return 'No financial data for this ticker yet.';
+  const out = [];
+  if (f.roe != null) out.push(`ROE ${f1(f.roe * 100)}%, ${f.roe >= 0.15 ? 'above' : 'below'} the 15% mark commonly used for capital efficiency.`);
+  const b = [];
+  if (f.pe != null && med != null) b.push(`P/E ${f1(f.pe)}x, ${f.pe <= med ? 'at or below' : 'above'} the median of tracked stocks (${f1(med)}x)`);
+  if (f.profitQoQ != null) b.push(Math.abs(f.profitQoQ) < 0.005 ? 'latest quarterly profit roughly flat vs the previous quarter' : `latest quarterly profit ${f.profitQoQ >= 0 ? 'up' : 'down'} ${f1(Math.abs(f.profitQoQ) * 100)}% vs the previous quarter`);
+  if (b.length) out.push(cap1(b.join(', ')) + '.');
+  return out.join(' ');
+}
+function enRisks(s) {
+  const f = s.fa || {}, out = [];
+  if (f.type === 'co' && f.debtEquity != null && f.debtEquity > 1.5) out.push(`Debt to equity ${f1(f.debtEquity)}x, fairly high leverage.`);
+  if (f.type === 'bank' && f.npl != null && f.npl > 0.02) out.push(`Bad-debt ratio ${f1(f.npl * 100)}%, above the 2% mark.`);
+  if (f.profitQoQ != null && f.profitQoQ < -0.2) out.push(`Latest quarterly profit fell ${f1(-f.profitQoQ * 100)}% vs the previous quarter.`);
+  if (s.rsi14 != null && s.rsi14 > 75) out.push(`RSI ${f1(s.rsi14)}, a short-term run-up that may cool off.`);
+  if (s.range52w.high && s.price / s.range52w.high - 1 < -0.25) out.push(`Price is ${f1((1 - s.price / s.range52w.high) * 100)}% below its 52-week high.`);
+  if (s.vol20 != null && s.vol20 * s.price * 1000 < 20e9) out.push('Average daily turnover is under 20 billion VND; large orders may move the price.');
+  if (f.foreignMax > 0 && f.foreignHold != null && f.foreignMax - f.foreignHold < 1) out.push('Foreign ownership room is nearly full.');
+  return out.length ? out.slice(0, 3) : ['No standout risk in the numbers; keep an eye on the overall market.'];
+}
+const noteTech = s => LANG === 'en' ? enTech(s) : s.notes.tech;
+const noteFund = s => LANG === 'en' ? enFund(s) : s.notes.fund;
+const noteRisks = s => LANG === 'en' ? enRisks(s) : s.notes.risks;
+
+/* ---------- điểm cộng / cần để ý / theo giá mua của khách ---------- */
+function insight(s, cost) {
+  const pros = [], cons = [], mine = [], f = s.fa || {}, m = s.ma, med = D.medianPE, p = s.price;
+  if (s.trend === 'tang') pros.push(L('Giá đang trong xu hướng tăng', 'Price is in an uptrend'));
+  if (m.ma200 != null && p >= m.ma200) pros.push(L(`Giá vẫn trên MA200 (${nf(m.ma200)}), xu hướng dài hạn chưa gãy`, `Still above MA200 (${nf(m.ma200)}), long-term trend intact`));
+  if (s.rsi14 != null && s.rsi14 < 35) pros.push(L(`RSI ${f1(s.rsi14)}, sát vùng quá bán, lực bán đã ra khá mạnh`, `RSI ${f1(s.rsi14)}, near oversold — much of the selling may be done`));
+  if (f.roe != null && f.roe >= 0.15) pros.push(L(`ROE ${f1(f.roe * 100)}%, doanh nghiệp dùng vốn hiệu quả`, `ROE ${f1(f.roe * 100)}%, efficient use of capital`));
+  if (f.pe != null && f.pe > 0 && med != null && f.pe <= med * 0.85) pros.push(L(`P/E ${f1(f.pe)} lần, rẻ hơn mức giữa ${f1(med)} lần`, `P/E ${f1(f.pe)}x, cheaper than the ${f1(med)}x median`));
+  if (f.profitQoQ != null && f.profitQoQ >= 0.1) pros.push(L(`Lợi nhuận quý tăng ${f1(f.profitQoQ * 100)}% so với quý trước`, `Quarterly profit up ${f1(f.profitQoQ * 100)}% QoQ`));
+  if (f.divYield != null && f.divYield >= 0.04) pros.push(L(`Cổ tức tiền mặt khoảng ${f1(f.divYield * 100)}% theo giá hiện tại`, `Cash dividend about ${f1(f.divYield * 100)}% at today's price`));
+  const sp = (s.supports || [])[0], rs = (s.resistances || [])[0];
+  if (sp != null && (p / sp - 1) < 0.03) pros.push(L(`Đang sát hỗ trợ ${nf(sp)}`, `Sitting close to support at ${nf(sp)}`));
+  if (s.trend === 'giam') cons.push(L('Xu hướng giá đang giảm', 'Price is in a downtrend'));
+  ((s.hub && s.hub.why) || []).forEach(w => cons.push(whyTxt(w)));
+  if (m.ma200 != null && p < m.ma200) cons.push(L(`Giá dưới MA200 (${nf(m.ma200)})`, `Below MA200 (${nf(m.ma200)})`));
+  if (s.rsi14 != null && s.rsi14 > 70) cons.push(L(`RSI ${f1(s.rsi14)}, tăng nóng, dễ rung lắc`, `RSI ${f1(s.rsi14)}, running hot`));
+  if (f.profitQoQ != null && f.profitQoQ < -0.2) cons.push(L(`Lợi nhuận quý giảm ${f1(-f.profitQoQ * 100)}% so với quý trước`, `Quarterly profit down ${f1(-f.profitQoQ * 100)}% QoQ`));
+  if (f.type === 'co' && f.debtEquity != null && f.debtEquity > 1.5) cons.push(L(`Nợ gấp ${f1(f.debtEquity)} lần vốn chủ`, `Debt is ${f1(f.debtEquity)}x equity`));
+  if (f.type === 'bank' && f.npl != null && f.npl > 0.02) cons.push(L(`Nợ xấu ${f1(f.npl * 100)}%, trên mốc 2%`, `Bad debt ${f1(f.npl * 100)}%, above 2%`));
+  if (cost) {
+    const pnl = (p / cost - 1) * 100;
+    mine.push(pnl >= 0 ? L(`Bạn đang lãi ${f1(pnl)}% so với giá mua ${nf(cost)}.`, `You're up ${f1(pnl)}% from your ${nf(cost)} buy price.`)
+      : L(`Bạn đang lỗ ${f1(-pnl)}%, giá cần tăng ${f1((cost / p - 1) * 100)}% để về giá mua ${nf(cost)}.`, `You're down ${f1(-pnl)}%; price needs +${f1((cost / p - 1) * 100)}% to get back to ${nf(cost)}.`));
+    if (cost > p) {
+      const block = (s.resistances || []).filter(r => r > p && r < cost);
+      if (block.length) mine.push(L(`Trên đường về giá mua có kháng cự ${block.map(v => nf(v)).join(', ')}, giá thường chững lại ở đây.`, `Resistance at ${block.map(v => nf(v)).join(', ')} sits between today's price and yours; price often stalls there.`));
+    } else if (sp != null) mine.push(L(`Hỗ trợ gần nhất ${nf(sp)}, cách giá hiện tại ${f1((1 - sp / p) * 100)}%, ${sp > cost ? 'vẫn cao hơn giá mua của bạn' : 'đã thấp hơn giá mua của bạn'}.`, `Nearest support ${nf(sp)}, ${f1((1 - sp / p) * 100)}% below today's price, ${sp > cost ? 'still above your buy price' : 'already below your buy price'}.`));
+    const r = s.range52w;
+    if (r && r.high > r.low) { const z = (cost - r.low) / (r.high - r.low); mine.push(z > 1 ? L(`Giá mua của bạn cao hơn cả đỉnh 52 tuần (${nf(r.high)}).`, `Your buy price is above the 52-week high (${nf(r.high)}).`) : z < 0 ? L(`Giá mua của bạn thấp hơn cả đáy 52 tuần (${nf(r.low)}).`, `Your buy price is below the 52-week low (${nf(r.low)}).`) : z >= 0.67 ? L('Giá mua của bạn nằm ở vùng cao trong biên 52 tuần.', 'Your buy price sits in the upper part of the 52-week range.') : z <= 0.33 ? L('Giá mua của bạn nằm ở vùng thấp trong biên 52 tuần.', 'Your buy price sits in the lower part of the 52-week range.') : L('Giá mua của bạn nằm giữa biên 52 tuần.', 'Your buy price sits mid-range for the past 52 weeks.')); }
+  }
+  return { pros, cons, mine };
+}
+function insightBox(I, n) {
+  const li = a => a.slice(0, n).map(t => `<li>${esc(t)}</li>`).join('');
+  return `<div class="ins">
+    <div class="p"><div class="h">${L('Điểm cộng', 'Strengths')}</div>${I.pros.length ? `<ul>${li(I.pros)}</ul>` : `<div class="small muted">${L('Chưa thấy điểm cộng nổi bật trong số liệu.', 'No standout strength in the numbers.')}</div>`}</div>
+    <div class="c"><div class="h">${L('Cần để ý', 'Watch out')}</div>${I.cons.length ? `<ul>${li(I.cons)}</ul>` : `<div class="small muted">${L('Chưa thấy điểm đáng lo trong số liệu.', 'Nothing worrying in the numbers.')}</div>`}</div>
+    ${I.mine.length ? `<div class="me"><div class="h">${L('Với giá mua của bạn', 'At your buy price')}</div><ul>${li(I.mine)}</ul></div>` : ''}
+  </div>`;
+}
+
+/* ---------- chấm điểm danh mục ---------- */
+const GRADE = { pos: ['Đang khỏe', 'Strong', 'var(--up)'], mid: ['Trung bình', 'Neutral', 'var(--ref)'], neg: ['Đang yếu', 'Weak', 'var(--dn)'], na: ['Chưa chấm', 'Not scored', 'var(--tx2)'] };
+const gTxt = g => LANG === 'en' ? GRADE[g][1] : GRADE[g][0];
+const gCol = g => GRADE[g][2];
 const scColor = v => v == null ? 'var(--tx2)' : v >= 60 ? 'var(--up)' : v >= 50 ? 'var(--ref)' : 'var(--dn)';
-const scLabel = v => v == null ? 'Chưa đủ dữ liệu' : v >= 60 ? 'Tốt' : v >= 50 ? 'Trung bình' : 'Yếu';
+const scLabel = v => v == null ? L('Chưa đủ dữ liệu', 'Not enough data') : v >= 60 ? L('Tốt', 'Good') : v >= 50 ? L('Trung bình', 'Average') : L('Yếu', 'Weak');
 const rkColor = v => v == null ? 'var(--tx2)' : v < 30 ? 'var(--up)' : v <= 60 ? 'var(--ref)' : 'var(--dn)';
-const rkLabel = v => v == null ? 'Chưa đủ dữ liệu' : v < 30 ? 'Thấp' : v <= 60 ? 'Cần theo dõi' : 'Cao';
-function pfLoad() { try { const r = JSON.parse(localStorage.getItem('sih_pf') || '[]'); return Array.isArray(r) ? r.filter(x => x && typeof x === 'object').slice(0, 20).map(x => ({ c: String(x.c || ''), p: String(x.p || ''), w: String(x.w || '') })) : []; } catch (e) { return []; } }
+const rkLabel = v => v == null ? L('Chưa đủ dữ liệu', 'Not enough data') : v < 30 ? L('Thấp', 'Low') : v <= 60 ? L('Cần theo dõi', 'Watch') : L('Cao', 'High');
+function pfLoad() { try { const r = JSON.parse(lsGet('sih_pf') || '[]'); return Array.isArray(r) ? r.filter(x => x && typeof x === 'object').slice(0, 20).map(x => ({ c: String(x.c || ''), p: String(x.p || ''), w: String(x.w || '') })) : []; } catch (e) { return []; } }
 let pfRows = pfLoad();
-function pfSave() { try { localStorage.setItem('sih_pf', JSON.stringify(pfRows)); } catch (e) {} }
+function pfSave() { lsSet('sih_pf', JSON.stringify(pfRows)); }
 // "27.500" -> 27500 · "27,5" -> 27.5 · "27.5" -> 27.5
 function numIn(v) {
   let t = String(v == null ? '' : v).trim().replace(/\s/g, ''); if (!t) return null;
   t = t.replace(/\.(?=\d{3}(?!\d))/g, '').replace(',', '.');
   const x = parseFloat(t); return isFinite(x) && x > 0 ? x : null;
 }
+const costOf = (raw, price) => { let c = numIn(raw); if (c != null && price != null && price < 1000 && c >= 1000) c = c / 1000; return c; };
 function pfCalc() {
   const regime = D.market.regime;
   const rows = pfRows.filter(r => r.c.trim()).map(r => {
     const code = r.c.trim().toUpperCase(), s = D.stocks.find(x => x.code === code) || null;
-    const price = s ? s.price : null;
-    let cost = numIn(r.p); if (cost != null && price != null && price < 1000 && cost >= 1000) cost = cost / 1000;   // gõ 27500 hay 27,5 đều được
+    const price = s ? s.price : null, cost = costOf(r.p, price);
     const pnl = price != null && cost ? (price / cost - 1) * 100 : null;
     const h = s && s.hub ? s.hub : null;
     const score = h ? h.sc : null, grade = h && h.sc != null ? h.g : 'na';
     const warn = !!(h && h.w) || (pnl != null && pnl <= -7) || grade === 'neg';
-    return { code, s, price, cost, pnl, score, grade, warn, tech: !!(h && h.w), wIn: numIn(r.w) };
+    return { code, s, price, cost, pnl, score, grade, warn, wIn: numIn(r.w) };
   });
   const given = rows.filter(x => x.wIn != null), sumGiven = given.reduce((a, x) => a + x.wIn, 0), nMiss = rows.length - given.length;
   const rem = 100 - sumGiven, each = nMiss ? (rem > 0 ? rem / nMiss : 100 / rows.length) : 0;
   rows.forEach(x => { x.w = x.wIn != null ? x.wIn : (given.length ? each : 100 / rows.length); });
   const tot = rows.reduce((a, x) => a + x.w, 0) || 1; rows.forEach(x => { x.w = x.w / tot * 100; });
-  const wavg = f => { const L = rows.filter(x => f(x) != null); const w = L.reduce((a, x) => a + x.w, 0); return w ? L.reduce((a, x) => a + f(x) * x.w, 0) / w : null; };
+  const wavg = f => { const A = rows.filter(x => f(x) != null); const w = A.reduce((a, x) => a + x.w, 0); return w ? A.reduce((a, x) => a + f(x) * x.w, 0) / w : null; };
   const strength = wavg(x => x.score), pnl = wavg(x => x.pnl);
   const withData = rows.filter(x => x.grade !== 'na'), wData = withData.reduce((a, x) => a + x.w, 0);
   let risk = null;
@@ -330,158 +573,279 @@ const bar = (v, c) => `<div class="pfbar"><i style="width:${v == null ? 0 : Math
 const n0 = v => v == null ? '–' : Math.round(v);
 function pfInputs() {
   if (!pfRows.length) pfRows = [{ c: '', p: '', w: '' }, { c: '', p: '', w: '' }, { c: '', p: '', w: '' }];
-  return `<div class="pfin"><span class="h">Mã</span><span class="h">Giá mua</span><span class="h">Tỷ trọng %</span><span></span>
-    ${pfRows.map((r, i) => `<input class="code" data-i="${i}" data-f="c" value="${esc(r.c)}" placeholder="FPT" list="vn30list" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Mã dòng ${i + 1}">
-      <input data-i="${i}" data-f="p" value="${esc(r.p)}" placeholder="vd 95,5" inputmode="decimal" aria-label="Giá mua dòng ${i + 1}">
-      <input data-i="${i}" data-f="w" value="${esc(r.w)}" placeholder="chia đều" inputmode="decimal" aria-label="Tỷ trọng dòng ${i + 1}">
-      <button class="x" data-del="${i}" aria-label="Xoá dòng ${i + 1}">✕</button>`).join('')}</div>
-    <datalist id="vn30list">${D.stocks.map(s => `<option value="${esc(s.code)}">${esc(s.name)}</option>`).join('')}</datalist>`;
+  return `<div class="pfin"><span class="h">${L('Mã', 'Ticker')}</span><span class="h">${L('Giá mua', 'Buy price')}</span><span class="h">${L('Tỷ trọng', 'Weight')}</span><span></span>
+    ${pfRows.map((r, i) => `<input class="code" data-i="${i}" data-f="c" value="${esc(r.c)}" placeholder="FPT" list="pflist" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${L('Mã dòng', 'Ticker row')} ${i + 1}">
+      <span class="pw"><input class="price" data-i="${i}" data-f="p" value="${esc(r.p)}" placeholder="${L('chạm vào', 'tap')}" inputmode="decimal" aria-label="${L('Giá mua dòng', 'Buy price row')} ${i + 1}"></span>
+      <input data-i="${i}" data-f="w" value="${esc(r.w)}" placeholder="${L('đều', 'equal')}" inputmode="decimal" aria-label="${L('Tỷ trọng dòng', 'Weight row')} ${i + 1}">
+      <button class="x" type="button" data-del="${i}" aria-label="${L('Xoá dòng', 'Remove row')} ${i + 1}">✕</button>
+      <div class="pick" id="pick${i}" hidden></div>`).join('')}</div>
+    <datalist id="pflist">${D.stocks.map(s => `<option value="${esc(s.code)}">${esc(s.name)}</option>`).join('')}</datalist>`;
 }
 function pfMsg(P, focus) {
-  const lines = P.rows.map(x => `- ${x.code}${x.cost ? ' giá ' + nf(x.cost, x.cost < 1000 ? 2 : 0) : ''}${P.rows.length > 1 ? ', ' + Math.round(x.w) + '%' : ''}`);
+  const lines = P.rows.map(x => `- ${x.code}${x.cost ? ' giá ' + x.cost.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : ''}${P.rows.length > 1 ? ', ' + Math.round(x.w) + '%' : ''}`);
   return `Chào An, danh mục của mình:\n${lines.join('\n')}\nTrang Stock Insight Hub chấm ${n0(P.total)}/100. Xử lý thế nào với cổ phiếu ${focus} vậy An?`;
 }
-// Phần mở cho khách: vì sao danh mục ra điểm này (chỉ dùng số đã hiện trên trang)
 function pfWhy(P) {
   const sc = P.rows.filter(x => x.score != null), out = [];
   if (!sc.length) return '';
   if (sc.length >= 2) {
     const o = sc.slice().sort((a, b) => b.score - a.score), hi = o[0], lo = o[o.length - 1];
-    out.push(`Mã mạnh nhất là ${esc(hi.code)} (${n0(hi.score)} điểm), yếu nhất là ${esc(lo.code)} (${n0(lo.score)} điểm).`);
-  } else out.push(`${esc(sc[0].code)} được ${n0(sc[0].score)} điểm, mức ${GRADE[sc[0].grade][0].toLowerCase()}.`);
+    out.push(L(`Mã mạnh nhất là ${esc(hi.code)} (${n0(hi.score)} điểm), yếu nhất là ${esc(lo.code)} (${n0(lo.score)} điểm).`, `Strongest: ${esc(hi.code)} (${n0(hi.score)}), weakest: ${esc(lo.code)} (${n0(lo.score)}).`));
+  } else out.push(L(`${esc(sc[0].code)} được ${n0(sc[0].score)} điểm, mức ${gTxt(sc[0].grade).toLowerCase()}.`, `${esc(sc[0].code)} scores ${n0(sc[0].score)} (${gTxt(sc[0].grade).toLowerCase()}).`));
   const wd = P.rows.filter(x => x.grade !== 'na'), wData = wd.reduce((a, x) => a + x.w, 0), ww = wd.filter(x => x.warn);
-  if (ww.length && wData) out.push(`${Math.round(ww.reduce((a, x) => a + x.w, 0) / wData * 100)}% tỷ trọng đang có cảnh báo hoặc đánh giá tiêu cực (${ww.map(x => esc(x.code)).join(', ')}).`);
+  if (ww.length && wData) out.push(L(`${Math.round(ww.reduce((a, x) => a + x.w, 0) / wData * 100)}% tỷ trọng đang có tín hiệu cần để ý (${ww.map(x => esc(x.code)).join(', ')}).`, `${Math.round(ww.reduce((a, x) => a + x.w, 0) / wData * 100)}% of the weight has a warning sign (${ww.map(x => esc(x.code)).join(', ')}).`));
   const dn = sc.filter(x => x.s.trend === 'giam');
-  if (dn.length) out.push(`${dn.length}/${sc.length} mã đang trong xu hướng giảm${dn.length < sc.length ? ': ' + dn.map(x => esc(x.code)).join(', ') : ''}.`);
-  if (D.market.regime === 'down') out.push('VN-Index đang trong nhịp giảm, rủi ro chung của thị trường cao hơn bình thường.');
+  if (dn.length) out.push(L(`${dn.length}/${sc.length} mã đang trong xu hướng giảm${dn.length < sc.length ? ': ' + dn.map(x => esc(x.code)).join(', ') : ''}.`, `${dn.length}/${sc.length} holdings are in a downtrend${dn.length < sc.length ? ': ' + dn.map(x => esc(x.code)).join(', ') : ''}.`));
+  if (D.market.regime === 'down') out.push(L('VN-Index đang trong nhịp giảm, rủi ro chung của thị trường cao hơn bình thường.', 'VN-Index is in a down leg, so overall market risk is higher than usual.'));
   const big = P.rows.filter(x => x.w > 40).sort((a, b) => b.w - a.w)[0];
-  if (big) out.push(`${esc(big.code)} chiếm ${Math.round(big.w)}% danh mục, quá mức 40%, riêng mã này giảm là cả danh mục bị ảnh hưởng.`);
+  if (big) out.push(L(`${esc(big.code)} chiếm ${Math.round(big.w)}% danh mục, quá mức 40%, riêng mã này giảm là cả danh mục bị ảnh hưởng.`, `${esc(big.code)} is ${Math.round(big.w)}% of the portfolio (over 40%), so it alone can swing the whole thing.`));
   const gw = {}; P.rows.filter(x => x.s).forEach(x => gw[x.s.group] = (gw[x.s.group] || 0) + x.w);
   const g = Object.entries(gw).sort((a, b) => b[1] - a[1])[0];
-  if (g && g[1] >= 60 && P.rows.length >= 2 && g[0] !== 'Khác') out.push(`${Math.round(g[1])}% vốn dồn vào nhóm ${esc(g[0])}, các mã cùng ngành thường lên xuống cùng nhau.`);
-  return `<div class="why"><div class="pfk">Vì sao danh mục được ${n0(P.total)} điểm</div><ul>${out.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+  if (g && g[1] >= 60 && P.rows.length >= 2 && g[0] !== 'Khác') out.push(L(`${Math.round(g[1])}% vốn dồn vào nhóm ${esc(g[0])}, các mã cùng ngành thường lên xuống cùng nhau.`, `${Math.round(g[1])}% sits in ${esc(gName(g[0]))}; stocks in one sector tend to move together.`));
+  return `<div class="why"><div class="pfk">${L(`Vì sao danh mục được ${n0(P.total)} điểm`, `Why the portfolio scores ${n0(P.total)}`)}</div><ul>${out.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
 }
 function pfResult() {
   const P = pfCalc();
   if (!P.rows.length) return '';
   const rows = P.rows.slice().sort((a, b) => b.w - a.w || (b.score || 0) - (a.score || 0));
   const nWarn = P.rows.filter(x => x.warn && x.grade !== 'na').length;
-  // Mã nên hỏi trước: có cảnh báo và tỷ trọng lớn nhất, không có thì mã điểm thấp nhất
   const focusRow = P.rows.filter(x => x.warn && x.grade !== 'na').sort((a, b) => b.w - a.w)[0]
     || P.rows.filter(x => x.score != null).sort((a, b) => a.score - b.score)[0] || P.rows[0];
   const focus = focusRow.code;
+  const nIns = document.documentElement.dataset.mode === 'full' ? 3 : 2;
   return `<div class="pfres">
-    <div class="pfhead"><div><div class="pfk">Điểm danh mục</div><div class="pfbig num" style="color:${scColor(P.total)}">${n0(P.total)} <small>/100</small></div></div>
-      <div style="text-align:right"><div class="pfk">Lãi/lỗ tạm tính</div><div class="num" style="font-size:20px;font-weight:700;color:${P.pnl == null ? 'var(--tx2)' : P.pnl >= 0 ? 'var(--up)' : 'var(--dn)'}">${P.pnl == null ? '–' : pctTxt(P.pnl)}</div></div></div>
+    <div class="pfhead"><div><div class="pfk">${L('Điểm danh mục', 'Portfolio score')}</div><div class="pfbig num" style="color:${scColor(P.total)}">${n0(P.total)} <small>/100</small></div></div>
+      <div style="text-align:right"><div class="pfk">${L('Lãi/lỗ tạm tính', 'Est. P/L')}</div><div class="num" style="font-family:var(--serif);font-size:24px;color:${P.pnl == null ? 'var(--tx2)' : P.pnl >= 0 ? 'var(--up)' : 'var(--dn)'}">${P.pnl == null ? '–' : pctTxt(P.pnl)}</div></div></div>
     ${bar(P.total, scColor(P.total))}
     <div class="pfsub">
-      <div><div class="pfk">Sức mạnh cổ phiếu</div><div class="v num">${n0(P.strength)}/100</div><div class="small" style="color:${scColor(P.strength)}">${scLabel(P.strength)}</div></div>
-      <div><div class="pfk">Rủi ro danh mục</div><div class="v num">${n0(P.risk)}/100</div><div class="small" style="color:${rkColor(P.risk)}">${rkLabel(P.risk)}</div></div>
+      <div><div class="pfk">${L('Sức mạnh cổ phiếu', 'Stock strength')}</div><div class="v num">${n0(P.strength)}/100</div><div class="small" style="color:${scColor(P.strength)}">${scLabel(P.strength)}</div></div>
+      <div><div class="pfk">${L('Rủi ro danh mục', 'Portfolio risk')}</div><div class="v num">${n0(P.risk)}/100</div><div class="small" style="color:${rkColor(P.risk)}">${rkLabel(P.risk)}</div></div>
     </div>
     ${pfWhy(P)}
     ${rows.map(x => {
-      const g = GRADE[x.grade], meta = [];
-      let detail = '';
-      if (!x.s) meta.push(`Mã này chưa có trên trang, chưa chấm tự động <a class="btn mini js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(x.code)}">Xử lý thế nào với ${esc(x.code)}?</a>`);
-      else {
-        const s = x.s, t = TREND[s.trend] || TREND.di_ngang;
-        meta.push(`<span style="color:${g[1]}">${g[0]}</span>`);
-        meta.push(`<span><i class="dot" style="background:${t[1]}"></i> Xu hướng ${t[0].toLowerCase()}</span>`);
-        if (s.rsi14 != null) meta.push(`<span>RSI ${nf(s.rsi14, 0)}, ${s.rsi14 > 70 ? 'vùng nóng' : s.rsi14 < 30 ? 'vùng quá bán' : 'trung tính'}</span>`);
-        if (!x.cost) meta.push('<span>chưa nhập giá mua</span>');
-        const why = (s.hub && s.hub.why) || [], L = [];
-        why.forEach(w => L.push(`<div class="ref">⚠️ ${esc(w.charAt(0).toUpperCase() + w.slice(1))}</div>`));
-        if (x.pnl != null && x.pnl <= -7) L.push(`<div class="dn">Đang lỗ ${nf(-x.pnl, 1)}% so với giá mua</div>`);
-        const sp = (s.supports || [])[0], rs = (s.resistances || [])[0];
-        if (sp != null || rs != null) L.push(`<div class="num">${sp != null ? `Hỗ trợ gần ${nf(sp)} (${pctTxt((sp / s.price - 1) * 100)})` : ''}${sp != null && rs != null ? ' · ' : ''}${rs != null ? `Kháng cự gần ${nf(rs)} (${pctTxt((rs / s.price - 1) * 100)})` : ''}</div>`);
-        L.push('<div>🔒 Hướng xử lý: <span class="blur" aria-hidden="true">giữ tiếp, theo dõi mốc 00,0</span></div>');
-        detail = `<div class="det">${L.join('')}</div>`;
-      }
-      return `<div class="pfr"><div class="l1"><b>${esc(x.code)}</b><span class="small muted num">${Math.round(x.w)}%</span><span class="sp"></span>
-        <span class="num small" style="color:${x.pnl == null ? 'var(--tx2)' : x.pnl >= 0 ? 'var(--up)' : 'var(--dn)'}">${x.pnl == null ? '–' : pctTxt(x.pnl)}</span><span class="sc num" style="color:${g[1]}">${n0(x.score)}</span></div>
-        ${x.s ? bar(x.score, g[1]) : ''}<div class="meta">${meta.join('')}</div>${detail}</div>`;
+      if (!x.s) return `<div class="pfr"><div class="l1"><b style="font-size:17px">${esc(x.code)}</b><span class="small muted num">${Math.round(x.w)}%</span></div>
+        <div class="meta">${L('Mã này chưa có trên trang, chưa chấm tự động', 'Not on the site yet, so not scored')} <a class="btn mini js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(x.code)}">${L(`Xử lý thế nào với ${esc(x.code)}?`, `Ask about ${esc(x.code)}`)}</a></div></div>`;
+      const s = x.s, t = TREND[s.trend] || TREND.di_ngang;
+      return `<div class="pfr"><div class="l1"><a href="#${esc(x.code)}">${esc(x.code)}</a><span class="small muted num">${Math.round(x.w)}%</span><span class="sp"></span>
+        <span class="num small" style="color:${x.pnl == null ? 'var(--tx2)' : x.pnl >= 0 ? 'var(--up)' : 'var(--dn)'}">${x.pnl == null ? L('chưa có giá mua', 'no buy price') : pctTxt(x.pnl)}</span><span class="sc num" style="color:${gCol(x.grade)}">${n0(x.score)}</span></div>
+        ${bar(x.score, gCol(x.grade))}
+        <div class="meta"><span style="color:${gCol(x.grade)};font-weight:600">${gTxt(x.grade)}</span><span><i class="dot" style="background:${t[1]}"></i> ${L('Xu hướng', 'Trend')} ${trendTxt(s.trend).toLowerCase()}</span>${s.rsi14 != null ? `<span>RSI ${nf(s.rsi14, 0)}</span>` : ''}</div>
+        ${insightBox(insight(s, x.cost), nIns)}
+        <div class="small" style="margin-top:8px">🔒 ${L('Hướng xử lý', 'What to do')}: <span class="blur" aria-hidden="true">${L('giữ tiếp, theo dõi mốc 00,0', 'hold, watch level 00.0')}</span></div></div>`;
     }).join('')}
+    <p class="caveat">${L('Điểm đo sức mạnh giá ngắn hạn theo bộ tiêu chí, không phải đánh giá chất lượng doanh nghiệp. Mã điểm thấp vẫn có thể là doanh nghiệp tốt đang điều chỉnh, vì vậy hãy đọc cả phần điểm cộng.', 'The score measures short-term price strength, not company quality. A low score can still be a good business in a pullback, so read the strengths too.')}</p>
     <div class="hook" style="margin-top:16px">
-      <h3>${nWarn ? `Danh mục có ${nWarn} mã đang có cảnh báo. Bạn đã có kế hoạch cho ${esc(focus)} chưa?` : P.total != null && P.total >= 60 ? 'Danh mục đang khỏe. Giữ đến lúc nào thì chốt?' : 'Điểm chưa cao. Mã nào giữ, mã nào cần xử lý trước?'}</h3>
-      <ul class="locks"><li>🔒 Mã nào giữ tiếp, mã nào cần xử lý trước</li><li>🔒 Mốc cắt lỗ, chốt lời theo đúng giá mua của bạn</li><li>🔒 Tỷ trọng hợp với số vốn và khẩu vị của bạn</li></ul>
-      <div class="acts"><a class="btn gold js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(focus)}" data-msg="${esc(pfMsg(P, focus))}">Xử lý thế nào với cổ phiếu ${esc(focus)}?</a></div>
-      <p class="small muted" style="margin:10px 0 0">Bấm nút là danh mục của bạn được copy sẵn, mở Zalo dán vào gửi An.</p>
+      <h3>${nWarn ? L(`Danh mục có ${nWarn} mã cần để ý. Bạn đã có kế hoạch cho ${esc(focus)} chưa?`, `${nWarn} holding(s) need attention. Do you have a plan for ${esc(focus)}?`) : P.total != null && P.total >= 60 ? L('Danh mục đang khỏe. Giữ đến lúc nào thì chốt?', 'Your portfolio looks healthy. When do you take profit?') : L('Điểm chưa cao. Mã nào giữ, mã nào cần xử lý trước?', 'Score is modest. Which to keep, which to handle first?')}</h3>
+      <ul class="locks"><li>🔒 ${L('Mã nào giữ tiếp, mã nào cần xử lý trước', 'Which to keep and which to handle first')}</li><li>🔒 ${L('Mốc cắt lỗ, chốt lời theo đúng giá mua của bạn', 'Stop-loss and take-profit levels for your buy price')}</li><li>🔒 ${L('Tỷ trọng hợp với số vốn và khẩu vị của bạn', 'Weights that fit your capital and risk appetite')}</li></ul>
+      <div class="acts"><a class="btn acc js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(focus)}" data-msg="${esc(pfMsg(P, focus))}">${L(`Xử lý thế nào với cổ phiếu ${esc(focus)}?`, `Ask An about ${esc(focus)}`)}</a></div>
+      <p class="small muted" style="margin:10px 0 0">${L('Bấm nút là danh mục của bạn được copy sẵn, mở Zalo dán vào gửi An.', 'Your portfolio is copied; paste it into Zalo to send to An.')}</p>
     </div>
-    <p class="small muted" style="margin:12px 0 0">Danh mục được lưu trên máy của bạn. Điểm tự cập nhật 8h sáng mỗi ngày giao dịch, sáng mai mở lại trang là có điểm mới.</p>
-    <details class="small muted" style="margin-top:8px"><summary>Cách tính điểm</summary>
-      <p style="margin:6px 0 0">Điểm từng mã (0–100) tổng hợp từ bộ tiêu chí kỹ thuật An dùng hằng ngày, theo giá đóng cửa phiên ${esc(dmy(D.lastSession))}. Điểm danh mục kết hợp sức mạnh các mã theo tỷ trọng với mức rủi ro: mã có cảnh báo kỹ thuật hoặc đang lỗ từ 7%, VN-Index đang giảm, một mã chiếm quá 40% danh mục. Đây là cách tổng hợp cho dễ nhìn, không nói trước giá sẽ lên hay xuống. Lãi/lỗ tính theo giá thô, chưa trừ phí.</p></details>
+    <p class="small muted" style="margin:12px 0 0">${L('Danh mục được lưu trên máy của bạn. Điểm tự cập nhật 8h sáng mỗi ngày giao dịch.', 'Your portfolio stays on this device. Scores refresh at 8am every trading day.')}</p>
+    <details class="small muted" style="margin-top:8px"><summary>${L('Cách tính điểm', 'How the score works')}</summary>
+      <p style="margin:6px 0 0">${L(`Điểm từng mã (0–100) tổng hợp từ bộ tiêu chí kỹ thuật An dùng hằng ngày, theo giá đóng cửa phiên ${esc(dmy(D.lastSession))}. Điểm danh mục kết hợp sức mạnh các mã theo tỷ trọng với mức rủi ro: mã có cảnh báo kỹ thuật hoặc đang lỗ từ 7%, VN-Index đang giảm, một mã chiếm quá 40% danh mục. Đây là cách tổng hợp cho dễ nhìn, không nói trước giá sẽ lên hay xuống. Lãi/lỗ tính theo giá thô, chưa trừ phí.`, `Each stock's score (0–100) combines the technical criteria An uses daily, based on the ${esc(dmy(D.lastSession))} close. The portfolio score blends weighted strength with risk: technical warnings or a 7%+ loss, a falling VN-Index, or one stock above 40%. It is a summary, not a prediction. P/L uses raw prices before fees.`)}</p></details>
   </div>`;
 }
 function renderPf(show) {
   const box = $('#pf'); if (!box) return;
-  if (!D.stocks.some(s => s.hub && s.hub.sc != null)) { box.innerHTML = '<h2>Chấm điểm danh mục của bạn</h2><p class="muted" style="margin:0">Ô chấm điểm đang cập nhật, bạn quay lại sau ít phút nhé.</p>'; return; }
+  if (pickChart) { try { pickChart.remove(); } catch (e) {} pickChart = null; }
+  const head = `<div class="kicker">${L('Mới', 'New')}</div><h2>${L('Chấm điểm danh mục của bạn', 'Score your portfolio')}</h2>`;
+  if (!D.stocks.some(s => s.hub && s.hub.sc != null)) { box.innerHTML = head + `<p class="lead">${L('Ô chấm điểm đang cập nhật, bạn quay lại sau ít phút nhé.', 'Scoring is updating, please check back in a few minutes.')}</p>`; return; }
   const has = pfRows.some(r => r.c.trim());
-  box.innerHTML = `<h2>Chấm điểm danh mục của bạn</h2>
-    <p class="lead">Nhập mã, giá mua và tỷ trọng (bỏ trống thì chia đều). Trang chấm bằng cùng bộ tiêu chí An dùng hằng ngày.</p>
-    ${pfInputs()}
-    <div class="pfacts"><button class="btn" id="pfAdd">+ Thêm mã</button><button class="btn gold" id="pfGo">Chấm điểm</button></div>
-    <div id="pfOut">${show && has ? pfResult() : ''}</div>`;
+  box.innerHTML = `${head}<hr class="rule">
+    <p class="lead">${L('Nhập mã và tỷ trọng. <b>Quên giá mua? Chạm vào ô giá mua</b>, biểu đồ của mã đó hiện ra, chạm vào chỗ bạn đã mua là giá tự điền.', 'Enter tickers and weights. <b>Forgot the buy price? Tap the buy price box</b> — the chart appears; tap where you bought and the price fills itself in.')}</p>
+    <div class="card">${pfInputs()}
+    <div class="pfacts"><button class="btn" type="button" id="pfAdd">${L('+ Thêm mã', '+ Add ticker')}</button><button class="btn acc" type="button" id="pfGo">${L('Chấm điểm', 'Score it')}</button></div>
+    <div id="pfOut">${show && has ? pfResult() : ''}</div></div>`;
   box.querySelectorAll('input[data-f]').forEach(el => el.addEventListener('input', () => {
     const r = pfRows[+el.dataset.i]; if (!r) return;
     r[el.dataset.f] = el.dataset.f === 'c' ? el.value.toUpperCase() : el.value; pfSave();
+    if (el.dataset.f === 'p') markPick(+el.dataset.i);
   }));
+  box.querySelectorAll('input[data-f="p"]').forEach(el => { el.addEventListener('focus', () => openPick(+el.dataset.i)); el.addEventListener('click', () => openPick(+el.dataset.i)); });
+  box.querySelectorAll('input[data-f="c"]').forEach(el => el.addEventListener('change', () => { const b = $('#pick' + el.dataset.i); if (b && !b.hidden) openPick(+el.dataset.i, true); }));
   box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { pfRows.splice(+b.dataset.del, 1); pfSave(); renderPf(true); }));
   $('#pfAdd').addEventListener('click', () => { pfRows.push({ c: '', p: '', w: '' }); pfSave(); renderPf(false); const ins = box.querySelectorAll('input.code'); ins[ins.length - 1].focus(); });
   $('#pfGo').addEventListener('click', () => {
     pfRows = pfRows.map(r => ({ c: r.c.trim().toUpperCase(), p: r.p.trim(), w: r.w.trim() })); pfSave();
-    if (!pfRows.some(r => r.c)) { toast('Bạn nhập ít nhất 1 mã nhé'); return; }
+    if (!pfRows.some(r => r.c)) { toast(L('Bạn nhập ít nhất 1 mã nhé', 'Enter at least one ticker')); return; }
     renderPf(true); const o = $('#pfOut .pfres'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+/* ---------- chạm ô giá mua -> hiện biểu đồ, chạm chỗ đã mua để điền giá ---------- */
+let pickLine = null, pickSeries = null;
+function chartTheme() {
+  return {
+    layout: { background: { type: 'solid', color: cssv('--card') }, textColor: cssv('--tx2'), fontFamily: 'Be Vietnam Pro, system-ui, sans-serif', fontSize: 12 },
+    grid: { vertLines: { color: cssv('--soft') }, horzLines: { color: cssv('--soft') } },
+    rightPriceScale: { borderColor: cssv('--line') }, timeScale: { borderColor: cssv('--line'), fixLeftEdge: true, fixRightEdge: true },
+    localization: { locale: loc(), priceFormatter: p => nf(p) },
+  };
+}
+function closePick() {
+  if (pickChart) { try { pickChart.remove(); } catch (e) {} pickChart = null; }
+  pickSeries = null; pickLine = null;
+  document.querySelectorAll('.pick').forEach(b => { b.hidden = true; b.innerHTML = ''; b.dataset.code = ''; });
+}
+function markPick(i) {
+  if (!pickSeries) return;
+  const s = D.stocks.find(x => x.code === (pfRows[i].c || '').trim().toUpperCase()); const cost = costOf(pfRows[i].p, s && s.price);
+  if (pickLine) { try { pickSeries.removePriceLine(pickLine); } catch (e) {} pickLine = null; }
+  if (cost) pickLine = pickSeries.createPriceLine({ price: cost, color: cssv('--acc'), lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: L('Giá của bạn', 'Your price') });
+}
+async function openPick(i, force) {
+  const box = $('#pick' + i); if (!box) return;
+  const code = ((pfRows[i] || {}).c || '').trim().toUpperCase(), s = D.stocks.find(x => x.code === code);
+  if (!force && box.dataset.code === code && !box.hidden && code) return;
+  closePick(); box.hidden = false; box.dataset.code = code;
+  if (!s) {
+    box.innerHTML = `<div class="pickhd"><span>${code ? L(`Mã ${esc(code)} chưa có trên trang nên chưa có biểu đồ, bạn nhập giá tay nhé.`, `${esc(code)} isn't on the site, so there's no chart — type the price.`) : L('Nhập mã ở ô bên trái trước, rồi chạm lại ô giá mua để xem biểu đồ và chọn chỗ bạn đã mua.', 'Type the ticker on the left first, then tap the buy price box again to pick it on the chart.')}</span><button class="x ib" type="button" aria-label="${L('Đóng', 'Close')}">✕</button></div>`;
+    box.querySelector('button').addEventListener('click', closePick); return;
+  }
+  box.innerHTML = `<div class="pickhd"><span>${L(`<b>Quên giá mua ${esc(code)}?</b> Chạm vào chỗ bạn đã mua trên biểu đồ, giá sẽ tự điền vào ô.`, `<b>Forgot your ${esc(code)} price?</b> Tap where you bought on the chart and it fills in.`)}</span><button class="x ib" type="button" aria-label="${L('Đóng', 'Close')}">✕</button></div>
+    <div class="pickc" id="pickc${i}"><div class="empty small">${L('Đang tải biểu đồ…', 'Loading chart…')}</div></div><div class="pickmsg small muted" id="pickm${i}">${L('Biểu đồ 6 tháng gần nhất. Chạm vào cây nến của phiên bạn mua.', 'Last 6 months. Tap the candle of the session you bought.')}</div>`;
+  box.querySelector('button').addEventListener('click', closePick);
+  let c; try { c = await chartData(code); } catch (e) { const el = $('#pickc' + i); if (el) el.innerHTML = `<div class="empty small">${L('Chưa tải được biểu đồ.', "Couldn't load the chart.")}</div>`; return; }
+  const el = $('#pickc' + i); if (!el || box.dataset.code !== code) return;
+  if (!window.LightweightCharts) { el.innerHTML = `<div class="empty small">${L('Chưa tải được biểu đồ.', "Couldn't load the chart.")}</div>`; return; }
+  el.innerHTML = '';
+  pickChart = LightweightCharts.createChart(el, Object.assign(chartTheme(), { autoSize: true, handleScroll: false, handleScale: false, crosshair: { mode: 0 } }));
+  pickSeries = pickChart.addCandlestickSeries({ upColor: cssv('--up'), downColor: cssv('--dn'), borderVisible: false, wickUpColor: cssv('--up'), wickDownColor: cssv('--dn'), priceLineVisible: false, lastValueVisible: false });
+  pickSeries.setData(c.ohlcv.map(r => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4] })));
+  pickChart.timeScale().fitContent();
+  markPick(i);
+  pickChart.subscribeClick(p => {
+    if (!p || !p.time) return;
+    const t = typeof p.time === 'string' ? p.time : `${p.time.year}-${String(p.time.month).padStart(2, '0')}-${String(p.time.day).padStart(2, '0')}`;
+    const r = c.ohlcv.find(x => x[0] === t); if (!r) return;
+    let price = r[4];
+    if (p.point && pickSeries) { const y = pickSeries.coordinateToPrice(p.point.y); if (y != null && isFinite(y)) price = Math.min(r[2], Math.max(r[3], y)); }
+    price = Math.round(price * 100) / 100;
+    const txt = price.toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+    const inp = document.querySelector(`input[data-i="${i}"][data-f="p"]`); if (inp) inp.value = txt;
+    pfRows[i].p = txt; pfSave(); markPick(i);
+    const m = $('#pickm' + i); if (m) m.innerHTML = L(`Đã điền <b>${esc(txt)}</b> (phiên ${dmy(t)}, nến ${nf(r[3])}–${nf(r[2])}). Chạm chỗ khác để đổi, hoặc sửa tay trong ô.`, `Filled <b>${esc(txt)}</b> (session ${dmy(t)}, range ${nf(r[3])}–${nf(r[2])}). Tap elsewhere to change it, or edit the box.`);
   });
 }
 
 /* ---------- sparkline ---------- */
 function spark(arr, up) {
   if (!arr || arr.length < 2) return '';
-  const w = 200, h = 42, mn = Math.min(...arr), mx = Math.max(...arr), sp = mx - mn || 1;
+  const w = 200, h = 34, mn = Math.min(...arr), mx = Math.max(...arr), sp = mx - mn || 1;
   const pts = arr.map((v, i) => `${(i / (arr.length - 1) * w).toFixed(1)},${(h - 3 - (v - mn) / sp * (h - 6)).toFixed(1)}`).join(' ');
-  const c = up ? 'var(--up)' : 'var(--dn)';
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${c}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${up ? 'var(--up)' : 'var(--dn)'}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
 }
 
 /* ---------- trang chủ ---------- */
-function idxCard(name, x) {
+const TREND = { tang: ['var(--up)'], giam: ['var(--dn)'], di_ngang: ['var(--ref)'] };
+Object.keys(TREND).forEach(k => TREND[k] = [null, TREND[k][0]]);
+const trendTxt = k => ({ tang: L('Tăng', 'Up'), giam: L('Giảm', 'Down'), di_ngang: L('Đi ngang', 'Sideways') })[k] || L('Đi ngang', 'Sideways');
+function statIdx(name, x) {
   const c = cls(x.chg);
-  return `<div class="card idx"><div class="nm">${esc(name)}</div>
-    <div class="v num">${nf(x.close)}</div>
-    <div class="c num ${c}">${arrow(x.chg)} ${sgn(x.chg)}${nf(x.chg)} (${pctTxt(x.chgPct)})</div>
-    ${spark(x.spark, x.spark[x.spark.length - 1] >= x.spark[0])}</div>`;
+  return `<div class="stat"><div class="k">${esc(name)}</div><div class="v num">${nf(x.close)}</div>
+    <div class="c num ${c}">${arrow(x.chg)} ${sgn(x.chg)}${nf(x.chg)} (${pctTxt(x.chgPct)})</div>${spark(x.spark, x.spark[x.spark.length - 1] >= x.spark[0])}</div>`;
+}
+function groupStats() {
+  const g = {};
+  D.stocks.forEach(s => { if (s.chgPct == null) return; (g[s.group] = g[s.group] || []).push(s); });
+  return Object.entries(g).filter(([k, a]) => a.length >= 2).map(([k, a]) => ({ g: k, n: a.length, avg: a.reduce((x, s) => x + s.chgPct, 0) / a.length, up: a.filter(s => s.chg > 0).length }))
+    .sort((a, b) => b.avg - a.avg);
+}
+function heroText() {
+  const vi = D.market.vnindex, b = D.market.breadth, tot = b.up + b.down + b.flat || 1;
+  const mood = b.up > b.down * 1.5 ? L('sắc xanh lan rộng', 'as buyers take control') : b.down > b.up * 1.5 ? L('áp lực bán bao trùm', 'as sellers dominate') : L('hai phe giằng co', 'in a tug-of-war');
+  const h = LANG === 'en' ? `VN-Index ${vi.chg >= 0 ? 'up' : 'down'} ${nf(Math.abs(vi.chgPct))}% ${mood}` : `VN-Index ${vi.chg >= 0 ? 'tăng' : 'giảm'} ${nf(Math.abs(vi.chgPct))}%, ${mood}`;
+  const nUp = D.stocks.filter(s => s.trend === 'tang').length;
+  const sub = L(`${b.down}/${tot} mã giảm, ${b.up} mã tăng · ${nUp} mã vẫn giữ xu hướng tăng`, `${b.down}/${tot} stocks fell, ${b.up} rose · ${nUp} still hold an uptrend`);
+  return { h, sub };
+}
+function highlights() {
+  const S = D.stocks.filter(s => s.chgPct != null), items = [];
+  const top = S.slice().sort((a, b) => b.chgPct - a.chgPct).filter(s => s.chgPct > 0).slice(0, 4);
+  const bot = S.slice().sort((a, b) => a.chgPct - b.chgPct).filter(s => s.chgPct < 0).slice(0, 4);
+  const best = D.stocks.filter(s => s.hub && s.hub.sc != null).sort((a, b) => b.hub.sc - a.hub.sc).slice(0, 4);
+  const spike = D.stocks.filter(s => s.vol20 && s.vol / s.vol20 >= 1.8).sort((a, b) => b.vol / b.vol20 - a.vol / a.vol20).slice(0, 4);
+  const hi = D.stocks.filter(s => s.range52w && s.range52w.high && s.price >= s.range52w.high * 0.97);
+  const lo = D.stocks.filter(s => s.range52w && s.range52w.low && s.price <= s.range52w.low * 1.03);
+  const gs = groupStats();
+  if (top.length) items.push(['g', L('Đi ngược thị trường', 'Bucking the trend'), L(`${top.length} mã tăng mạnh nhất phiên:`, `Top ${top.length} gainers:`), top.map(s => tk(s, ' ' + pctSpan(s.chgPct))), false]);
+  if (bot.length) items.push(['r', L('Bị bán mạnh', 'Sold hardest'), L('các mã giảm sâu nhất:', 'biggest decliners:'), bot.map(s => tk(s, ' ' + pctSpan(s.chgPct))), false]);
+  if (best.length) items.push(['', L('Điểm cao nhất theo bộ tiêu chí của An', "Highest on An's criteria"), L('sức mạnh giá ngắn hạn tốt nhất trên trang:', 'strongest short-term price action on the site:'), best.map(s => tk(s, ` <span class="num" style="color:${gCol(s.hub.g)}">${n0(s.hub.sc)}</span>`)), false]);
+  if (spike.length) items.push(['y', L('Dòng tiền đổ vào bất thường', 'Unusual volume'), L('khối lượng gấp nhiều lần trung bình 20 phiên:', 'volume many times the 20-session average:'), spike.map(s => tk(s, ` <span class="muted num">×${f1(s.vol / s.vol20)}</span>`)), true]);
+  if (gs.length >= 2) { const a = gs[0], z = gs[gs.length - 1]; items.push(['', L('Nhóm ngành', 'Sectors'), L(`mạnh nhất là <b>${esc(gName(a.g))}</b> ${pctSpan(a.avg)}, yếu nhất là <b>${esc(gName(z.g))}</b> ${pctSpan(z.avg)} (trung bình các mã trong nhóm).`, `strongest is <b>${esc(gName(a.g))}</b> ${pctSpan(a.avg)}, weakest is <b>${esc(gName(z.g))}</b> ${pctSpan(z.avg)} (average per stock).`), [], true]); }
+  if (hi.length) items.push(['g', L(`Sát đỉnh 52 tuần (${hi.length} mã)`, `Near 52-week high (${hi.length})`), L('cách đỉnh dưới 3%:', 'within 3% of the high:'), hi.slice(0, 6).map(s => tk(s)), true]);
+  if (lo.length) items.push(['r', L(`Sát đáy 52 tuần (${lo.length} mã)`, `Near 52-week low (${lo.length})`), L('cách đáy dưới 3%:', 'within 3% of the low:'), lo.slice(0, 6).map(s => tk(s)), true]);
+  return `<ul class="hls">${items.map(([c, lead, txt, tks, more]) => `<li class="${c}${more ? ' dt' : ''}"><strong>${lead}</strong> — ${txt}${tks.length ? `<div class="tks">${tks.join('')}</div>` : ''}</li>`).join('')}</ul>`;
+}
+function sectorMap() {
+  const gs = groupStats();
+  return `<div class="smap">${gs.map(x => {
+    const k = Math.min(55, 10 + Math.abs(x.avg) * 18), col = x.avg > 0.05 ? 'var(--up)' : x.avg < -0.05 ? 'var(--dn)' : 'var(--ref)';
+    return `<button type="button" class="sec" data-g="${esc(x.g)}" style="background:color-mix(in srgb,${col} ${k.toFixed(0)}%,var(--card))"><b>${esc(gName(x.g))}</b><span class="v num">${pctTxt(x.avg)}</span><span class="m num">${x.up}/${x.n} ${L('mã tăng', 'up')}</span></button>`;
+  }).join('')}</div>
+  <div class="legend2"><span><i style="background:var(--up)"></i>${L('Tăng', 'Up')}</span><span><i style="background:var(--dn)"></i>${L('Giảm', 'Down')}</span><span>${L('Màu càng đậm, nhóm biến động càng mạnh. Bấm vào ô để xem các mã trong nhóm.', 'Deeper colour = bigger move. Tap a tile to list its stocks.')}</span></div>`;
 }
 function renderHome() {
-  const m = D.market, b = m.breadth, tot = b.up + b.down + b.flat || 1;
+  const m = D.market, b = m.breadth, tot = b.up + b.down + b.flat || 1, H = heroText();
   const rec = recentGet().filter(c => D.stocks.some(s => s.code === c));
+  const nUp = D.stocks.filter(s => s.trend === 'tang').length;
+  const cols = [['code', L('Mã', 'Ticker'), ''], ['price', L('Giá', 'Price'), ''], ['chgPct', '+/- %', ''], ['vol', L('KL', 'Vol'), ' hide-m dt'], ['sc', L('Điểm', 'Score'), ' dt'], ['pe', 'P/E', ' hide-m dt'], ['trend', L('Xu hướng', 'Trend'), '']];
   $('#home').innerHTML = `
-    <section class="grid2">${idxCard('VN-Index', m.vnindex)}${idxCard('VN30', m.vn30)}</section>
-    <section class="card">
-      <h2>Độ rộng thị trường · ${tot} mã</h2>
-      <div class="breadth" role="img" aria-label="${b.up} mã tăng, ${b.down} mã giảm, ${b.flat} mã đứng giá">
-        <i style="width:${b.up / tot * 100}%;background:var(--up)"></i><i style="width:${b.flat / tot * 100}%;background:var(--ref)"></i><i style="width:${b.down / tot * 100}%;background:var(--dn)"></i>
+    ${viewbar(`<span class="pill">${L('Tự cập nhật 8h sáng', 'Auto-updated 8am')}</span>`)}
+    <section class="hero">
+      <div class="kicker">${L('Sáng nay', 'This morning')} · ${L('phiên', 'session')} ${esc(dayName(D.lastSession))} ${esc(dmy(D.lastSession))}</div>
+      <h1>${esc(H.h)}</h1>
+      <p class="sub">${esc(H.sub)}</p>
+      <div class="steps">
+        <a class="step" href="#bang"><span class="n">01</span><b>${L('Bấm vào mã bất kỳ', 'Tap any ticker')}</b><span>${L(`Biểu đồ, xu hướng, sức khỏe tài chính và rủi ro của ${D.stocks.length} mã.`, `Chart, trend, financial health and risks for ${D.stocks.length} stocks.`)}</span></a>
+        <a class="step new" href="#danh-muc"><span class="n">02</span><b data-new="${L('Mới', 'New')}">${L('Chấm điểm danh mục', 'Score your portfolio')}</b><span>${L('Nhập mã bạn đang cầm. Quên giá mua thì chạm biểu đồ để nhớ lại.', "Enter what you hold. Forgot the price? Tap the chart to recall it.")}</span></a>
+        <a class="step js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code=""><span class="n">03</span><b>${L('Hỏi An qua Zalo', 'Ask An on Zalo')}</b><span>${L('Mã nào giữ, mã nào xử lý, mốc giá theo vốn của bạn.', 'What to keep, what to handle, levels that fit your capital.')}</span></a>
       </div>
-      <div class="blegend num"><span class="up">▲ ${b.up} tăng</span><span class="ref">● ${b.flat} đứng giá</span><span class="dn">▼ ${b.down} giảm</span></div>
-      <p class="summary">${esc(m.summary)}</p>
-      <div class="stamp">Cập nhật ${esc(vnTime(D.generatedAt))} · dữ liệu phiên ${esc(dmy(D.lastSession))}</div>
     </section>
-    <section class="card pf" id="pf"></section>
+
     <section>
+      <div class="band">
+        ${statIdx('VN-Index', m.vnindex)}${statIdx('VN30', m.vn30)}
+        <div class="stat"><div class="k">${L('Độ rộng', 'Breadth')} · ${tot} ${L('mã', 'stocks')}</div><div class="v num"><span class="up">${b.up}</span><span class="muted" style="font-size:20px"> / </span><span class="dn">${b.down}</span></div>
+          <div class="c muted">${L('tăng / giảm', 'up / down')} · ${b.flat} ${L('đứng giá', 'flat')}</div>
+          <div class="breadth" role="img" aria-label="${L(`${b.up} mã tăng, ${b.down} mã giảm, ${b.flat} mã đứng giá`, `${b.up} up, ${b.down} down, ${b.flat} flat`)}"><i style="width:${b.up / tot * 100}%;background:var(--up)"></i><i style="width:${b.flat / tot * 100}%;background:var(--ref)"></i><i style="width:${b.down / tot * 100}%;background:var(--dn)"></i></div></div>
+        <div class="stat hl"><div class="k">${L('Giữ xu hướng tăng', 'In an uptrend')}</div><div class="v num">${nUp}</div><div class="c muted">${L(`trên ${D.stocks.length} mã, giá nằm trên MA50 và MA200`, `of ${D.stocks.length} stocks, above MA50 and MA200`)}</div></div>
+      </div>
+      <p class="note dt">${esc(LANG === 'en' ? enSummary(m) : m.summary)}</p>
+      <div class="small muted" style="margin-top:8px">${L('Cập nhật', 'Updated')} ${esc(vnTime(D.generatedAt))} · ${L('dữ liệu phiên', 'data from session')} ${esc(dmy(D.lastSession))}</div>
+    </section>
+
+    <section>
+      <div class="kicker">${L('Đọc trong 30 giây', '30-second read')}</div><h2>${L('Điểm nhấn sáng nay', "Today's highlights")}</h2><hr class="rule">
+      ${highlights()}
+      <p class="small muted sh" style="margin:0">${L('Bật chế độ <b>Chi tiết</b> ở trên để xem thêm dòng tiền, nhóm ngành, mã sát đỉnh/đáy 52 tuần.', 'Switch to <b>Detailed</b> above for volume spikes, sectors and 52-week highs/lows.')}</p>
+    </section>
+
+    <section>
+      <div class="kicker">${L('Dòng tiền theo ngành', 'Money by sector')}</div><h2>${L('Bản đồ nhóm ngành', 'Sector map')}</h2><hr class="rule">
+      ${sectorMap()}
+    </section>
+
+    <section id="pf"></section>
+
+    <section id="bang">
+      <div class="kicker">${D.stocks.length} ${L('mã', 'stocks')}</div><h2>${L('Bảng cổ phiếu', 'Stock table')}</h2><hr class="rule">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <label class="sr" for="q">Tìm mã cổ phiếu</label>
-        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Tìm mã, ví dụ FPT" value="${esc(state.q)}">
+        <label class="sr" for="q">${L('Tìm mã cổ phiếu', 'Search tickers')}</label>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${L('Tìm mã hoặc tên công ty, ví dụ FPT', 'Search ticker or company, e.g. FPT')}" value="${esc(state.q)}">
         <div class="sugg" id="sugg" role="listbox"></div>
       </div>
-      ${rec.length ? `<div class="recent"><span>Đã xem gần đây:</span>${rec.map(c => `<a class="chip" href="#${esc(c)}">${esc(c)}</a>`).join('')}</div>` : ''}
-      <div class="chips" role="tablist" aria-label="Lọc theo ngành">${GROUPS.filter(g => g === 'Tất cả' || D.stocks.some(s => inGroup(s, g))).map(g => `<button class="chip${g === state.group ? ' on' : ''}" data-g="${esc(g)}" role="tab" aria-selected="${g === state.group}">${esc(g)}</button>`).join('')}</div>
-      <table class="tbl" aria-label="Bảng giá cổ phiếu">
+      ${rec.length ? `<div class="recent"><span>${L('Đã xem gần đây:', 'Recently viewed:')}</span>${rec.map(c => `<a class="tk" href="#${esc(c)}"><b>${esc(c)}</b></a>`).join('')}</div>` : ''}
+      <div class="chips" role="tablist" aria-label="${L('Lọc theo ngành', 'Filter by sector')}">${GROUPS.filter(g => g === 'Tất cả' || D.stocks.some(s => inGroup(s, g))).map(g => `<button class="chip${g === state.group ? ' on' : ''}" data-g="${esc(g)}" role="tab" aria-selected="${g === state.group}">${esc(gName(g))}</button>`).join('')}</div>
+      <div class="hint">👆 <span>${L('<b>Bấm vào mã bất kỳ</b> để xem biểu đồ, điểm cộng và điều cần để ý của mã đó.', '<b>Tap any ticker</b> to see its chart, strengths and what to watch.')}</span></div>
+      <div class="tblw"><table class="tbl" aria-label="${L('Bảng giá cổ phiếu', 'Stock price table')}">
         <thead><tr>
-          ${[['code', 'Mã'], ['price', 'Giá'], ['chgPct', '+/- %'], ['vol', 'KL'], ['trend', 'Xu hướng']].map(([k, t]) => `<th scope="col"${k === 'vol' ? ' class="hide-m"' : ''}><button data-sort="${k}"${state.sort === k ? ` aria-sort="${state.dir > 0 ? 'ascending' : 'descending'}" data-arrow="${state.dir > 0 ? '↑' : '↓'}"` : ''}>${t}</button></th>`).join('')}
+          ${cols.map(([k, t, c]) => `<th scope="col" class="${c.trim()}"><button data-sort="${k}"${state.sort === k ? ` aria-sort="${state.dir > 0 ? 'ascending' : 'descending'}" data-arrow="${state.dir > 0 ? '↑' : '↓'}"` : ''}>${t}</button></th>`).join('')}<th aria-hidden="true"></th>
         </tr></thead>
         <tbody id="tb"></tbody>
-      </table>
-      <p class="small muted">Giá đơn vị nghìn đồng. KL: khối lượng khớp phiên gần nhất. Bấm vào một mã để xem chi tiết.</p>
+      </table></div>
+      <p class="small muted">${L('Giá đơn vị nghìn đồng. KL: khối lượng khớp phiên gần nhất. Điểm: sức mạnh giá ngắn hạn theo bộ tiêu chí của An.', 'Prices in thousand VND. Vol: latest session volume. Score: short-term price strength on An’s criteria.')}</p>
     </section>`;
   renderRows();
   renderPf(true);
@@ -494,36 +858,44 @@ function renderHome() {
     else if (e.key === 'Escape') { $('#sugg').style.display = 'none'; }
   });
   q.addEventListener('blur', () => setTimeout(() => { const s = $('#sugg'); if (s) s.style.display = 'none'; }, 150));
-  $('#home').querySelectorAll('.chip[data-g]').forEach(c => c.addEventListener('click', () => { state.group = c.dataset.g; renderHome(); }));
-  $('#home').querySelectorAll('th button').forEach(bt => bt.addEventListener('click', () => { const k = bt.dataset.sort; if (state.sort === k) state.dir = -state.dir; else { state.sort = k; state.dir = k === 'code' ? 1 : -1; } renderHome(); }));
+  $('#home').querySelectorAll('.chip[data-g]').forEach(c => c.addEventListener('click', () => { state.group = c.dataset.g; renderHome(); $('#bang').scrollIntoView({ block: 'start' }); }));
+  $('#home').querySelectorAll('.sec[data-g]').forEach(c => c.addEventListener('click', () => { state.group = c.dataset.g; renderHome(); $('#bang').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $('#home').querySelectorAll('th button').forEach(bt => bt.addEventListener('click', () => { const k = bt.dataset.sort; if (state.sort === k) state.dir = -state.dir; else { state.sort = k; state.dir = k === 'code' ? 1 : -1; } renderHome(); $('#bang').scrollIntoView({ block: 'start' }); }));
+}
+function enSummary(m) {
+  const vi = m.vnindex, b = m.breadth, tr = { tang: 'an uptrend', giam: 'a downtrend', di_ngang: 'a sideways range' };
+  return `VN-Index ${vi.chg >= 0 ? 'rose' : 'fell'} ${nf(Math.abs(vi.chg))} points (${pctTxt(vi.chgPct)}) to ${nf(vi.close)}. Of ${b.up + b.down + b.flat} tracked stocks, ${b.up} rose, ${b.down} fell and ${b.flat} were flat${b.up > b.down * 1.5 ? ', buyers in control' : b.down > b.up * 1.5 ? ', sellers in control' : ', fairly balanced'}. Based on its 50- and 200-session averages, VN-Index is in ${tr[vi.trend] || tr.di_ngang}.`;
 }
 function matches(s, q) { q = q.trim().toUpperCase(); if (!q) return true; return s.code.includes(q) || s.name.toUpperCase().includes(q); }
 function renderSugg() {
   const box = $('#sugg'), q = state.q.trim();
   if (!q) { box.style.display = 'none'; return; }
   const list = D.stocks.filter(s => matches(s, q)).sort((a, b) => (b.code.startsWith(q.toUpperCase()) - a.code.startsWith(q.toUpperCase())) || (a.code < b.code ? -1 : 1)).slice(0, 6);
-  box.innerHTML = list.map((s, i) => `<button type="button" role="option" data-c="${esc(s.code)}"${i === 0 ? ' class="on"' : ''}><b>${esc(s.code)}</b><span class="muted small">${esc(s.name)}</span></button>`).join('') || '<div class="empty small">Không có mã này trên trang</div>';
+  box.innerHTML = list.map((s, i) => `<button type="button" role="option" data-c="${esc(s.code)}"${i === 0 ? ' class="on"' : ''}><b>${esc(s.code)}</b><span class="muted small">${esc(s.name)}</span></button>`).join('') || `<div class="empty small">${L('Không có mã này trên trang', 'No such ticker on the site')}</div>`;
   box.style.display = 'block';
   box.querySelectorAll('button').forEach(b => b.addEventListener('mousedown', e => { e.preventDefault(); location.hash = b.dataset.c; }));
 }
 function renderRows() {
   const tb = $('#tb'); if (!tb) return;
   const ord = { tang: 3, di_ngang: 2, giam: 1 };
+  const val = (s, k) => k === 'sc' ? (s.hub ? s.hub.sc : null) : k === 'pe' ? (s.fa ? s.fa.pe : null) : k === 'trend' ? ord[s.trend] * 10 + s.trendStrength : s[k];
   const rows = D.stocks.filter(s => inGroup(s, state.group) && matches(s, state.q)).sort((a, b) => {
-    const k = state.sort; let x = a[k], y = b[k];
-    if (k === 'trend') { x = ord[a.trend] * 10 + a.trendStrength; y = ord[b.trend] * 10 + b.trendStrength; }
+    const x = val(a, state.sort), y = val(b, state.sort);
     if (x == null) return 1; if (y == null) return -1;
     return (x < y ? -1 : x > y ? 1 : 0) * state.dir;
   });
   tb.innerHTML = rows.map(s => {
-    const c = cls(s.chg, s.chgPct), t = TREND[s.trend] || TREND.di_ngang;
-    return `<tr class="row" tabindex="0" data-c="${esc(s.code)}">
+    const c = cls(s.chg, s.chgPct), t = TREND[s.trend] || TREND.di_ngang, h = s.hub;
+    return `<tr class="row" tabindex="0" data-c="${esc(s.code)}" aria-label="${esc(s.code)} – ${L('xem chi tiết', 'view details')}">
       <td><span class="code ${c}">${esc(s.code)}</span><span class="nm2">${esc(s.name)}</span></td>
       <td class="n ${c}">${nf(s.price)}</td>
       <td class="n ${c}">${arrow(s.chg)} ${pctTxt(s.chgPct)}</td>
-      <td class="n hide-m muted">${volTxt(s.vol)}</td>
-      <td><span class="trend"><i class="dot" style="background:${t[1]}"></i>${t[0]}</span></td></tr>`;
-  }).join('') || `<tr><td colspan="5" class="empty">Không có mã nào khớp</td></tr>`;
+      <td class="n hide-m dt muted">${volTxt(s.vol)}</td>
+      <td class="n dt">${h && h.sc != null ? `<span class="scb" style="color:${gCol(h.g)};background:color-mix(in srgb,${gCol(h.g)} 12%,transparent)">${n0(h.sc)}</span>` : '<span class="muted">–</span>'}</td>
+      <td class="n hide-m dt">${s.fa && s.fa.pe != null ? nf(s.fa.pe, 1) : '–'}</td>
+      <td><span class="trend"><i class="dot" style="background:${t[1]}"></i>${trendTxt(s.trend)}</span></td>
+      <td class="go" aria-hidden="true">›</td></tr>`;
+  }).join('') || `<tr><td colspan="8" class="empty">${L('Không có mã nào khớp', 'No matching stocks')}</td></tr>`;
   tb.querySelectorAll('tr.row').forEach(tr => {
     tr.addEventListener('click', () => location.hash = tr.dataset.c);
     tr.addEventListener('keydown', e => { if (e.key === 'Enter') location.hash = tr.dataset.c; });
@@ -532,125 +904,139 @@ function renderRows() {
 
 /* ---------- trang mã ---------- */
 const FA_HELP = {
-  cap: ['Vốn hóa', 'Giá trị toàn bộ cổ phiếu theo giá hiện tại'],
-  pe: ['P/E', 'Giá cổ phiếu gấp bao nhiêu lần lợi nhuận mỗi cổ phiếu'],
-  pb: ['P/B', 'Giá cổ phiếu so với giá trị sổ sách mỗi cổ phiếu'],
-  eps: ['EPS', 'Lợi nhuận 12 tháng chia cho mỗi cổ phiếu (đồng)'],
-  roe: ['ROE', 'Mỗi 100 đồng vốn chủ tạo ra bao nhiêu đồng lời'],
-  roa: ['ROA', 'Mỗi 100 đồng tài sản tạo ra bao nhiêu đồng lời'],
-  gm: ['Biên lợi nhuận gộp', 'Mỗi 100 đồng doanh thu còn lại bao nhiêu sau giá vốn'],
-  de: ['Nợ / vốn chủ', 'Doanh nghiệp vay bao nhiêu so với vốn của mình'],
-  nim: ['NIM', 'Biên lãi ròng từ hoạt động cho vay'],
-  npl: ['Nợ xấu', 'Phần dư nợ khó thu hồi trên 100 đồng cho vay'],
-  casa: ['CASA', 'Tỷ lệ tiền gửi không kỳ hạn, cao thì chi phí vốn rẻ'],
-  dy: ['Tỷ suất cổ tức', 'Cổ tức tiền mặt so với giá hiện tại'],
-  qoq: ['LN quý so quý trước', 'Lợi nhuận quý gần nhất thay đổi so với quý liền trước'],
-  fr: ['Sở hữu nước ngoài', 'Đang nắm / tối đa cho phép'],
+  cap: [['Vốn hóa', 'Market cap'], ['Giá trị toàn bộ cổ phiếu theo giá hiện tại', 'Value of all shares at today’s price']],
+  pe: [['P/E', 'P/E'], ['Giá cổ phiếu gấp bao nhiêu lần lợi nhuận mỗi cổ phiếu', 'Price as a multiple of earnings per share']],
+  pb: [['P/B', 'P/B'], ['Giá cổ phiếu so với giá trị sổ sách mỗi cổ phiếu', 'Price vs book value per share']],
+  eps: [['EPS', 'EPS'], ['Lợi nhuận 12 tháng chia cho mỗi cổ phiếu (đồng)', '12-month profit per share (VND)']],
+  roe: [['ROE', 'ROE'], ['Mỗi 100 đồng vốn chủ tạo ra bao nhiêu đồng lời', 'Profit per 100 of equity']],
+  roa: [['ROA', 'ROA'], ['Mỗi 100 đồng tài sản tạo ra bao nhiêu đồng lời', 'Profit per 100 of assets']],
+  gm: [['Biên lợi nhuận gộp', 'Gross margin'], ['Mỗi 100 đồng doanh thu còn lại bao nhiêu sau giá vốn', 'What’s left of 100 revenue after cost of goods']],
+  de: [['Nợ / vốn chủ', 'Debt / equity'], ['Doanh nghiệp vay bao nhiêu so với vốn của mình', 'Borrowing relative to own capital']],
+  nim: [['NIM', 'NIM'], ['Biên lãi ròng từ hoạt động cho vay', 'Net interest margin on lending']],
+  npl: [['Nợ xấu', 'Bad debt'], ['Phần dư nợ khó thu hồi trên 100 đồng cho vay', 'Hard-to-recover loans per 100 lent']],
+  casa: [['CASA', 'CASA'], ['Tỷ lệ tiền gửi không kỳ hạn, cao thì chi phí vốn rẻ', 'Share of demand deposits; higher = cheaper funding']],
+  dy: [['Tỷ suất cổ tức', 'Dividend yield'], ['Cổ tức tiền mặt so với giá hiện tại', 'Cash dividend vs today’s price']],
+  qoq: [['LN quý so quý trước', 'Profit QoQ'], ['Lợi nhuận quý gần nhất thay đổi so với quý liền trước', 'Latest quarterly profit vs the prior quarter']],
+  fr: [['Sở hữu nước ngoài', 'Foreign ownership'], ['Đang nắm / tối đa cho phép', 'Held / maximum allowed']],
 };
-function faItems(f) {
+function faItems(f, keysShort) {
   const P = v => v == null ? '–' : nf(v * 100, 1) + '%';
-  const it = { cap: bnTxt(f.capBn), pe: f.pe == null ? '–' : nf(f.pe, 1) + ' lần', pb: f.pb == null ? '–' : nf(f.pb, 2) + ' lần', eps: f.eps == null ? '–' : nf(f.eps, 0),
-    roe: P(f.roe), roa: P(f.roa), gm: P(f.grossMargin), de: f.debtEquity == null ? '–' : nf(f.debtEquity, 2) + ' lần', nim: P(f.nim), npl: P(f.npl), casa: P(f.casa),
+  const it = { cap: bnTxt(f.capBn), pe: f.pe == null ? '–' : nf(f.pe, 1) + L(' lần', 'x'), pb: f.pb == null ? '–' : nf(f.pb, 2) + L(' lần', 'x'), eps: f.eps == null ? '–' : nf(f.eps, 0),
+    roe: P(f.roe), roa: P(f.roa), gm: P(f.grossMargin), de: f.debtEquity == null ? '–' : nf(f.debtEquity, 2) + L(' lần', 'x'), nim: P(f.nim), npl: P(f.npl), casa: P(f.casa),
     dy: P(f.divYield), qoq: f.profitQoQ == null ? '–' : (f.profitQoQ > 0 ? '+' : '') + nf(f.profitQoQ * 100, 1) + '%',
     fr: f.foreignHold == null ? '–' : nf(f.foreignHold, 1) + '%' + (f.foreignMax ? ' / ' + nf(f.foreignMax, 0) + '%' : '') };
-  const keys = f.type === 'bank' ? ['cap', 'pe', 'pb', 'eps', 'roe', 'roa', 'nim', 'npl', 'casa', 'dy', 'qoq', 'fr']
+  const keys = keysShort || (f.type === 'bank' ? ['cap', 'pe', 'pb', 'eps', 'roe', 'roa', 'nim', 'npl', 'casa', 'dy', 'qoq', 'fr']
     : f.type === 'sec' ? ['cap', 'pe', 'pb', 'eps', 'roe', 'roa', 'dy', 'qoq', 'fr']
-    : ['cap', 'pe', 'pb', 'eps', 'roe', 'roa', 'gm', 'de', 'dy', 'qoq', 'fr'];
-  return keys.map(k => `<div class="it"><div class="k">${esc(FA_HELP[k][0])}</div><div class="v num${k === 'qoq' && f.profitQoQ != null ? (f.profitQoQ >= 0 ? ' up' : ' dn') : ''}">${esc(it[k])}</div><div class="x">${esc(FA_HELP[k][1])}</div></div>`).join('');
+    : ['cap', 'pe', 'pb', 'eps', 'roe', 'roa', 'gm', 'de', 'dy', 'qoq', 'fr']);
+  const ix = LANG === 'en' ? 1 : 0;
+  return keys.map(k => `<div class="it"><div class="k">${esc(FA_HELP[k][0][ix])}</div><div class="v num${k === 'qoq' && f.profitQoQ != null ? (f.profitQoQ >= 0 ? ' up' : ' dn') : ''}">${esc(it[k])}</div><div class="x dt">${esc(FA_HELP[k][1][ix])}</div></div>`).join('');
 }
-function faPeriodTxt(p) { const m = /^Q(\d)\/(\d{4})$/.exec(p || ''); return m ? `quý ${m[1]}/${m[2]}` : (p || ''); }
+function faPeriodTxt(p) { const m = /^Q(\d)\/(\d{4})$/.exec(p || ''); return m ? L(`quý ${m[1]}/${m[2]}`, `Q${m[1]} ${m[2]}`) : (p || ''); }
 function renderStock(code) {
   const s = D.stocks.find(x => x.code === code);
-  if (!s) { $('#stock').innerHTML = `<div class="back"><a class="btn" href="#">← Danh sách mã</a></div><div class="card empty">Không tìm thấy mã ${esc(code)} trên trang.</div>`; return; }
+  if (!s) { $('#stock').innerHTML = `<div class="back"><a class="btn" href="#">← ${L('Danh sách mã', 'All stocks')}</a></div><div class="card empty">${L(`Không tìm thấy mã ${esc(code)} trên trang.`, `Ticker ${esc(code)} isn't on the site.`)}</div>`; return; }
   recentAdd(code);
   document.title = `${s.code} – Stock Insight Hub`;
   const c = cls(s.chg, s.chgPct), t = TREND[s.trend] || TREND.di_ngang, f = s.fa;
-  const perfRows = [['1 tuần', s.perf.w1], ['1 tháng', s.perf.m1], ['3 tháng', s.perf.m3], ['Từ đầu năm', s.perf.ytd], ['1 năm', s.perf.y1]];
+  const perfRows = [[L('1 tuần', '1 week'), s.perf.w1], [L('1 tháng', '1 month'), s.perf.m1], [L('3 tháng', '3 months'), s.perf.m3], [L('Từ đầu năm', 'YTD'), s.perf.ytd], [L('1 năm', '1 year'), s.perf.y1]];
   const maxAbs = Math.max(5, ...perfRows.map(r => Math.abs(r[1] || 0)));
   const r = s.range52w, pos = r.high > r.low ? Math.min(100, Math.max(0, (s.price - r.low) / (r.high - r.low) * 100)) : 50;
   const rsiPos = s.rsi14 == null ? 50 : Math.min(100, Math.max(0, s.rsi14));
   const lvls = [...(s.resistances || []).slice().reverse(), ...(s.supports || [])];
-  const strength = ['', 'yếu', 'vừa', 'mạnh'][s.trendStrength] || '';
+  const strength = [L('', ''), L('yếu', 'weak'), L('vừa', 'moderate'), L('mạnh', 'strong')][s.trendStrength] || '';
   const url = location.href.split('#')[0] + '#' + s.code;
+  const inPf = pfRows.some(x => x.c.trim().toUpperCase() === s.code);
+  const keyFa = f ? (f.type === 'bank' ? ['pe', 'pb', 'roe', 'npl', 'dy', 'qoq'] : ['pe', 'pb', 'roe', 'cap', 'dy', 'qoq']) : null;
   $('#stock').innerHTML = `
-    <div class="back"><a class="btn" href="#">← Danh sách mã</a></div>
-    <section class="shead">
+    <div class="back"><a class="btn" href="#">← ${L('Danh sách mã', 'All stocks')}</a></div>
+    ${viewbar()}
+    <section class="shead" style="margin-top:20px">
+      <div class="kicker" style="width:100%">${esc(gName(s.group))}${s.vn30 ? ' · VN30' : ''}</div>
       <h1>${esc(s.code)}</h1>
-      <div class="co">${esc(s.name)} · ${esc(s.sector)}</div>
       <div class="px num ${c}">${nf(s.price)}</div>
       <div class="ch num ${c}">${arrow(s.chg)} ${sgn(s.chg)}${nf(s.chg)} (${pctTxt(s.chgPct)})</div>
-      <div class="small muted num">KL ${volTxt(s.vol)} · TB 20 phiên ${volTxt(s.vol20)} · phiên ${esc(dmy(s.date))}</div>
+      <div class="co">${esc(s.name)}${LANG === 'vi' ? ' · ' + esc(s.sector) : ''}</div>
+      <div class="small muted num">${L('KL', 'Vol')} ${volTxt(s.vol)} · ${L('TB 20 phiên', '20-session avg')} ${volTxt(s.vol20)} · ${L('phiên', 'session')} ${esc(dmy(s.date))}</div>
+    </section>
+
+    <section>
+      <div class="band" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat${s.hub && s.hub.sc != null ? ' hl' : ''}"><div class="k">${L('Điểm của An', "An's score")}</div>
+          <div class="v num" style="color:${s.hub && s.hub.sc != null ? gCol(s.hub.g) : 'var(--tx2)'}">${s.hub && s.hub.sc != null ? n0(s.hub.sc) : '–'}<span class="muted" style="font-size:16px"> /100</span></div>
+          <div class="c" style="color:${s.hub && s.hub.sc != null ? gCol(s.hub.g) : 'var(--tx2)'}">${s.hub && s.hub.sc != null ? gTxt(s.hub.g) : L('Chưa chấm', 'Not scored')}</div></div>
+        <div class="stat"><div class="k">${L('Xu hướng', 'Trend')}</div><div class="v" style="color:${t[1]}">${trendTxt(s.trend)}</div><div class="c muted">${s.trend === 'di_ngang' ? L('Chưa rõ hướng', 'No clear direction') : L('Mức độ ', 'Strength: ') + strength}</div></div>
+        <div class="stat"><div class="k">RSI 14</div><div class="v num">${nf(s.rsi14, 0)}</div><div class="c muted">${s.rsi14 == null ? '' : s.rsi14 > 70 ? L('Vùng nóng', 'Hot zone') : s.rsi14 < 30 ? L('Vùng quá bán', 'Oversold') : L('Trung tính', 'Neutral')}</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">${L('Đọc nhanh', 'Quick read')}</div><h2>${L(`${esc(s.code)} có gì đáng chú ý`, `What stands out on ${esc(s.code)}`)}</h2><hr class="rule">
+      ${insightBox(insight(s, null), 4)}
+      <p class="caveat">${L('Điểm và các ý trên dựa trên số liệu giá và báo cáo tài chính, chỉ để tham khảo. Mỗi người có lý do riêng khi cầm một mã, hãy cân nhắc cùng kế hoạch của bạn.', 'The score and points above come from price and financial data, for reference only. Everyone has their own reasons for holding a stock; weigh this against your plan.')}</p>
+      <div style="margin-top:12px"><button class="btn" id="addPf">${inPf ? L('Xem danh mục của bạn', 'View your portfolio') : L('+ Thêm vào danh mục chấm điểm', '+ Add to my scored portfolio')}</button></div>
     </section>
 
     <section class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <h2 style="margin:0">Biểu đồ giá</h2>
-        <div class="tabs" role="tablist">${[[21, '1T'], [63, '3T'], [120, '6T']].map(([n, l]) => `<button data-n="${n}" role="tab" aria-selected="${state.range === n}" class="${state.range === n ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <h3 style="margin:0">${L('Biểu đồ giá', 'Price chart')}</h3>
+        <div class="tabs" role="tablist">${[[21, L('1T', '1M')], [63, L('3T', '3M')], [120, L('6T', '6M')]].map(([n, l]) => `<button data-n="${n}" role="tab" aria-selected="${state.range === n}" class="${state.range === n ? 'on' : ''}">${l}</button>`).join('')}</div>
       </div>
       <div class="chart" id="chart"></div>
-      <div class="legend"><span><i style="background:#f0b90b"></i>MA20</span><span><i style="background:#4c8dff"></i>MA50</span><span><i style="background:transparent;border-top:2px dashed #8a93a6;height:0"></i>Vùng giá quan trọng</span></div>
+      <div class="legend"><span><i style="background:${cssv('--ref')}"></i>MA20</span><span><i style="background:#4c8dff"></i>MA50</span><span><i style="background:transparent;border-top:2px dashed var(--tx2);height:0"></i>${L('Vùng giá quan trọng', 'Key price levels')}</span></div>
     </section>
 
-    <section class="grid2 stack">
-      <div class="card perf"><h2>Hiệu suất</h2>
+    <section class="grid2 stack dt" style="margin-top:40px">
+      <div class="card perf"><h3>${L('Hiệu suất', 'Performance')}</h3>
         ${perfRows.map(([l, v]) => { const w = v == null ? 0 : Math.abs(v) / maxAbs * 50; return `<div class="r"><span class="small muted">${l}</span><div class="bar">${v == null ? '' : `<i style="${v >= 0 ? `left:50%;width:${w}%;background:var(--up)` : `right:50%;width:${w}%;background:var(--dn)`}"></i>`}</div><span class="v num ${v == null ? 'muted' : v >= 0 ? 'up' : 'dn'}">${pctTxt(v)}</span></div>`; }).join('')}
       </div>
-      <div class="card r52"><h2>Vùng giá 52 tuần</h2>
+      <div class="card r52"><h3>${L('Vùng giá 52 tuần', '52-week range')}</h3>
         <div class="bar"><span class="mk num" style="left:${pos}%">${nf(s.price)}</span></div>
-        <div class="ends num"><span>Đáy ${nf(r.low)}</span><span>Đỉnh ${nf(r.high)}</span></div>
-        <p class="small muted" style="margin:10px 0 0">Giá hiện tại ${s.price >= r.high ? 'đang ở đỉnh 52 tuần' : `thấp hơn đỉnh 52 tuần ${nf((1 - s.price / r.high) * 100, 1)}%`} và ${s.price <= r.low ? 'đang ở đáy 52 tuần' : `cao hơn đáy ${nf((s.price / r.low - 1) * 100, 1)}%`}.</p>
+        <div class="ends num"><span>${L('Đáy', 'Low')} ${nf(r.low)}</span><span>${L('Đỉnh', 'High')} ${nf(r.high)}</span></div>
+        <p class="small muted" style="margin:10px 0 0">${L(`Giá hiện tại ${s.price >= r.high ? 'đang ở đỉnh 52 tuần' : `thấp hơn đỉnh 52 tuần ${nf((1 - s.price / r.high) * 100, 1)}%`} và ${s.price <= r.low ? 'đang ở đáy 52 tuần' : `cao hơn đáy ${nf((s.price / r.low - 1) * 100, 1)}%`}.`, `Price is ${s.price >= r.high ? 'at its 52-week high' : `${nf((1 - s.price / r.high) * 100, 1)}% below the 52-week high`} and ${s.price <= r.low ? 'at its 52-week low' : `${nf((s.price / r.low - 1) * 100, 1)}% above the low`}.`)}</p>
       </div>
     </section>
 
-    <section class="card"><h2>Kỹ thuật</h2>
+    <section class="card dt" style="margin-top:40px"><h3>${L('Kỹ thuật', 'Technicals')}</h3>
       <div class="kv kv3">
-        <div class="it"><div class="k">Xu hướng</div><div class="v"><span class="trend" style="font-size:16px"><i class="dot" style="background:${t[1]}"></i>${t[0]}</span></div><div class="x">${s.trend === 'di_ngang' ? 'Chưa rõ hướng' : 'Mức độ ' + strength}</div></div>
-        <div class="it"><div class="k">MACD (12, 26, 9)</div><div class="v num" style="font-size:15px">${nf(s.macd.line)} / ${nf(s.macd.signal)}</div><div class="x">Đường MACD / đường tín hiệu, chênh ${sgn(s.macd.hist)}${nf(s.macd.hist)}</div></div>
-        <div class="it wide"><div class="k">MA20 / MA50 / MA200</div><div class="v num" style="font-size:15px">${nf(s.ma.ma20)} / ${nf(s.ma.ma50)} / ${nf(s.ma.ma200)}</div><div class="x">Giá trung bình 20, 50, 200 phiên</div></div>
+        <div class="it"><div class="k">MACD (12, 26, 9)</div><div class="v num" style="font-size:15px">${nf(s.macd.line)} / ${nf(s.macd.signal)}</div><div class="x">${L('Đường MACD / đường tín hiệu, chênh', 'MACD line / signal line, gap')} ${sgn(s.macd.hist)}${nf(s.macd.hist)}</div></div>
+        <div class="it wide"><div class="k">MA20 / MA50 / MA200</div><div class="v num" style="font-size:15px">${nf(s.ma.ma20)} / ${nf(s.ma.ma50)} / ${nf(s.ma.ma200)}</div><div class="x">${L('Giá trung bình 20, 50, 200 phiên', '20, 50, 200-session average price')}</div></div>
       </div>
-      <div style="margin-top:14px"><span class="small muted">RSI 14 phiên</span>
+      <div style="margin-top:14px"><span class="small muted">RSI ${L('14 phiên', '14-session')}</span>
         <div class="rsi"><span class="mk num" style="left:${rsiPos}%">${nf(s.rsi14, 1)}</span></div>
-        <div class="rsi-scale"><span>0</span><span class="t30">30 quá bán</span><span class="t70">70 vùng nóng</span><span>100</span></div>
+        <div class="rsi-scale"><span>0</span><span class="t30">30 ${L('quá bán', 'oversold')}</span><span class="t70">70 ${L('vùng nóng', 'hot')}</span><span>100</span></div>
       </div>
-      ${lvls.length ? `<div style="margin-top:14px"><span class="small muted">Vùng giá quan trọng gần giá hiện tại (đỉnh, đáy 60 phiên)</span><div class="lv num">${lvls.map(v => `<span>${nf(v)}</span>`).join('')}</div></div>` : ''}
-      <p class="note">${esc(s.notes.tech)}</p>
+      ${lvls.length ? `<div style="margin-top:14px"><span class="small muted">${L('Vùng giá quan trọng gần giá hiện tại (đỉnh, đáy 60 phiên)', 'Key levels near the current price (60-session highs and lows)')}</span><div class="lv num">${lvls.map(v => `<span>${nf(v)}</span>`).join('')}</div></div>` : ''}
+      <p class="note">${esc(noteTech(s))}</p>
     </section>
 
-    <section class="card"><h2>Cơ bản</h2>
-      ${f ? `<div class="kv">${faItems(f)}</div>` : '<p class="muted">Chưa có số liệu tài chính cho mã này.</p>'}
-      <p class="note">${esc(s.notes.fund)}</p>
-      ${D.faPeriod ? `<p class="small muted" style="margin:8px 0 0">Số liệu tài chính: ${esc(faPeriodTxt(D.faPeriod))}, tính 12 tháng gần nhất. P/E, P/B, vốn hóa, tỷ suất cổ tức tính theo giá phiên ${esc(dmy(s.date))}.</p>` : ''}
+    <section style="margin-top:40px">
+      <div class="kicker">${D.faPeriod ? esc(faPeriodTxt(D.faPeriod)) : ''}</div><h2>${L('Sức khỏe tài chính', 'Financial health')}</h2><hr class="rule">
+      ${f ? `<div class="kv sh">${faItems(f, keyFa)}</div><div class="kv dt">${faItems(f)}</div>` : `<p class="muted">${L('Chưa có số liệu tài chính cho mã này.', 'No financial data for this ticker yet.')}</p>`}
+      <p class="note">${esc(noteFund(s))}</p>
+      ${D.faPeriod ? `<p class="small muted dt" style="margin:8px 0 0">${L(`Số liệu tài chính: ${esc(faPeriodTxt(D.faPeriod))}, tính 12 tháng gần nhất. P/E, P/B, vốn hóa, tỷ suất cổ tức tính theo giá phiên ${esc(dmy(s.date))}.`, `Financials: ${esc(faPeriodTxt(D.faPeriod))}, trailing 12 months. P/E, P/B, market cap and yield use the ${esc(dmy(s.date))} close.`)}</p>` : ''}
     </section>
 
-    <section class="card"><h2>Rủi ro cần để ý</h2>
-      <ul class="risks">${s.notes.risks.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <section>
+      <div class="kicker">${L('Rủi ro', 'Risks')}</div><h2>${L('Rủi ro cần để ý', 'Risks to watch')}</h2><hr class="rule">
+      <ul class="risks">${noteRisks(s).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     </section>
-
-    ${s.hub && s.hub.sc != null ? `<section class="card"><div class="sscore">
-      <div><div class="pfk">Điểm theo bộ tiêu chí của An</div>
-        <div class="pfbig num" style="color:${GRADE[s.hub.g][1]}">${n0(s.hub.sc)} <small>/100 · ${GRADE[s.hub.g][0]}</small></div>
-        ${(s.hub.why || []).map(w => `<div class="small ref">⚠️ ${esc(w.charAt(0).toUpperCase() + w.slice(1))}</div>`).join('')}</div>
-      <button class="btn" id="addPf">${pfRows.some(r => r.c.trim().toUpperCase() === s.code) ? 'Xem danh mục của bạn' : '+ Thêm vào danh mục chấm điểm'}</button>
-    </div>${bar(s.hub.sc, GRADE[s.hub.g][1])}</section>` : ''}
 
     <section class="hook">
-      <h3>Đang cầm ${esc(s.code)} hay định giải ngân thêm?</h3>
-      <p>Mốc giá theo dõi, tỷ trọng và điểm cắt lỗ hợp với vốn của bạn → An xem giúp qua Zalo.</p>
+      <h3>${L(`Đang cầm ${esc(s.code)} hay định giải ngân thêm?`, `Holding ${esc(s.code)} or thinking of adding?`)}</h3>
+      <p>${L('Mốc giá theo dõi, tỷ trọng và điểm cắt lỗ hợp với vốn của bạn → An xem giúp qua Zalo.', 'Levels to watch, position size and a stop-loss that fit your capital → An can help on Zalo.')}</p>
       <div class="acts">
-        <a class="btn gold js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(s.code)}">Xử lý thế nào với cổ phiếu ${esc(s.code)}?</a>
-        <a class="btn" href="tel:${PHONE}">Gọi ${PHONE_TXT}</a>
-        <span class="tel num">Zalo / điện thoại: ${PHONE_TXT}</span>
+        <a class="btn acc js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(s.code)}">${L(`Xử lý thế nào với cổ phiếu ${esc(s.code)}?`, `Ask An about ${esc(s.code)}`)}</a>
+        <a class="btn" href="tel:${PHONE}">${L('Gọi', 'Call')} ${PHONE_TXT}</a>
       </div>
     </section>
 
-    <section><button class="btn" id="copyLink">Copy link mã này</button></section>
-    <p class="disc">${DISC}</p>`;
-  const ap = $('#addPf');
-  if (ap) ap.addEventListener('click', () => {
-    if (!pfRows.some(r => r.c.trim().toUpperCase() === s.code)) { pfRows = pfRows.filter(r => r.c.trim() || r.p.trim()); pfRows.push({ c: s.code, p: '', w: '' }); pfSave(); }
+    <section><button class="btn" id="copyLink">${L('Copy link mã này', 'Copy link to this stock')}</button></section>
+    <p class="disc">${L(DISC_VI, DISC_EN)}</p>`;
+  $('#addPf').addEventListener('click', () => {
+    if (!inPf) { pfRows = pfRows.filter(x => x.c.trim() || x.p.trim()); pfRows.push({ c: s.code, p: '', w: '' }); pfSave(); }
     location.hash = 'danh-muc';
   });
-  $('#copyLink').addEventListener('click', () => toast(copyText(url) ? 'Đã copy link ' + s.code : 'Không copy được, bạn giữ lâu vào thanh địa chỉ để copy nhé'));
+  $('#copyLink').addEventListener('click', () => toast(copyText(url) ? L('Đã copy link ', 'Copied link to ') + s.code : L('Không copy được, bạn giữ lâu vào thanh địa chỉ để copy nhé', "Couldn't copy; long-press the address bar instead")));
   $('#stock').querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
     state.range = +b.dataset.n;
     $('#stock').querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
@@ -668,68 +1054,69 @@ async function chartData(code) {
 async function drawChart(s) {
   const el = $('#chart'); if (!el) return;
   if (!s.ohlcv) {
-    el.innerHTML = '<div class="empty small">Đang tải biểu đồ…</div>';
+    el.innerHTML = `<div class="empty small">${L('Đang tải biểu đồ…', 'Loading chart…')}</div>`;
     try { const c = await chartData(s.code); Object.assign(s, { ohlcv: c.ohlcv, ma20s: c.ma20s, ma50s: c.ma50s }); }
-    catch (e) { if ($('#chart') === el) el.innerHTML = '<div class="empty">Chưa tải được biểu đồ, bạn thử tải lại trang.</div>'; return; }
-    if ($('#chart') !== el) return;            // khách đã chuyển sang mã khác trong lúc tải
+    catch (e) { if ($('#chart') === el) el.innerHTML = `<div class="empty">${L('Chưa tải được biểu đồ, bạn thử tải lại trang.', "Couldn't load the chart, try reloading.")}</div>`; return; }
+    if ($('#chart') !== el) return;
   }
   if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
   el.innerHTML = '';
-  if (!window.LightweightCharts) { el.innerHTML = '<div class="empty">Chưa tải được biểu đồ, bạn thử tải lại trang.</div>'; return; }
+  if (!window.LightweightCharts) { el.innerHTML = `<div class="empty">${L('Chưa tải được biểu đồ, bạn thử tải lại trang.', "Couldn't load the chart, try reloading.")}</div>`; return; }
   const n = state.range, o = s.ohlcv.slice(-n), off = s.ohlcv.length - o.length;
-  const LC = window.LightweightCharts;
-  chart = LC.createChart(el, {
-    autoSize: true,
-    layout: { background: { type: 'solid', color: '#131821' }, textColor: '#8a93a6', fontFamily: 'Be Vietnam Pro, system-ui, sans-serif', fontSize: 12 },
-    grid: { vertLines: { color: '#1a202b' }, horzLines: { color: '#1a202b' } },
-    rightPriceScale: { borderColor: '#1f2633', scaleMargins: { top: 0.08, bottom: 0.26 } },
-    timeScale: { borderColor: '#1f2633', fixLeftEdge: true, fixRightEdge: true },
-    crosshair: { mode: 0 },
-    handleScroll: false, handleScale: false,
-    localization: { locale: 'vi-VN', priceFormatter: p => nf(p) },
-  });
-  const cs = chart.addCandlestickSeries({ upColor: '#00c076', downColor: '#f6465d', borderVisible: false, wickUpColor: '#00c076', wickDownColor: '#f6465d', priceLineVisible: false });
+  const th = chartTheme(); th.rightPriceScale.scaleMargins = { top: 0.08, bottom: 0.26 };
+  chart = LightweightCharts.createChart(el, Object.assign(th, { autoSize: true, crosshair: { mode: 0 }, handleScroll: false, handleScale: false }));
+  const up = cssv('--up'), dn = cssv('--dn');
+  const cs = chart.addCandlestickSeries({ upColor: up, downColor: dn, borderVisible: false, wickUpColor: up, wickDownColor: dn, priceLineVisible: false });
   cs.setData(o.map(r => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4] })));
   const vs = chart.addHistogramSeries({ priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
   chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
-  vs.setData(o.map((r, i) => ({ time: r[0], value: r[5], color: (i && r[4] < o[i - 1][4]) ? 'rgba(246,70,93,.45)' : 'rgba(0,192,118,.45)' })));
+  const a = (hex, al) => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex); return m ? `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${al})` : hex; };
+  vs.setData(o.map((r, i) => ({ time: r[0], value: r[5], color: (i && r[4] < o[i - 1][4]) ? a(dn, .4) : a(up, .4) })));
   const line = (arr, color) => { const ls = chart.addLineSeries({ color, lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
     ls.setData(o.map((r, i) => ({ time: r[0], value: arr[off + i] })).filter(p => p.value != null)); };
-  line(s.ma20s, '#f0b90b'); line(s.ma50s, '#4c8dff');
-  [...(s.supports || []), ...(s.resistances || [])].forEach(p => cs.createPriceLine({ price: p, color: 'rgba(138,147,166,.7)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' }));
+  line(s.ma20s, cssv('--ref')); line(s.ma50s, '#4c8dff');
+  [...(s.supports || []), ...(s.resistances || [])].forEach(p => cs.createPriceLine({ price: p, color: cssv('--tx2'), lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' }));
   chart.timeScale().fitContent();
 }
 
 /* ---------- điều hướng ---------- */
-function route() {
+function route(keepScroll) {
   if (!D) return;
+  const y = window.scrollY;
   let code = decodeURIComponent(location.hash.replace(/^#/, '')).trim().toUpperCase();
-  const toPf = code === 'DANH-MUC'; if (toPf) code = '';
+  const toPf = code === 'DANH-MUC', toTbl = code === 'BANG'; if (toPf || toTbl) code = '';
   const home = !code, top = $('#topZalo');
   $('#home').hidden = !home; $('#stock').hidden = home;
   if (home) {
-    document.title = 'Stock Insight Hub – Phân tích cổ phiếu VN-Index mỗi sáng'; if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
-    renderHome(); top.dataset.code = ''; top.textContent = 'Hỏi cách xử lý';
-    if (toPf) {
+    document.title = L('Stock Insight Hub – Phân tích cổ phiếu VN-Index mỗi sáng', 'Stock Insight Hub – Vietnam stock insights every morning');
+    if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
+    renderHome(); top.dataset.code = ''; top.textContent = L('Hỏi An', 'Ask An');
+    if (keepScroll === true) window.scrollTo(0, y);
+    else if (toTbl) $('#bang').scrollIntoView({ block: 'start' });
+    else if (toPf) {
       const pf = $('#pf'); pf.scrollIntoView({ block: 'start' });
-      const empty = [...pf.querySelectorAll('input[data-f="p"]')].reverse().find(el => !el.value); if (empty) empty.focus({ preventScroll: true });
+      const empty = [...pf.querySelectorAll('input[data-f="c"]')].find(el => !el.value) || [...pf.querySelectorAll('input[data-f="p"]')].reverse().find(el => !el.value);
+      if (empty) empty.focus({ preventScroll: true });
     }
+  } else {
+    renderStock(code); top.dataset.code = code; top.textContent = L('Hỏi An', 'Ask An');
+    if (keepScroll === true) window.scrollTo(0, y); else window.scrollTo(0, 0);
   }
-  else { renderStock(code); top.dataset.code = code; top.textContent = `Xử lý ${code} thế nào?`; window.scrollTo(0, 0); }
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => route());
 
 /* ---------- tải dữ liệu ---------- */
 (async () => {
+  paintChrome();
   try {
     const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     D = await res.json();
-    if (!D || !Array.isArray(D.stocks) || !D.market) throw new Error('dữ liệu lỗi');
+    if (!D || !Array.isArray(D.stocks) || !D.market) throw new Error('bad data');
     $('#loading').hidden = true;
-    $('#ftime').textContent = 'Dữ liệu tổng hợp, cập nhật lúc ' + vnTime(D.generatedAt).replace(/ thứ \S+| Chủ nhật/, '');
-    if (window.LightweightCharts) route();
-    else { route(); window.addEventListener('load', () => { if (location.hash && D) route(); }); }
+    paintChrome();
+    route();
+    if (!window.LightweightCharts) window.addEventListener('load', () => { if (location.hash && D) route(true); });
   } catch (e) {
     $('#loading').hidden = true; $('#error').hidden = false;
   }
