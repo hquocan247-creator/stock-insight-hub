@@ -28,14 +28,14 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F4F1EC; --deep:#E8E2D9; --card:#FBF9F6; --soft:#EEE9E1; --line:rgba(44,49,52,.16); --tx:#2C3134; --tx2:#6B6F72; --tx3:#43484B;
   --acc:#9A7155; --accTx:#FFFFFF; --accBg:rgba(154,113,85,.10);
   --up:#2E7D4F; --dn:#B5402F; --ref:#A8741A; --ceil:#8E44AD; --floor:#1F7F96;
   --upBg:rgba(46,125,79,.10); --dnBg:rgba(181,64,47,.09); --refBg:rgba(168,116,26,.11);
-  --serif:"Noto Serif Display","Noto Serif",Georgia,serif; --sans:"Montserrat","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:2px; --bd:1px solid var(--line);
 }
 [data-theme=dark]{
@@ -381,12 +381,111 @@ footer{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:ins
   .tbl .nm2{max-width:96px}
   .tbl td{font-size:14px}
 }
+
+/* ===== phông dễ đọc: Playfair viết thường + Be Vietnam Pro ===== */
+body{font:400 15.5px/1.7 var(--sans);letter-spacing:0}
+h1,h2,h3,.step b,.hook h3{text-transform:none;letter-spacing:-.005em;font-weight:600}
+h2{font-size:34px;line-height:1.2}
+.hero h1{font-size:54px;line-height:1.12;letter-spacing:-.015em}
+.brand b{text-transform:none;letter-spacing:.01em;font-size:20px;font-weight:600}
+.step b{font-size:20px}
+.shead h1{letter-spacing:.02em}
+h1,h2,h3,.pteaser b,.tline b,.pidx b,.princ b,.rrow .nm,.step b,.hook h3{font-variant-numeric:lining-nums}
+.num,.stat .v,.sec .v,.shead .px,.pfbig,.pfsub .v,.pfr .sc,.tbl .code{font-variant-numeric:lining-nums tabular-nums}
+.hnav{color:var(--tx2);text-decoration:none;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid transparent}
+.hnav:hover,.hnav.on{color:var(--acc);border-bottom-color:var(--acc)}
+.pteaser{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;text-decoration:none;color:var(--tx);border-top:var(--bd);border-bottom:var(--bd);padding:22px 4px;margin:0 0 64px;transition:background .2s}
+.pteaser:hover{background:var(--accBg)}
+.pteaser .k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.pteaser b{font-family:var(--serif);font-size:22px;font-weight:600;display:block;line-height:1.25}
+.pteaser span.m{color:var(--tx2);font-size:14px}
+.pteaser .go{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+/* trang Dự án */
+.phero{padding:64px 0 48px;margin-top:22px;background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);position:relative}
+.phero h1{font-size:56px;line-height:1.1;margin:14px 0 16px;max-width:820px}
+.phero .sub{color:var(--tx3);font-size:16.5px;max-width:640px;margin:0}
+.pidx{display:grid;grid-template-columns:repeat(2,1fr);margin-top:40px;border-top:var(--bd)}
+.pidx a{display:block;padding:20px 22px 4px;text-decoration:none;color:var(--tx);border-right:var(--bd)}
+.pidx a:last-child{border-right:0}
+.pidx a:hover{background:var(--accBg)}
+.pidx .n{font-size:11px;letter-spacing:.2em;color:var(--acc);font-weight:600}
+.pidx b{display:block;font-family:var(--serif);font-size:21px;font-weight:600;margin:6px 0 4px}
+.pidx span.m{color:var(--tx2);font-size:14px}
+.proj{padding:72px 0 8px;border-bottom:var(--bd);margin:0;scroll-margin-top:40px}
+.proj:last-of-type{border-bottom:0}
+.phead{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start}
+.pno{font-family:var(--serif);font-size:96px;line-height:.9;color:var(--acc);font-weight:500;font-variant-numeric:lining-nums}
+.phead h2{font-size:40px;margin:6px 0 12px}
+.phead p{color:var(--tx3);margin:0 0 8px;max-width:640px;font-size:16px}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.pmeta b{color:var(--tx);font-weight:600}
+.race{margin:44px 0 0;border-top:1px solid var(--acc)}
+.rrow{display:grid;grid-template-columns:64px 1.3fr 1fr 150px;gap:22px;align-items:center;padding:26px 6px;border-bottom:var(--bd)}
+.rrow .rk{font-family:var(--serif);font-size:44px;line-height:1;color:var(--tx2);font-variant-numeric:lining-nums}
+.rrow.first .rk{color:var(--acc)}
+.rrow .nm{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2}
+.rrow .rule{color:var(--tx2);font-size:14px;margin-top:4px}
+.rrow .lots{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.rrow .lots i{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:var(--tx3)}
+.rrow .money{font-size:14px;color:var(--tx2);line-height:1.5}
+.rrow .money b{color:var(--tx);font-weight:500;font-size:16px}
+.rrow .bar{height:2px;background:var(--line);margin-top:10px;position:relative}
+.rrow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.rrow .pc{font-family:var(--serif);font-size:42px;line-height:1;text-align:right;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.rrow .pc small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2);margin-top:8px}
+.rsum{display:grid;grid-template-columns:repeat(3,1fr);margin-top:0;border-bottom:var(--bd)}
+.rsum>div{padding:22px 22px 18px;border-right:var(--bd)}
+.rsum>div:last-child{border-right:0}
+.rsum .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2);font-weight:500}
+.rsum .v{font-family:var(--serif);font-size:32px;margin-top:8px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.pfine{font-size:13px;color:var(--tx2);margin:18px 0 0}
+.pcta{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 56px}
+.princ{display:grid;grid-template-columns:repeat(4,1fr);margin:44px 0 0;border-top:1px solid var(--acc);border-bottom:var(--bd)}
+.princ>div{padding:22px 20px;border-right:var(--bd)}
+.princ>div:last-child{border-right:0}
+.princ .n{font-size:11px;letter-spacing:.2em;color:var(--acc);font-weight:600}
+.princ b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin:8px 0 6px;line-height:1.25}
+.princ span{color:var(--tx2);font-size:14px}
+.tline{list-style:none;margin:44px 0 0;padding:0 0 0 0;position:relative}
+.tline li{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:baseline;padding:22px 6px;border-bottom:var(--bd)}
+.tline li:first-child{border-top:var(--bd)}
+.tline .d{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.tline b{font-family:var(--serif);font-size:22px;font-weight:600;display:block;line-height:1.25}
+.tline span.m{color:var(--tx2);font-size:14.5px}
+.tline a{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:760px){
+  .hnav{display:none}
+  .hero h1{font-size:34px}
+  h2{font-size:26px}
+  .pteaser{grid-template-columns:1fr;gap:6px;padding:20px 4px;margin-bottom:40px}
+  .phero{padding:40px 0 32px}
+  .phero h1{font-size:36px}
+  .pidx{grid-template-columns:1fr}
+  .pidx a{border-right:0;border-bottom:var(--bd);padding:16px 4px}
+  .proj{padding:48px 0 4px}
+  .phead{grid-template-columns:1fr;gap:4px}
+  .pno{font-size:60px}
+  .phead h2{font-size:30px}
+  .rrow{grid-template-columns:44px 1fr auto;gap:12px 14px;padding:20px 2px}
+  .rrow .rk{font-size:32px}
+  .rrow .nm{font-size:21px}
+  .rrow .money{grid-column:2 / 4}
+  .rrow .pc{font-size:30px;grid-column:3;grid-row:1}
+  .rsum{grid-template-columns:1fr}
+  .rsum>div{border-right:0;border-bottom:var(--bd);padding:16px 4px}
+  .rsum>div:last-child{border-bottom:0}
+  .princ{grid-template-columns:1fr 1fr}
+  .princ>div{border-bottom:var(--bd);padding:18px 12px}
+  .princ>div:nth-child(2n){border-right:0}
+  .tline li{grid-template-columns:1fr;gap:4px;padding:18px 2px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><b>Stock Insight Hub</b><span>Hồ Quốc An</span></a>
+  <a class="hnav" id="navProj" href="#du-an">Dự án</a>
   <button class="ib" id="tLang" type="button" aria-label="English / Tiếng Việt">EN</button>
   <button class="ib" id="tTheme" type="button" aria-label="Chế độ sáng / tối">☾</button>
   <a class="btn acc js-zalo" id="topZalo" href="https://zalo.me/0708581794" target="_blank" rel="noopener" data-code="">Hỏi An</a>
@@ -404,10 +503,12 @@ footer{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:ins
   </div>
   <div id="home" hidden></div>
   <div id="stock" hidden></div>
+  <div id="proj" hidden></div>
 </main>
 
 <footer><div class="wrap">
   <p><b style="color:var(--tx)">Stock Insight Hub</b> · Hồ Quốc An · Zalo <a href="https://zalo.me/0708581794" target="_blank" rel="noopener">0708 581 794</a></p>
+  <p><a href="#du-an" id="fProj">Dự án của An</a></p>
   <p id="ftime"></p>
   <p id="fdiscEn" hidden>Information is for reference only and is not a buy or sell recommendation. Investors are responsible for their own decisions.</p>
   <p>Thông tin chỉ mang tính tham khảo, không phải khuyến nghị mua bán. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</p>
@@ -496,6 +597,7 @@ function setMode(m) { document.documentElement.dataset.mode = m; lsSet('sih_mode
 function paintChrome() {
   $('#tLang').textContent = LANG === 'en' ? 'VI' : 'EN';
   $('#tLang').setAttribute('aria-label', L('Chuyển sang tiếng Anh', 'Switch to Vietnamese'));
+  $('#navProj').textContent = L('Dự án', 'Projects'); $('#fProj').textContent = L('Dự án của An', "An's projects");
   $('#tTheme').setAttribute('aria-label', L('Đổi chế độ sáng / tối', 'Toggle light / dark mode'));
   $('#fdiscEn').hidden = LANG !== 'en';
   if (D) $('#ftime').textContent = L('Dữ liệu tổng hợp, cập nhật lúc ', 'Compiled data, updated at ') + vnTime(D.generatedAt);
@@ -746,7 +848,7 @@ function renderPf(show) {
 let pickLine = null, pickSeries = null;
 function chartTheme() {
   return {
-    layout: { background: { type: 'solid', color: cssv('--card') }, textColor: cssv('--tx2'), fontFamily: 'Montserrat, system-ui, sans-serif', fontSize: 12 },
+    layout: { background: { type: 'solid', color: cssv('--card') }, textColor: cssv('--tx2'), fontFamily: '"Be Vietnam Pro", system-ui, sans-serif', fontSize: 12 },
     grid: { vertLines: { color: cssv('--soft') }, horzLines: { color: cssv('--soft') } },
     rightPriceScale: { borderColor: cssv('--line') }, timeScale: { borderColor: cssv('--line'), fixLeftEdge: true, fixRightEdge: true },
     localization: { locale: loc(), priceFormatter: p => nf(p) },
@@ -872,6 +974,8 @@ function renderHome() {
         <a class="step js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code=""><span class="n">03</span><b>${L('Hỏi An qua Zalo', 'Ask An on Zalo')}</b><span>${L('Mã nào giữ, mã nào xử lý, mốc giá theo vốn của bạn.', 'What to keep, what to handle, levels that fit your capital.')}</span></a>
       </div>
     </section>
+
+    <a class="pteaser" href="#du-an"><span class="k">${L('Dự án', 'Projects')}</span><span><b>${L('Bảng đua 300 triệu tới Tết · Sổ minh bạch mỗi tuần', 'The 300-million race to Tết · Weekly open ledger')}</b><span class="m">${L('Tiền thật, luật rõ, cập nhật công khai.', 'Real money, clear rules, published openly.')}</span></span><span class="go">${L('Xem dự án', 'View projects')} →</span></a>
 
     <section>
       <div class="band">
@@ -1149,14 +1253,99 @@ async function drawChart(s) {
   chart.timeScale().fitContent();
 }
 
+
+/* ---------- trang Dự án ---------- */
+let PJ = null;
+document.addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+const vnd = v => v == null ? '–' : nf(v, 0) + (LANG === 'en' ? ' VND' : ' đ');
+function renderProj() {
+  const box = $('#proj');
+  if (!PJ) {
+    box.innerHTML = '<div style="padding-top:28px"><div class="sk" style="height:260px"></div><div class="sk" style="height:320px"></div></div>';
+    fetch('projects.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(j => { PJ = j; if (!$('#proj').hidden) renderProj(); })
+      .catch(() => { box.innerHTML = '<div class="card err" style="margin-top:24px">' + L('Chưa tải được phần dự án. Bạn thử tải lại trang nhé.', 'Could not load projects. Please reload the page.') + '</div>'; });
+    return;
+  }
+  const R = PJ.race || {}, books = (R.books || []).map(b => ({ ...b, pct: b.deposited ? (b.value - b.deposited) / b.deposited * 100 : null }))
+    .sort((a, b) => (b.pct == null ? -1e9 : b.pct) - (a.pct == null ? -1e9 : a.pct));
+  const dep = books.reduce((t, b) => t + (b.deposited || 0), 0), val = books.reduce((t, b) => t + (b.value || 0), 0);
+  const tot = dep ? (val - dep) / dep * 100 : null;
+  const maxAbs = Math.max(0.01, ...books.map(b => Math.abs(b.pct || 0)));
+  const tetDays = R.tet ? Math.max(0, Math.ceil((new Date(R.tet + 'T00:00:00+07:00') - Date.now()) / 864e5)) : null;
+  const cls = v => v == null ? 'muted' : v >= 0 ? 'up' : 'dn';
+  const rows = books.map((b, i) => `
+      <div class="rrow${i === 0 ? ' first' : ''}">
+        <div class="rk">${String(i + 1).padStart(2, '0')}</div>
+        <div><div class="nm">${esc(L(b.vi, b.en))}</div><div class="rule">${esc(L(b.ruleVi, b.ruleEn))}</div>
+          <div class="lots">${Array.from({ length: b.open || 0 }, (_, k) => '<i>' + L('Lệnh ', 'Position ') + (k + 1) + '</i>').join('') || '<i>' + L('Đang cầm tiền', 'In cash') + '</i>'}</div></div>
+        <div class="money">${L('Đã nạp', 'Deposited')} <b class="num">${vnd(b.deposited)}</b><br>${L('Tài sản', 'Value')} <b class="num">${vnd(b.value)}</b>
+          <div class="bar"><i style="width:${b.pct == null ? 0 : Math.abs(b.pct) / maxAbs * 100}%;${b.pct != null && b.pct < 0 ? 'background:var(--dn)' : ''}"></i></div></div>
+        <div class="pc ${cls(b.pct)}">${pctTxt(b.pct)}<small>${L('trên tiền đã nạp', 'on deposits')}</small></div>
+      </div>`).join('');
+  const iss = ((PJ.recap || {}).issues || []).slice().sort((a, b) => b.no - a.no);
+  const princ = [
+    [L('Chỉ mã đã chia sẻ', 'Only shared tickers'), L('Chấm đúng những mã An đã chia sẻ trong tuần, không chọn lọc lại.', 'Scores exactly the tickers An shared that week, no cherry-picking.')],
+    [L('Ghi cả mã lỗ', 'Losses included'), L('Mã lỗ nằm chung bảng với mã lãi.', 'Losing picks sit in the same table as winners.')],
+    [L('So với VN-Index', 'Versus VN-Index'), L('Đặt cạnh chỉ số cùng tuần để biết có hơn thị trường không.', 'Set next to the index for the same week.')],
+    [L('Giá rõ ràng', 'Clear prices'), L('Giá lúc chia sẻ và giá đóng cửa thứ Sáu.', 'Price when shared and Friday close.')]
+  ];
+  box.innerHTML = `
+    <section class="phero">
+      <div class="kicker">${L('Dự án của An', "An's projects")}</div>
+      <h1>${L('Làm công khai, để kết quả tự nói', 'Done in the open, so results speak')}</h1>
+      <p class="sub">${L('Hai dự án An đang chạy đều đặn: ba sổ đầu tư thật đua nhau tới Tết, và bản tổng kết mỗi cuối tuần ghi lại cả lãi lẫn lỗ.', 'Two projects An runs every week: three real portfolios racing to Tết, and a weekend ledger that records gains and losses alike.')}</p>
+      <div class="pidx">
+        <a href="#du-an" data-jump="p-race"><span class="n">01</span><b>${L('Bảng đua 300 triệu', 'The 300-million race')}</b><span class="m">${L('Ba cách đầu tư, ba sổ, một vạch đích.', 'Three ways to invest, one finish line.')}</span></a>
+        <a href="#du-an" data-jump="p-recap"><span class="n">02</span><b>${L('Sổ minh bạch mỗi tuần', 'Weekly open ledger')}</b><span class="m">${L('Tổng kết thứ Bảy, có so với VN-Index.', 'Saturday wrap-up, versus the VN-Index.')}</span></a>
+      </div>
+    </section>
+
+    <section class="proj" id="p-race">
+      <div class="phead"><div class="pno">01</div><div>
+        <div class="kicker">${L('Bảng đua', 'Race board')}</div>
+        <h2>${L('300 triệu, 3 cách đầu tư, tới Tết', '300 million, 3 ways to invest, until Tết')}</h2>
+        <p>${L('Ba sổ với ba tính cách: Trader đánh nhanh có cắt lỗ, Dân văn phòng nạp lương mỗi tháng, Dài hạn tích lũy và nắm giữ. Xếp hạng theo phần trăm lãi trên số tiền đã nạp.', 'Three portfolios, three temperaments: a fast Trader with a stop-loss, an Office worker adding salary monthly, and a Long-term holder. Ranked by return on money deposited.')}</p>
+        <div class="pmeta"><span>${L('Số chốt sau phiên', 'As of session')} <b>${esc(dmy(R.asOf))}</b></span>${tetDays != null ? `<span>${L('Còn', '')} <b class="num">${tetDays}</b> ${L('ngày tới Tết', 'days to Tết')}</span>` : ''}</div>
+      </div></div>
+      <div class="race">${rows}</div>
+      <div class="rsum">
+        <div><div class="k">${L('Tổng đã nạp', 'Total deposited')}</div><div class="v num">${vnd(dep)}</div></div>
+        <div><div class="k">${L('Tổng tài sản', 'Total value')}</div><div class="v num">${vnd(val)}</div></div>
+        <div><div class="k">${L('Cả 3 sổ', 'All 3 books')}</div><div class="v num ${cls(tot)}">${pctTxt(tot)}</div></div>
+      </div>
+      <p class="pfine">${L('Mã đang giữ không công bố, chỉ ghi "Lệnh 1, 2". Tên mã được nêu sau khi đã bán.', 'Open positions stay private as "Position 1, 2". Tickers are named after they are sold.')}</p>
+      <div class="pcta"><a class="btn acc js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="">${L('Hỏi An về Bảng đua', 'Ask An about the race')}</a></div>
+    </section>
+
+    <section class="proj" id="p-recap">
+      <div class="phead"><div class="pno">02</div><div>
+        <div class="kicker">${L('Tổng kết tuần', 'Weekly recap')}</div>
+        <h2>${L('Sổ minh bạch, mỗi thứ Bảy', 'The open ledger, every Saturday')}</h2>
+        <p>${L('Cuối mỗi tuần An chấm lại những mã đã chia sẻ: giá lúc chia sẻ, giá thứ Sáu, lãi hay lỗ, và một bài học rút ra. Bot lọc, người quyết, và người xem kiểm chứng.', 'Every weekend An re-scores the tickers shared that week: price when shared, Friday price, gain or loss, and one lesson. The bot filters, people decide, and readers can verify.')}</p>
+        <div class="pmeta"><span>${L('Đã đăng', 'Published')} <b class="num">${iss.length}</b> ${L('số', 'issues')}</span><span>Threads · TikTok · Zalo</span></div>
+      </div></div>
+      <div class="princ">${princ.map((p, i) => `<div><span class="n">0${i + 1}</span><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>
+      <ol class="tline">${iss.map(x => `<li><span class="d">${esc(dmy(x.date))}</span><span><b>${L('Sổ minh bạch', 'Open ledger')} #${x.no}</b><span class="m">${esc(L(x.vi, x.en))}</span></span>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${L('Xem', 'Open')} →</a>` : '<span></span>'}</li>`).join('')}</ol>
+      <div class="pcta"><a class="btn acc js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="">${L('Nhận sổ tuần này qua Zalo', "Get this week's ledger on Zalo")}</a></div>
+    </section>`;
+}
+
 /* ---------- điều hướng ---------- */
 function route(keepScroll) {
   if (!D) return;
   const y = window.scrollY;
   let code = decodeURIComponent(location.hash.replace(/^#/, '')).trim().toUpperCase();
-  const toPf = code === 'DANH-MUC', toTbl = code === 'BANG'; if (toPf || toTbl) code = '';
-  const home = !code, top = $('#topZalo');
-  $('#home').hidden = !home; $('#stock').hidden = home;
+  const toPf = code === 'DANH-MUC', toTbl = code === 'BANG', toProj = code === 'DU-AN'; if (toPf || toTbl || toProj) code = '';
+  const home = !code && !toProj, top = $('#topZalo');
+  $('#home').hidden = !home; $('#stock').hidden = home || toProj; $('#proj').hidden = !toProj; $('#navProj').classList.toggle('on', toProj);
+  if (toProj) {
+    if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
+    document.title = L('Dự án – Stock Insight Hub', 'Projects – Stock Insight Hub');
+    top.dataset.code = ''; top.textContent = L('Hỏi An', 'Ask An');
+    renderProj(); if (keepScroll === true) window.scrollTo(0, y); else window.scrollTo(0, 0);
+    return;
+  }
   if (home) {
     document.title = L('Stock Insight Hub – Phân tích cổ phiếu VN-Index mỗi sáng', 'Stock Insight Hub – Vietnam stock insights every morning');
     if (chart) { try { chart.remove(); } catch (e) {} chart = null; }

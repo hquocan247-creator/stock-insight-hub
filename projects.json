@@ -1,0 +1,25 @@
+{
+  "race": {
+    "asOf": "2026-12-07",
+    "tet": "2027-02-06",
+    "books": [
+      { "key": "trader", "vi": "Trader", "en": "Trader", "deposited": 100000000, "value": 100744120, "open": 2,
+        "ruleVi": "Cắt lỗ khi giảm 7% so với giá vốn, mỗi lệnh giữ tối đa 10 phiên.",
+        "ruleEn": "Cuts a position at −7% from cost; each trade is held for at most 10 sessions." },
+      { "key": "office", "vi": "Dân văn phòng", "en": "Office worker", "deposited": 15000000, "value": 15109395, "open": 1,
+        "ruleVi": "Bắt đầu từ 0 đồng, nạp lương vào ngày 5 mỗi tháng.",
+        "ruleEn": "Starts from zero and adds salary on the 5th of each month." },
+      { "key": "long", "vi": "Dài hạn", "en": "Long-term", "deposited": 100000000, "value": 100595350, "open": 2,
+        "ruleVi": "Tích lũy dần doanh nghiệp tốt và nắm giữ dài.",
+        "ruleEn": "Accumulates solid companies slowly and holds them." }
+    ]
+  },
+  "recap": {
+    "issues": [
+      { "no": 1, "date": "2026-11-07", "vi": "Tuần đầu: mã đã chia sẻ, giá lúc chia sẻ, giá thứ Sáu, lãi/lỗ và một bài học.", "en": "Week one: shared tickers, price when shared, Friday price, gain/loss and one lesson.", "link": null },
+      { "no": 2, "date": "2026-11-14", "vi": "Thêm phần so với VN-Index cùng tuần.", "en": "Adds a comparison with the VN-Index for the same week.", "link": null },
+      { "no": 3, "date": "2026-11-21", "vi": "Cộng dồn kết quả 3 tuần.", "en": "Cumulative results over 3 weeks.", "link": null },
+      { "no": 4, "date": "2026-11-28", "vi": "Tổng kết tháng 11: bảng cộng dồn 4 tuần, so với VN-Index.", "en": "November wrap-up: 4-week cumulative table versus the VN-Index.", "link": null }
+    ]
+  }
+}
