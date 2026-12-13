@@ -975,7 +975,7 @@ function renderHome() {
       </div>
     </section>
 
-    <a class="pteaser" href="#du-an"><span class="k">${L('Dự án', 'Projects')}</span><span><b>${L('Bảng đua 300 triệu tới Tết · Sổ minh bạch mỗi tuần', 'The 300-million race to Tết · Weekly open ledger')}</b><span class="m">${L('Tiền thật, luật rõ, cập nhật công khai.', 'Real money, clear rules, published openly.')}</span></span><span class="go">${L('Xem dự án', 'View projects')} →</span></a>
+    <a class="pteaser" href="#du-an"><span class="k">${L('Dự án', 'Projects')}</span><span><b>${L('Bảng đua 300 triệu tới Tết', 'The 300-million race to Tết')}</b><span class="m">${L('Tiền thật, luật rõ, cập nhật công khai.', 'Real money, clear rules, published openly.')}</span></span><span class="go">${L('Xem dự án', 'View projects')} →</span></a>
 
     <section>
       <div class="band">
@@ -1283,22 +1283,11 @@ function renderProj() {
           <div class="bar"><i style="width:${b.pct == null ? 0 : Math.abs(b.pct) / maxAbs * 100}%;${b.pct != null && b.pct < 0 ? 'background:var(--dn)' : ''}"></i></div></div>
         <div class="pc ${cls(b.pct)}">${pctTxt(b.pct)}<small>${L('trên tiền đã nạp', 'on deposits')}</small></div>
       </div>`).join('');
-  const iss = ((PJ.recap || {}).issues || []).slice().sort((a, b) => b.no - a.no);
-  const princ = [
-    [L('Chỉ mã đã chia sẻ', 'Only shared tickers'), L('Chấm đúng những mã An đã chia sẻ trong tuần, không chọn lọc lại.', 'Scores exactly the tickers An shared that week, no cherry-picking.')],
-    [L('Ghi cả mã lỗ', 'Losses included'), L('Mã lỗ nằm chung bảng với mã lãi.', 'Losing picks sit in the same table as winners.')],
-    [L('So với VN-Index', 'Versus VN-Index'), L('Đặt cạnh chỉ số cùng tuần để biết có hơn thị trường không.', 'Set next to the index for the same week.')],
-    [L('Giá rõ ràng', 'Clear prices'), L('Giá lúc chia sẻ và giá đóng cửa thứ Sáu.', 'Price when shared and Friday close.')]
-  ];
   box.innerHTML = `
     <section class="phero">
       <div class="kicker">${L('Dự án của An', "An's projects")}</div>
       <h1>${L('Làm công khai, để kết quả tự nói', 'Done in the open, so results speak')}</h1>
-      <p class="sub">${L('Hai dự án An đang chạy đều đặn: ba sổ đầu tư thật đua nhau tới Tết, và bản tổng kết mỗi cuối tuần ghi lại cả lãi lẫn lỗ.', 'Two projects An runs every week: three real portfolios racing to Tết, and a weekend ledger that records gains and losses alike.')}</p>
-      <div class="pidx">
-        <a href="#du-an" data-jump="p-race"><span class="n">01</span><b>${L('Bảng đua 300 triệu', 'The 300-million race')}</b><span class="m">${L('Ba cách đầu tư, ba sổ, một vạch đích.', 'Three ways to invest, one finish line.')}</span></a>
-        <a href="#du-an" data-jump="p-recap"><span class="n">02</span><b>${L('Sổ minh bạch mỗi tuần', 'Weekly open ledger')}</b><span class="m">${L('Tổng kết thứ Bảy, có so với VN-Index.', 'Saturday wrap-up, versus the VN-Index.')}</span></a>
-      </div>
+      <p class="sub">${L('Ba sổ đầu tư đua nhau tới Tết, cập nhật công khai theo số trong sổ.', 'Three portfolios racing to Tết, updated openly from the books.')}</p>
     </section>
 
     <section class="proj" id="p-race">
@@ -1306,7 +1295,7 @@ function renderProj() {
         <div class="kicker">${L('Bảng đua', 'Race board')}</div>
         <h2>${L('300 triệu, 3 cách đầu tư, tới Tết', '300 million, 3 ways to invest, until Tết')}</h2>
         <p>${L('Ba sổ với ba tính cách: Trader đánh nhanh có cắt lỗ, Dân văn phòng nạp lương mỗi tháng, Dài hạn tích lũy và nắm giữ. Xếp hạng theo phần trăm lãi trên số tiền đã nạp.', 'Three portfolios, three temperaments: a fast Trader with a stop-loss, an Office worker adding salary monthly, and a Long-term holder. Ranked by return on money deposited.')}</p>
-        <div class="pmeta"><span>${L('Số chốt sau phiên', 'As of session')} <b>${esc(dmy(R.asOf))}</b></span>${tetDays != null ? `<span>${L('Còn', '')} <b class="num">${tetDays}</b> ${L('ngày tới Tết', 'days to Tết')}</span>` : ''}</div>
+        <div class="pmeta"><span>${L('Cập nhật theo giá phiên', 'Prices as of')} <b>${esc(dmy(R.asOf))}</b></span>${tetDays != null ? `<span>${L('Còn', '')} <b class="num">${tetDays}</b> ${L('ngày tới Tết', 'days to Tết')}</span>` : ''}</div>
       </div></div>
       <div class="race">${rows}</div>
       <div class="rsum">
@@ -1316,18 +1305,6 @@ function renderProj() {
       </div>
       <p class="pfine">${L('Mã đang giữ không công bố, chỉ ghi "Lệnh 1, 2". Tên mã được nêu sau khi đã bán.', 'Open positions stay private as "Position 1, 2". Tickers are named after they are sold.')}</p>
       <div class="pcta"><a class="btn acc js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="">${L('Hỏi An về Bảng đua', 'Ask An about the race')}</a></div>
-    </section>
-
-    <section class="proj" id="p-recap">
-      <div class="phead"><div class="pno">02</div><div>
-        <div class="kicker">${L('Tổng kết tuần', 'Weekly recap')}</div>
-        <h2>${L('Sổ minh bạch, mỗi thứ Bảy', 'The open ledger, every Saturday')}</h2>
-        <p>${L('Cuối mỗi tuần An chấm lại những mã đã chia sẻ: giá lúc chia sẻ, giá thứ Sáu, lãi hay lỗ, và một bài học rút ra. Bot lọc, người quyết, và người xem kiểm chứng.', 'Every weekend An re-scores the tickers shared that week: price when shared, Friday price, gain or loss, and one lesson. The bot filters, people decide, and readers can verify.')}</p>
-        <div class="pmeta"><span>${L('Đã đăng', 'Published')} <b class="num">${iss.length}</b> ${L('số', 'issues')}</span><span>Threads · TikTok · Zalo</span></div>
-      </div></div>
-      <div class="princ">${princ.map((p, i) => `<div><span class="n">0${i + 1}</span><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>
-      <ol class="tline">${iss.map(x => `<li><span class="d">${esc(dmy(x.date))}</span><span><b>${L('Sổ minh bạch', 'Open ledger')} #${x.no}</b><span class="m">${esc(L(x.vi, x.en))}</span></span>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${L('Xem', 'Open')} →</a>` : '<span></span>'}</li>`).join('')}</ol>
-      <div class="pcta"><a class="btn acc js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="">${L('Nhận sổ tuần này qua Zalo', "Get this week's ledger on Zalo")}</a></div>
     </section>`;
 }
 
