@@ -721,6 +721,17 @@ img.avatar{object-fit:cover;padding:0;display:block}
 .ccscore .big small{font-size:16px;margin-left:4px;color:var(--tx2);font-weight:500}
 .ccpl{margin:10px 0 0;font-size:15px}
 @media (max-width:767px){.ccrow{grid-template-columns:78px 1fr 1fr 36px}.ccscore .big{font-size:46px}}
+.locks .lk{display:grid;grid-template-columns:64px 1fr auto auto 24px;align-items:center;gap:12px}
+.locks .lk.open{grid-template-columns:64px 1fr auto auto auto;text-decoration:none;color:var(--tx);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.locks .lk.open:hover{border-color:var(--acc)}
+.locks .ftk b{font-size:17px}
+.locks .fx{white-space:nowrap}
+.ftot{margin:12px 0 0;font-size:15px}
+@media (max-width:767px){
+  .locks .lk{grid-template-columns:52px 1fr auto 20px;gap:8px}
+  .locks .lk .fx.small.muted{display:none}
+  .locks .lk.open{grid-template-columns:52px 1fr auto auto}
+}
 </style>
 </head>
 <body>
@@ -1278,6 +1289,20 @@ function renderMethod() {
 }
 
 /* ---------- trang #danh-muc-an: 5 mã khoá, chỉ công khai kết quả cả danh mục theo tuần ---------- */
+function folioRows(F) {
+  const pct = v => v == null ? '–' : (v > 0 ? '+' : '') + nf(v, 1) + '%', cls = v => v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : '';
+  const rows = Array.isArray(F.rows) && F.rows.length ? F.rows : Array.from({ length: F.n }, () => ({ lock: true }));
+  return rows.map((x, i) => {
+    if (x.lock || !x.t) return `<div class="lk"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="blur" aria-hidden="true">●●●</span>
+      <span class="fx small muted">${x.d ? L(`vào ${esc(dmy(x.d).slice(0, 5))}`, `in ${esc(dmy(x.d).slice(0, 5))}`) : ''}</span>
+      <span class="fx num ${cls(x.pl)}">${x.pl != null ? pct(x.pl) : ''}</span><span aria-hidden="true">🔒</span><span class="sr">${L('đã khoá', 'locked')}</span></div>`;
+    const s = D.stocks.find(y => y.code === x.t), hs = hsOf(s);
+    return `<a class="lk open" href="#tra-${esc(x.t)}"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="ftk"><b>${esc(x.t)}</b>${s && s.group !== 'khac' && gName(s.group) !== 'Khác' ? ` <span class="small muted">${esc(gName(s.group))}</span>` : ''}</span>
+      <span class="fx small muted">${L(`vào ${nf(x.entry, 2)} · ${esc(dmy(x.d).slice(0, 5))}`, `in ${nf(x.entry, 2)} · ${esc(dmy(x.d).slice(0, 5))}`)}</span>
+      <span class="fx num ${cls(x.pl)}">${pct(x.pl)}</span>
+      <span class="fx small">${hs != null ? L(`sức khoẻ <b>${hs}</b>`, `health <b>${hs}</b>`) : ''} →</span></a>`;
+  }).join('');
+}
 function renderFolio() {
   const F = D.folio, pct1 = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
   const msg = 'Chào An, mình muốn nhận danh mục khuyến nghị tuần này.';
@@ -1290,8 +1315,9 @@ function renderFolio() {
   const W = F.week;
   $('#folio').innerHTML = `${backBtn()}
     <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
-      <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn, xét lại sau mỗi phiên. Tên mã chỉ gửi 1:1 qua Zalo.`, `The top ${F.n} names on An's private filter, equal weight, reviewed after every session. Tickers are shared 1:1 on Zalo only.`)}</p></section>
-    <section class="locks">${Array.from({ length: F.n }, (_, i) => `<div class="lk"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="blur" aria-hidden="true">●●●</span><span aria-hidden="true">🔒</span><span class="sr">${L('đã khoá', 'locked')}</span></div>`).join('')}</section>
+      <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn, xét lại sau mỗi phiên. 2 mã mạnh nhất chỉ gửi 1:1 qua Zalo, 3 mã còn lại công khai bên dưới.`, `The top ${F.n} names on An's private filter, equal weight, reviewed after every session. The 2 strongest are shared 1:1 on Zalo; the other 3 are public below.`)}</p></section>
+    <section class="locks">${folioRows(F)}</section>
+    ${F.total && F.total.vni != null ? `<p class="ftot">${L(`Từ ${esc(dmy(F.since))} tới nay: danh mục <b class="num ${F.total.ret >= 0 ? 'up' : 'dn'}">${pct1(F.total.ret)}</b>, VN-Index <b class="num ${F.total.vni >= 0 ? 'up' : 'dn'}">${pct1(F.total.vni)}</b>.`, `Since ${esc(dmy(F.since))}: portfolio <b class="num">${pct1(F.total.ret)}</b>, VN-Index <b class="num">${pct1(F.total.vni)}</b>.`)}</p>` : ''}
     <div class="fmeta"><span>${L('Cập nhật theo giá đóng cửa phiên', 'Prices as of the close of')} <b>${esc(dmy(F.updated))}</b></span><span>${L('Tuần này đổi', 'Changed this week')} <b class="num">${F.changesWeek}</b> ${L('mã', 'stocks')}</span><span>${L('Bắt đầu theo dõi từ', 'Tracked since')} <b>${esc(dmy(F.since))}</b></span></div>
     <section class="fres">${W ? `
       <div class="stat"><div class="k">${L('Cả danh mục', 'Whole portfolio')}</div><div class="v num ${W.ret >= 0 ? 'up' : 'dn'}">${pct1(W.ret)}</div></div>
@@ -1980,7 +2006,7 @@ function route(keepScroll) {
     if (keepScroll !== true && !R.arg) { const pf = $('#pf'); const empty = [...pf.querySelectorAll('input[data-f="c"]')].find(el => !el.value); if (empty && window.innerWidth >= 768) empty.focus({ preventScroll: true }); }
   } else if (R.page === 'proj') { T(L('Dự án', 'Projects')); renderProj(); }
   else if (R.page === 'quiz') { T(L('Bạn là nhà đầu tư kiểu gì?', 'What kind of investor are you?')); renderQuiz(); }
-  else if (R.page === 'folio') { T(L('5 mã An đang theo dõi', 'The 5 stocks An is tracking')); renderFolio(); }
+  else if (R.page === 'folio') { T(L('Danh mục khuyến nghị', 'Recommended portfolio')); renderFolio(); }
   else if (R.page === 'method') { T(L('Cách An đọc mã', 'How An reads stocks')); renderMethod(); }
   else {
     renderStock(R.code);
