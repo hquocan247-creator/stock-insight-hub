@@ -1,0 +1,8 @@
+{
+  "stockCta": "ask",
+  "quizShowMix": true,
+  "showFolio": true,
+  "identity": { "showEmployer": true, "employerName": "", "licenseNo": "", "photo": "an.jpg" },
+  "showChallengeLink": true,
+  "analytics": { "enabled": false, "umamiWebsiteId": "" }
+}
