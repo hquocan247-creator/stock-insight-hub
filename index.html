@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Stock Insight Hub – Không hô mã, xem cách An đọc mã</title>
+<title>Stock Insight Hub – Hỏi mình hợp cách đầu tư nào trước</title>
 <meta name="description" content="Tổng quan hơn 100 cổ phiếu VN-Index cập nhật mỗi sáng: xu hướng giá, chỉ báo cơ bản, sức khỏe tài chính và rủi ro cần để ý của từng mã.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stock Insight Hub – Không hô mã, xem cách An đọc mã">
+<meta property="og:title" content="Stock Insight Hub – Hỏi mình hợp cách đầu tư nào trước">
 <meta property="og:description" content="Xu hướng giá, chỉ số tài chính và rủi ro cần để ý của hơn 100 cổ phiếu VN-Index, tự cập nhật 8h sáng các ngày giao dịch. Hồ Quốc An.">
 <meta property="og:url" content="https://hquocan247-creator.github.io/stock-insight-hub/">
 <meta property="og:image" content="https://hquocan247-creator.github.io/stock-insight-hub/og.png">
@@ -707,6 +707,12 @@ img.avatar{object-fit:cover;padding:0;display:block}
 .tabs a:hover{color:var(--tx)}
 .tabs a.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
 @media (max-width:767px){.tabs{padding:0 6px}.tabs a{padding:9px 10px 8px;font-size:13.5px}}
+/* màu: chỉ nút Zalo dùng màu cam sáng, các nút khác nhẹ */
+.btn.soft{background:var(--soft);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);color:var(--tx);font-weight:600}
+.btn.soft:hover{border-color:var(--acc);color:var(--acc)}
+.btn.hot:not(.js-zalo){background:var(--soft);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);color:var(--tx)}
+.more4{grid-template-columns:1fr 1fr}
+.hero2 .bigbtn{max-width:340px}
 </style>
 </head>
 <body>
@@ -861,7 +867,7 @@ function setTheme(t) {
   $('#themeColor').setAttribute('content', t === 'dark' ? '#30353A' : '#E8E2D9');
 }
 function setMode(m) { document.documentElement.dataset.mode = m; lsSet('sih_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m)); }
-const TABS = [['', 'Trang chủ', 'Home'], ['kieu-dau-tu', 'Bạn hợp sổ nào', 'Your style'], ['danh-muc', 'Kiểm tra danh mục', 'Portfolio check'], ['danh-muc-an', '5 mã của An', "An's 5"], ['thi-truong', 'Thị trường', 'Market'], ['ma', 'Bảng mã', 'All stocks'], ['cach-loc', 'Cách An đọc mã', 'How An reads'], ['du-an', 'Bảng đua 3 sổ', 'The race']];
+const TABS = [['', 'Trang chủ', 'Home'], ['danh-muc', 'Kiểm tra danh mục', 'Portfolio check'], ['danh-muc-an', 'Danh mục khuyến nghị', 'Recommended'], ['thi-truong', 'Thị trường', 'Market'], ['du-an', 'Bảng đua 3 sổ', 'The race']];
 function tabOf() { const h = decodeURIComponent(location.hash.slice(1)).split('=')[0]; if (!h) return ''; if (h === 'co-cau') return 'danh-muc'; if (h.startsWith('tra-') || h.startsWith('cham-')) return ''; return TABS.some(x => x[0] === h) ? h : null; }
 function paintTabs() {
   const nav = $('#tabs'); if (!nav) return; const cur = tabOf();
@@ -1162,7 +1168,6 @@ function healthCard(code, where) {
       <li>${L('chưa tính tin tức, giao dịch nội bộ;', 'not including news or insider trades;')}</li>
       <li>${L('chỉ so trong nhóm mã trên trang.', 'only compared within the stocks on this site.')}</li></ul></details>
     <div class="acts"><a class="btn hot js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(code)}" data-pos="${where}" data-msg="${esc(msg)}">${ctaTxt}</a>
-      <a class="lnk" href="#cach-loc">${L('Cách An đọc mã', 'How An reads stocks')} →</a>
       ${where === 'ma' ? '' : `<a class="lnk" href="#${esc(code)}">${L('Biểu đồ và chi tiết mã', 'Chart and details')} →</a>`}</div>
   </div>`;
 }
@@ -1216,9 +1221,9 @@ function renderHome(lookCode) {
   $('#home').innerHTML = `
     <section class="hero2">
       <div class="kicker">Stock Insight Hub · Hồ Quốc An</div>
-      <h1>${L('Không hô mã. Xem cách An đọc mã, rồi bạn tự quyết.', 'No stock tips. See how An reads stocks, then decide for yourself.')}</h1>
-      <p class="lead">${L('Bắt đầu bằng 7 câu hỏi về bạn: bạn hợp với sổ nào trong 3 sổ đầu tư An đang chạy thật. Không cần khai danh mục.', 'Start with 7 questions about you: which of the 3 real portfolios An runs fits you best. No need to share your holdings.')}</p>
-      <a class="btn hot bigbtn" href="#kieu-dau-tu">${L('Bạn hợp kiểu đầu tư nào? · 1 phút', 'What kind of investor are you? · 1 min')}</a>
+      <h1>${L('Đừng hỏi mã nào lên. Hỏi mình hợp cách đầu tư nào trước.', "Don't ask which stock will rise. Ask which way of investing fits you first.")}</h1>
+      <p class="lead">${L('7 câu, 1 phút, so với 3 sổ An đang chạy thật.', '7 questions, 1 minute, matched against the 3 real books An runs.')}</p>
+      <a class="btn soft bigbtn" href="#kieu-dau-tu">${L('Nhấn vào đây', 'Start here')} →</a>
     </section>
 
     <section class="ways">
@@ -1229,7 +1234,7 @@ function renderHome(lookCode) {
           <div class="search"><label class="sr" for="scIn">${L('Mã cổ phiếu', 'Ticker')}</label>
             <input id="scIn" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="${L('Gõ mã, ví dụ FPT', 'Type a ticker, e.g. FPT')}" style="padding-left:14px">
             <div class="sugg" id="scSugg" role="listbox"></div></div>
-          <button class="btn hot" type="submit">${L('Xem thẻ sức khoẻ', 'See health card')}</button>
+          <button class="btn soft" type="submit">${L('Xem thẻ sức khoẻ', 'See health card')}</button>
         </form>
         <div id="scOut"></div>
       </div>
@@ -1237,14 +1242,12 @@ function renderHome(lookCode) {
         <h3>${L('Kiểm tra cơ cấu danh mục', 'Check your portfolio mix')}</h3>
         <p>${L('Nhập mã và số lượng, xem nhanh những điểm nên xem lại.', 'Enter tickers and quantities, see what to review.')}</p><span class="go">→</span></a>
       ${CFG.showFolio ? `<a class="way" href="#danh-muc-an"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div>
-        <h3>${L('5 mã An đang theo dõi', 'The 5 stocks An is tracking')}</h3>
+        <h3>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h3>
         <p>${L('Kết quả cả danh mục so với VN-Index, cập nhật mỗi tuần.', 'Whole-portfolio result versus the VN-Index, updated weekly.')}</p><span class="go">→</span></a>` : ''}
     </section>
 
     <nav class="more4" aria-label="${L('Xem thêm', 'More')}">
       <a href="#thi-truong"><b>${L('Thị trường hôm nay', 'Market today')}</b><span>${L('VN-Index, nhóm ngành, mã tăng giảm mạnh', 'Index, sectors, big movers')}</span></a>
-      <a href="#ma"><b>${L(`Bảng ${D.stocks.length} mã`, `All ${D.stocks.length} stocks`)}</b><span>${L('Giá, P/E, số tiêu chí đạt', 'Price, P/E, criteria met')}</span></a>
-      <a href="#cach-loc"><b>${L('Cách An đọc mã', 'How An reads stocks')}</b><span>${L('7 tiêu chí trong thẻ sức khoẻ', 'The 7 health-card criteria')}</span></a>
       ${CFG.showChallengeLink ? `<a href="#du-an"><b>${L('Bảng đua 3 sổ', 'The 3-book race')}</b><span>${L('300 triệu, 3 cách đầu tư, tới Tết', '300m, 3 ways to invest, to Tết')}</span></a>` : ''}
     </nav>
     <p class="mline">${L('Thị trường', 'Market')}: VN-Index <span class="${v.chgPct > 0 ? 'up' : v.chgPct < 0 ? 'dn' : ''} num">${pctTxt(v.chgPct)}</span> · ${esc(mktStamp())} · <a href="#thi-truong">${L('Xem chi tiết', 'Details')} →</a></p>
@@ -1272,16 +1275,16 @@ function renderMethod() {
 /* ---------- trang #danh-muc-an: 5 mã khoá, chỉ công khai kết quả cả danh mục theo tuần ---------- */
 function renderFolio() {
   const F = D.folio, pct1 = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
-  const msg = 'Chào An, mình muốn nhận danh mục 5 mã An đang theo dõi tuần này.';
+  const msg = 'Chào An, mình muốn nhận danh mục khuyến nghị tuần này.';
   const cta = `<a class="btn hot bigbtn js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-pos="danh-muc-an" data-msg="${esc(msg)}">${L('Nhắn An nhận danh mục tuần này', "Message An for this week's list")}</a>`;
   if (!CFG.showFolio || !F || !F.n) {
-    $('#folio').innerHTML = `${backBtn()}<section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('5 mã An đang theo dõi', 'The 5 stocks An is tracking')}</h1>
+    $('#folio').innerHTML = `${backBtn()}<section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
       <p class="lead">${L('Danh mục đang được chuẩn bị. Bạn nhắn An để nhận ngay khi có.', 'The list is being prepared. Message An to get it first.')}</p>${cta}</section>`;
     return;
   }
   const W = F.week;
   $('#folio').innerHTML = `${backBtn()}
-    <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L(`${F.n} mã An đang theo dõi`, `The ${F.n} stocks An is tracking`)}</h1>
+    <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
       <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn, xét lại sau mỗi phiên. Tên mã chỉ gửi 1:1 qua Zalo.`, `The top ${F.n} names on An's private filter, equal weight, reviewed after every session. Tickers are shared 1:1 on Zalo only.`)}</p></section>
     <section class="locks">${Array.from({ length: F.n }, (_, i) => `<div class="lk"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="blur" aria-hidden="true">●●●</span><span aria-hidden="true">🔒</span><span class="sr">${L('đã khoá', 'locked')}</span></div>`).join('')}</section>
     <div class="fmeta"><span>${L('Cập nhật theo giá đóng cửa phiên', 'Prices as of the close of')} <b>${esc(dmy(F.updated))}</b></span><span>${L('Tuần này đổi', 'Changed this week')} <b class="num">${F.changesWeek}</b> ${L('mã', 'stocks')}</span><span>${L('Bắt đầu theo dõi từ', 'Tracked since')} <b>${esc(dmy(F.since))}</b></span></div>
@@ -1944,7 +1947,7 @@ function route(keepScroll) {
   nz.dataset.code = ''; delete nz.dataset.msg; nz.dataset.pos = 'day'; nz.querySelector('.t').textContent = L('Nhắn Zalo cho An', 'Message An on Zalo');
   const T = t => { document.title = t + ' – Stock Insight Hub'; };
   if (R.page === 'home') {
-    document.title = L('Stock Insight Hub – Không hô mã, xem cách An đọc mã', 'Stock Insight Hub – No tips, see how An reads stocks');
+    document.title = L('Stock Insight Hub – Hỏi mình hợp cách đầu tư nào trước', 'Stock Insight Hub – No tips, see how An reads stocks');
     renderHome(R.look || (keepScroll === true && lastLooked) || '');
   } else if (R.page === 'market') { T(L('Thị trường hôm nay', 'Market today')); renderMarket(); }
   else if (R.page === 'all') { T(L(`Bảng ${D.stocks.length} mã`, `All ${D.stocks.length} stocks`)); renderAll(); }
