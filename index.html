@@ -1298,7 +1298,7 @@ function folioRows(F) {
       <span class="fx num ${cls(x.pl)}">${x.pl != null ? pct(x.pl) : ''}</span><span aria-hidden="true">🔒</span><span class="sr">${L('đã khoá', 'locked')}</span></div>`;
     const s = D.stocks.find(y => y.code === x.t), hs = hsOf(s);
     return `<a class="lk open" href="#tra-${esc(x.t)}"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="ftk"><b>${esc(x.t)}</b>${s && s.group !== 'khac' && gName(s.group) !== 'Khác' ? ` <span class="small muted">${esc(gName(s.group))}</span>` : ''}</span>
-      <span class="fx small muted">${L(`vào ${nf(x.entry, 2)} · ${esc(dmy(x.d).slice(0, 5))}`, `in ${nf(x.entry, 2)} · ${esc(dmy(x.d).slice(0, 5))}`)}</span>
+      <span class="fx small muted">${L(`vào ${nf(x.vao, 2)} · ${esc(dmy(x.d).slice(0, 5))}`, `in ${nf(x.vao, 2)} · ${esc(dmy(x.d).slice(0, 5))}`)}</span>
       <span class="fx num ${cls(x.pl)}">${pct(x.pl)}</span>
       <span class="fx small">${hs != null ? L(`sức khoẻ <b>${hs}</b>`, `health <b>${hs}</b>`) : ''} →</span></a>`;
   }).join('');
