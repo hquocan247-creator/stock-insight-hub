@@ -700,6 +700,13 @@ img.avatar{object-fit:cover;padding:0;display:block}
 @media (max-width:767px){.hcard .big{font-size:52px}}
 @media (max-width:420px){.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.35;padding-top:8px;padding-bottom:8px;letter-spacing:.08em}}
 @media (max-width:380px){header.top .btn.js-zalo{display:none}}
+.hnav,.flinks{display:none!important}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:1000px;margin:0 auto;padding:0 6px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:10px 12px 9px;font-size:14px;font-weight:500;color:var(--tx2);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--tx)}
+.tabs a.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+@media (max-width:767px){.tabs{padding:0 6px}.tabs a{padding:9px 10px 8px;font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -710,7 +717,8 @@ img.avatar{object-fit:cover;padding:0;display:block}
   <button class="ib" id="tLang" type="button" aria-label="English / Tiếng Việt">EN</button>
   <button class="ib" id="tTheme" type="button" aria-label="Chế độ sáng / tối">☾</button>
   <a class="btn js-zalo" id="topZalo" href="https://zalo.me/0708581794" target="_blank" rel="noopener" data-code="" data-pos="dau-trang">Hỏi An</a>
-</div></header>
+</div>
+<nav class="tabs" id="tabs" aria-label="Các trang"></nav></header>
 
 <main class="wrap" id="app">
   <div id="loading" style="padding-top:28px">
@@ -853,7 +861,16 @@ function setTheme(t) {
   $('#themeColor').setAttribute('content', t === 'dark' ? '#30353A' : '#E8E2D9');
 }
 function setMode(m) { document.documentElement.dataset.mode = m; lsSet('sih_mode', m); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m)); }
+const TABS = [['', 'Trang chủ', 'Home'], ['kieu-dau-tu', 'Bạn hợp sổ nào', 'Your style'], ['danh-muc', 'Kiểm tra danh mục', 'Portfolio check'], ['danh-muc-an', '5 mã của An', "An's 5"], ['thi-truong', 'Thị trường', 'Market'], ['ma', 'Bảng mã', 'All stocks'], ['cach-loc', 'Cách An đọc mã', 'How An reads'], ['du-an', 'Bảng đua 3 sổ', 'The race']];
+function tabOf() { const h = decodeURIComponent(location.hash.slice(1)).split('=')[0]; if (!h) return ''; if (h === 'co-cau') return 'danh-muc'; if (h.startsWith('tra-') || h.startsWith('cham-')) return ''; return TABS.some(x => x[0] === h) ? h : null; }
+function paintTabs() {
+  const nav = $('#tabs'); if (!nav) return; const cur = tabOf();
+  nav.innerHTML = TABS.filter(x => x[0] !== 'du-an' || CFG.showChallengeLink).map(x => `<a href="#${x[0]}"${x[0] === cur ? ' class="on" aria-current="page"' : ''}>${L(x[1], x[2])}</a>`).join('');
+  const on = nav.querySelector('.on'); if (on) nav.scrollLeft = Math.max(0, on.offsetLeft - 16);
+}
+window.addEventListener('hashchange', paintTabs);
 function paintChrome() {
+  paintTabs();
   $('#tLang').textContent = LANG === 'en' ? 'VI' : 'EN';
   $('#tLang').setAttribute('aria-label', L('Chuyển sang tiếng Anh', 'Switch to Vietnamese'));
   $('#navProj').textContent = L('Dự án', 'Projects'); $('#navPf').textContent = L('Danh mục của bạn', 'Your portfolio'); $('#fMkt').textContent = L('Thị trường', 'Market'); $('#fAll').textContent = L('Bảng mã', 'All stocks'); $('#fPf').textContent = L('Kiểm tra danh mục', 'Portfolio check'); $('#fHow').textContent = L('Cách An đọc mã', 'How An reads stocks'); $('#fProjW').hidden = !CFG.showChallengeLink; $('#fProj').textContent = L('Dự án của An', "An's projects");
