@@ -1245,7 +1245,7 @@ function renderHome(lookCode) {
       </div>
       <a class="way" href="#danh-muc"><div class="kicker">${L('Danh mục của bạn', 'Your portfolio')}</div>
         <h3>${L('Kiểm tra cơ cấu danh mục', 'Check your portfolio mix')}</h3>
-        <p>${L('Nhập mã và số lượng, xem nhanh những điểm nên xem lại.', 'Enter tickers and quantities, see what to review.')}</p><span class="go">→</span></a>
+        <p>${L('Nhập mã và giá mua, xem điểm sức khoẻ cả danh mục và những điểm nên xem lại.', 'Enter tickers and buy prices, see the portfolio health score and what to review.')}</p><span class="go">→</span></a>
       ${CFG.showFolio ? `<a class="way" href="#danh-muc-an"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div>
         <h3>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h3>
         <p>${L('Kết quả cả danh mục so với VN-Index, cập nhật mỗi tuần.', 'Whole-portfolio result versus the VN-Index, updated weekly.')}</p><span class="go">→</span></a>` : ''}
@@ -1314,7 +1314,7 @@ function ccHash() {
   return parts.length ? 'co-cau=' + parts.join(',') : 'danh-muc';
 }
 function ccFromHash(arg, fresh) {
-  // link mới #co-cau=MÃ:số lượng::giá mua,…,TIEN:triệu đồng · link cũ #danh-muc=MÃ:giá mua:tỷ trọng (giá mua ngăn thập phân bằng _) → lấy mã + tỷ trọng
+  // link mới #co-cau=MÃ::tỷ trọng:giá mua,…,TIEN:% tiền mặt (ô số lượng đã bỏ, a[1] bỏ qua) · link cũ #danh-muc=MÃ:giá mua:tỷ trọng (giá mua ngăn thập phân bằng _) → lấy mã + tỷ trọng
   const rows = []; let cash = '';
   arg.split(',').map(x => x.split(':')).forEach(a => {
     const c = (a[0] || '').toUpperCase();
@@ -1327,25 +1327,27 @@ function ccFromHash(arg, fresh) {
 const ccNum = v => { const x = parseFloat(String(v || '').replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(x) && x > 0 ? x : null; };
 function ccCalc() {
   const rows = CC.rows.map(r => ({ c: r.c.trim().toUpperCase(), q: ccNum(r.q), w: ccNum(r.w), p: r.p })).filter(r => r.c);
-  const useQ = rows.some(r => r.q != null);
+  // tỷ trọng tính theo % cả danh mục: mã để trống chia đều phần còn lại (100% − mã đã nhập − tiền mặt); không còn phần nào thì lấy trung bình các mã đã nhập
+  const useQ = false, cashP = Math.min(95, ccNum(CC.cash) || 0), known = rows.filter(r => D.stocks.some(x => x.code === r.c));
+  const given = known.map(r => r.w).filter(w => w != null), gSum = given.reduce((a, b) => a + b, 0), nMiss = known.length - given.length;
+  const rem = 100 - cashP - gSum, wMiss = !given.length ? (100 - cashP) / Math.max(1, known.length) : rem > 0 ? rem / Math.max(1, nMiss) : gSum / given.length;
   const items = [], unknown = [];
   rows.forEach(r => {
     const s = D.stocks.find(x => x.code === r.c);
     if (!s) { unknown.push(r.c); return; }
-    const val = useQ ? (r.q != null ? r.q * s.price * 1000 : null) : r.w;
+    const val = r.w != null ? r.w : wMiss;
     const cost = costOf(r.p, s.price);
     if (val != null) items.push({ s, c: r.c, val, cost, pl: cost ? (s.price / cost - 1) * 100 : null, q: r.q });
   });
-  const cashM = useQ ? ccNum(CC.cash) : null, cashV = cashM ? cashM * 1e6 : 0;
-  const stockV = items.reduce((t, x) => t + x.val, 0), tot = stockV + cashV;
+  const stockV = items.reduce((t, x) => t + x.val, 0), cashV = cashP, tot = stockV + cashV;
   items.forEach(x => x.w = tot ? x.val / tot * 100 : 0);
   items.sort((a, b) => b.w - a.w);
   const groups = {}; items.forEach(x => { groups[x.s.group] = (groups[x.s.group] || 0) + x.w; });
   const gl = Object.entries(groups).map(([g, w]) => ({ g, w })).sort((a, b) => b.w - a.w);
   // điểm sức khoẻ danh mục: trung bình điểm từng mã theo tỷ trọng (chỉ phần cổ phiếu, mã chưa có điểm không tính)
   let hw = 0, hsum = 0; items.forEach(x => { const h = hsOf(x.s); if (h != null) { hsum += h * x.w; hw += x.w; } });
-  const costV = items.reduce((t, x) => t + (x.cost && x.q ? x.cost * 1000 * x.q : 0), 0), nowV = items.reduce((t, x) => t + (x.cost && x.q ? x.val : 0), 0);
-  return { items, unknown, useQ, cashV, cashW: tot ? cashV / tot * 100 : 0, tot, stockV, gl, score: hw ? Math.round(hsum / hw) : null, plTot: costV ? (nowV / costV - 1) * 100 : null, plV: costV ? nowV - costV : null };
+  let plw = 0, pls = 0; items.forEach(x => { if (x.pl != null) { pls += x.pl * x.w; plw += x.w; } });
+  return { items, unknown, useQ, cashV, cashW: tot ? cashV / tot * 100 : 0, tot, stockV, gl, score: hw ? Math.round(hsum / hw) : null, plTot: plw ? pls / plw : null, plV: null };
 }
 function ccFindings(P) {
   const out = [], f0 = v => nf(v, 0);
@@ -1361,8 +1363,8 @@ function ccFindings(P) {
   if (n > 0 && n < 3 && !(top && top.w > 30)) out.push({ lv: 2, t: L(`Danh mục chỉ có ${n} mã, rủi ro tập trung cao.`, `Only ${n} stock(s): concentrated risk.`) });
   const thin = P.items.filter(x => { const h = hlOf(x.s); return h && h[5] === 0 && x.w >= 10; });
   if (thin.length) out.push({ lv: 1, t: L(`${thin.map(x => `<b>${esc(x.c)}</b>`).join(', ')} giao dịch ít mà chiếm phần đáng kể. Lúc cần bán có thể khó bán đúng giá.`, `${thin.map(x => `<b>${esc(x.c)}</b>`).join(', ')} trade thinly yet weigh a lot: may be hard to sell at a fair price.`) });
-  if (P.useQ && P.cashV > 0 && P.cashW < 5) out.push({ lv: 1, t: L('Gần như không còn tiền mặt dự phòng khi thị trường có cơ hội hoặc khi cần tiền.', 'Almost no cash buffer for opportunities or emergencies.') });
-  if (P.useQ && P.cashW > 60) out.push({ lv: 1, t: L(`Tiền mặt đang chiếm ${f0(P.cashW)}%. Nếu chưa có kế hoạch cho phần này, đáng để bàn.`, `Cash is ${f0(P.cashW)}%. Worth a plan for that part.`) });
+  if (P.cashV > 0 && P.cashW < 5) out.push({ lv: 1, t: L('Gần như không còn tiền mặt dự phòng khi thị trường có cơ hội hoặc khi cần tiền.', 'Almost no cash buffer for opportunities or emergencies.') });
+  if (P.cashW > 60) out.push({ lv: 1, t: L(`Tiền mặt đang chiếm ${f0(P.cashW)}%. Nếu chưa có kế hoạch cho phần này, đáng để bàn.`, `Cash is ${f0(P.cashW)}%. Worth a plan for that part.`) });
   return out.sort((a, b) => b.lv - a.lv);
 }
 function ccResult() {
@@ -1377,11 +1379,11 @@ function ccResult() {
       <p class="small muted" style="margin:4px 0 0">${L('Điểm sức khoẻ từng mã, tính theo tỷ trọng bạn đang cầm.', "Each stock's health score, weighted by how much you hold.")}</p></div>
       <div class="big num">${P.score}<small>${L('điểm', 'pts')}</small></div></div>
       <div class="hotbar" aria-hidden="true"><i style="width:${Math.max(2, P.score)}%"></i></div>` : ''}
-    ${P.plTot != null ? `<p class="ccpl">${L('Lãi/lỗ tạm tính so với giá mua', 'Unrealised P/L vs your buy prices')}: <b class="num ${P.plTot >= 0 ? 'up' : 'dn'}">${P.plTot > 0 ? '+' : ''}${nf(P.plTot, 1)}%</b> <span class="muted">(${P.plV > 0 ? '+' : ''}${vndM(P.plV)})</span></p>` : ''}
+    ${P.plTot != null ? `<p class="ccpl">${L('Lãi/lỗ tạm tính so với giá mua', 'Unrealised P/L vs your buy prices')}: <b class="num ${P.plTot >= 0 ? 'up' : 'dn'}">${P.plTot > 0 ? '+' : ''}${nf(P.plTot, 1)}%</b></p>` : ''}
     <h3>${L('Bức tranh danh mục', 'Your portfolio at a glance')}</h3>
     <div class="tblw"><table class="tbl cctbl"><thead><tr><th>${L('Mã', 'Ticker')}</th>${P.useQ ? `<th class="n">${L('Giá trị', 'Value')}</th>` : ''}<th class="n">${L('Lãi/lỗ', 'P/L')}</th><th class="n">${L('Tỷ trọng', 'Weight')}</th><th class="n">${L('Sức khoẻ', 'Health')}</th></tr></thead><tbody>
       ${P.items.map(x => `<tr><td><a href="#${esc(x.c)}"><b>${esc(x.c)}</b></a> <span class="muted small">${esc(gName(x.s.group))}</span></td>${P.useQ ? `<td class="n num">${vndM(x.val)}</td>` : ''}<td class="n num ${x.pl == null ? '' : x.pl >= 0 ? 'up' : 'dn'}">${x.pl == null ? '–' : (x.pl > 0 ? '+' : '') + nf(x.pl, 1) + '%'}</td><td class="n num">${nf(x.w, 1)}%</td><td class="n num">${hcTxt(x.s)}</td></tr>`).join('')}
-      ${P.cashV ? `<tr><td>${L('Tiền mặt', 'Cash')}</td><td class="n num">${vndM(P.cashV)}</td><td></td><td class="n num">${nf(P.cashW, 1)}%</td><td></td></tr>` : ''}
+      ${P.cashV ? `<tr><td>${L('Tiền mặt', 'Cash')}</td><td></td><td class="n num">${nf(P.cashW, 1)}%</td><td></td></tr>` : ''}
     </tbody></table></div>
     <div class="gbars">${P.gl.map(x => `<div class="gb"><span>${esc(gName(x.g))}</span><i style="width:${Math.max(2, x.w)}%"></i><b class="num">${nf(x.w, 0)}%</b></div>`).join('')}</div>
     ${P.unknown.length ? `<p class="small muted">${L(`Chưa có trên trang nên chưa tính: ${P.unknown.map(esc).join(', ')}.`, `Not on the site, not counted: ${P.unknown.map(esc).join(', ')}.`)}</p>` : ''}
@@ -1399,19 +1401,19 @@ function renderPf(show) {
   closePick();
   const has = CC.rows.some(r => r.c.trim());
   box.innerHTML = `<div class="kicker">${L('Danh mục của bạn', 'Your portfolio')}</div><h1 style="margin-top:6px">${L('Kiểm tra cơ cấu danh mục', 'Check your portfolio mix')}</h1>
-    <p class="lead">${L('Nhập mã, giá mua và số lượng đang có. <b>Quên giá mua? Chạm vào ô giá mua</b>, biểu đồ hiện ra, chạm vào chỗ bạn đã mua là giá tự điền. Dữ liệu chỉ nằm trên máy của bạn.', 'Enter ticker, buy price and shares. <b>Forgot the buy price? Tap the price box</b>, the chart appears; tap where you bought. Data stays on your device.')}</p>
+    <p class="lead">${L('Nhập mã và giá mua. Tỷ trọng không bắt buộc, để trống thì tính chia đều. <b>Quên giá mua? Chạm vào ô giá mua</b>, biểu đồ hiện ra, chạm vào chỗ bạn đã mua là giá tự điền. Dữ liệu chỉ nằm trên máy của bạn.', 'Enter tickers and buy prices. Weight is optional; blank means equal weight. <b>Forgot the buy price? Tap the price box</b>, the chart appears; tap where you bought. Data stays on your device.')}</p>
     <div class="card">
       <div class="ccin">${CC.rows.map((r, i) => `<div class="ccrow">
         <input class="code" data-f="c" data-i="${i}" value="${esc(r.c)}" placeholder="${L('Mã', 'Ticker')}" aria-label="${L('Mã', 'Ticker')} ${i + 1}" autocapitalize="characters" spellcheck="false">
         <input data-f="p" data-i="${i}" value="${esc(r.p || '')}" placeholder="${L('Giá mua', 'Buy price')}" aria-label="${L('Giá mua', 'Buy price')} ${i + 1}" inputmode="decimal" autocomplete="off">
-        <input data-f="q" data-i="${i}" value="${esc(r.q)}" placeholder="${r.w && !r.q ? L(`tỷ trọng ${esc(r.w)}%`, `weight ${esc(r.w)}%`) : L('Số lượng', 'Shares')}" aria-label="${L('Số lượng', 'Shares')} ${i + 1}" inputmode="numeric">
+        <input data-f="w" data-i="${i}" value="${esc(r.w)}" placeholder="${L('Tỷ trọng %', 'Weight %')}" aria-label="${L('Tỷ trọng', 'Weight')} ${i + 1}" inputmode="decimal">
         <button class="x" type="button" data-del="${i}" aria-label="${L('Xoá dòng', 'Remove row')}">×</button><div class="pick" id="pick${i}" hidden></div></div>`).join('')}
-        <div class="ccrow cash"><span>${L('Tiền mặt (triệu đồng)', 'Cash (million VND)')}</span><input id="ccCash" value="${esc(CC.cash)}" placeholder="${L('không bắt buộc', 'optional')}" inputmode="decimal" aria-label="${L('Tiền mặt', 'Cash')}"></div>
+        <div class="ccrow cash"><span>${L('Tiền mặt (% danh mục)', 'Cash (% of portfolio)')}</span><input id="ccCash" value="${esc(CC.cash)}" placeholder="${L('không bắt buộc', 'optional')}" inputmode="decimal" aria-label="${L('Tiền mặt', 'Cash')}"></div>
       </div>
       <div class="pfacts"><button class="btn" type="button" id="ccAdd">${L('+ Thêm mã', '+ Add ticker')}</button><button class="btn hot" type="button" id="ccGo">${L('Xem nhanh', 'Check it')}</button>${has ? `<button class="btn" type="button" id="ccLink">${L('Copy link danh mục', 'Copy portfolio link')}</button>` : ''}</div>
       <p class="small muted" style="margin:8px 0 0">${L('Mở trang trong Zalo? Bấm "Copy link danh mục" rồi dán vào Safari/Chrome để mở lại ở đó.', 'Inside Zalo? Copy the link and paste it into Safari/Chrome to reopen.')}</p>
       <div id="ccOut">${show && has ? ccResult() : ''}</div></div>`;
-  box.querySelectorAll('input[data-f]').forEach(el => el.addEventListener('input', () => { const r = CC.rows[+el.dataset.i]; if (!r) return; r[el.dataset.f] = el.dataset.f === 'c' ? el.value.toUpperCase() : el.value; if (el.dataset.f === 'q') r.w = ''; ccSave(); if (el.dataset.f === 'p') markPick(+el.dataset.i); }));
+  box.querySelectorAll('input[data-f]').forEach(el => el.addEventListener('input', () => { const r = CC.rows[+el.dataset.i]; if (!r) return; r[el.dataset.f] = el.dataset.f === 'c' ? el.value.toUpperCase() : el.value; ccSave(); if (el.dataset.f === 'p') markPick(+el.dataset.i); }));
   box.querySelectorAll('input[data-f="p"]').forEach(el => { el.addEventListener('focus', () => openPick(+el.dataset.i)); el.addEventListener('click', () => openPick(+el.dataset.i)); });
   box.querySelectorAll('input[data-f="c"]').forEach(el => el.addEventListener('change', () => { const b = $('#pick' + el.dataset.i); if (b && !b.hidden) openPick(+el.dataset.i, true); }));
   $('#ccCash').addEventListener('input', e => { CC.cash = e.target.value; ccSave(); });
