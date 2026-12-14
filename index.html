@@ -947,7 +947,7 @@ function renderPf(show) {
   const box = $('#pf'); if (!box) return;
   if (pickChart) { try { pickChart.remove(); } catch (e) {} pickChart = null; }
   const head = `<div class="kicker">${L('Danh mục', 'Portfolio')}</div><h2>${L('Chấm điểm danh mục của bạn', 'Score your portfolio')}</h2>`;
-  if (!Object.keys(D.picks || {}).length) { box.innerHTML = head + `<p class="lead">${L('Ô chấm điểm đang cập nhật, bạn quay lại sau ít phút nhé.', 'Scoring is updating, please check back in a few minutes.')}</p>`; return; }
+  if (!Object.keys(D.picks || {}).length) { box.innerHTML = head + `<p class="lead">${L('An đang làm lại phần này cho dễ đọc hơn. Trong lúc chờ, bạn gửi danh mục cho An qua Zalo để An xem giúp nhé.', 'An is reworking this section. Meanwhile, send your portfolio to An on Zalo.')}</p><div class="acts"><a class="btn hot js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-pos="danh-muc" data-msg="Chào An, mình muốn nhờ An xem giúp danh mục đang cầm.">${L('Gửi danh mục cho An', 'Send your portfolio to An')}</a></div>`; return; }
   const has = pfRows.some(r => r.c.trim());
   box.innerHTML = `${head}<hr class="rule">
     <p class="lead">${L('Nhập mã và tỷ trọng. <b>Quên giá mua? Chạm vào ô giá mua</b>, biểu đồ của mã đó hiện ra, chạm vào chỗ bạn đã mua là giá tự điền.', 'Enter tickers and weights. <b>Forgot the buy price? Tap the buy price box</b> — the chart appears; tap where you bought and the price fills itself in.')}</p>
@@ -1115,7 +1115,7 @@ function sectorMap() {
 function scoreCard(code, where) {
   const s = D.stocks.find(x => x.code === code), p = pickOf(code);
   if (!s || !p) return `<div class="scard"><div class="cd">${esc(code)}</div>
-    <p style="margin:10px 0 14px;color:var(--tx3)">${s ? L('Mã này đang cập nhật điểm, bạn quay lại sau ít phút nhé.', 'This ticker is being scored, check back in a few minutes.') : L(`Mã ${esc(code)} chưa có trên trang (trang chấm ${D.stocks.length} mã). An vẫn xem giúp được qua Zalo.`, `${esc(code)} isn't on the site yet (${D.stocks.length} stocks covered). An can still look at it on Zalo.`)}</p>
+    <p style="margin:10px 0 14px;color:var(--tx3)">${s ? L(`An đang làm lại cách chấm mã cho dễ đọc hơn. Trong lúc chờ, bạn nhắn An để hỏi trực tiếp về mã ${esc(code)} nhé.`, `An is reworking the stock check. Meanwhile, message An about ${esc(code)} directly.`) : L(`Mã ${esc(code)} chưa có trên trang (trang chấm ${D.stocks.length} mã). An vẫn xem giúp được qua Zalo.`, `${esc(code)} isn't on the site yet (${D.stocks.length} stocks covered). An can still look at it on Zalo.`)}</p>
     <div class="acts"><a class="btn hot js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(code)}" data-pos="${where}" data-msg="${esc(planMsg(code, null))}">${L(`Xem kế hoạch cho mã ${esc(code)}`, `See the plan for ${esc(code)}`)}</a></div></div>`;
   const names = stepNames(), n = p.steps.length, k = p.steps.filter(Boolean).length, st = D.pickStats || {};
   return `<div class="scard">
@@ -1216,7 +1216,7 @@ function renderHome(scoreCode) {
   const H = heroText();
   $('#home').innerHTML = `
     <section class="scorebox" id="cham">
-      <h1>${L('Mã bạn đang cầm được mấy điểm?', 'How many points does your stock score?')}</h1>
+      <h1>${Object.keys(D.picks || {}).length ? L('Mã bạn đang cầm được mấy điểm?', 'How many points does your stock score?') : L('Bạn đang cầm mã nào?', 'Which stock do you hold?')}</h1>
       <form class="scform" id="scForm" autocomplete="off" role="search">
         <div class="search"><label class="sr" for="scIn">${L('Mã cổ phiếu', 'Ticker')}</label>
           <input id="scIn" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="${L('Gõ mã, ví dụ FPT', 'Type a ticker, e.g. FPT')}" style="padding-left:14px">
@@ -1224,7 +1224,7 @@ function renderHome(scoreCode) {
         <button class="btn hot" type="submit">${L('Chấm điểm', 'Score it')}</button>
       </form>
       <div id="scOut"></div>
-      <p class="scline">${L('Chấm theo bộ lọc An đang dùng để chọn mã mỗi ngày · cập nhật 8h sáng', 'Scored on the filter An uses to pick stocks every day · updated 8am')}</p>
+      <p class="scline">${Object.keys(D.picks || {}).length ? L('Chấm theo bộ lọc An đang dùng để chọn mã mỗi ngày · cập nhật 8h sáng', 'Scored on the filter An uses to pick stocks every day · updated 8am') : L('Cách chấm mới sắp có · hỏi An qua Zalo', 'New check coming soon · ask An on Zalo')}</p>
     </section>
 
     <section style="margin-top:40px">
@@ -1404,7 +1404,7 @@ function renderStock(code) {
     <section class="stockscore">
       <div class="kicker" style="margin-bottom:8px">${L('Điểm của An', "An's score")}</div>
       ${scoreCard(s.code, 'trang-ma')}
-      <p class="scline">${L('Chấm theo bộ lọc An đang dùng để chọn mã mỗi ngày · cập nhật 8h sáng', 'Scored on the filter An uses to pick stocks every day · updated 8am')}</p>
+      <p class="scline">${Object.keys(D.picks || {}).length ? L('Chấm theo bộ lọc An đang dùng để chọn mã mỗi ngày · cập nhật 8h sáng', 'Scored on the filter An uses to pick stocks every day · updated 8am') : L('Cách chấm mới sắp có · hỏi An qua Zalo', 'New check coming soon · ask An on Zalo')}</p>
     </section>
 
     <section>
