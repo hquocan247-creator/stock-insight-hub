@@ -713,6 +713,14 @@ img.avatar{object-fit:cover;padding:0;display:block}
 .btn.hot:not(.js-zalo){background:var(--soft);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);color:var(--tx)}
 .more4{grid-template-columns:1fr 1fr}
 .hero2 .bigbtn{max-width:340px}
+.ccrow{grid-template-columns:96px 1fr 1fr 40px}
+.ccrow.cash{grid-template-columns:1fr 1fr 40px}
+.ccrow .pick{grid-column:1/-1}
+.ccscore{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:6px}
+.ccscore .big{font-size:56px;font-weight:600;line-height:1;color:var(--hot)}
+.ccscore .big small{font-size:16px;margin-left:4px;color:var(--tx2);font-weight:500}
+.ccpl{margin:10px 0 0;font-size:15px}
+@media (max-width:767px){.ccrow{grid-template-columns:78px 1fr 1fr 36px}.ccscore .big{font-size:46px}}
 </style>
 </head>
 <body>
@@ -979,9 +987,6 @@ function insightBox(I, n) {
 
 /* ---------- chấm điểm danh mục ---------- */
 // Nhãn 3 mức theo Bước lọc: pos = đạt 2 phiên liền · watch = vừa đạt hoặc thiếu 1 chút · none = chưa có tín hiệu
-function pfLoad() { try { const r = JSON.parse(lsGet('sih_pf') || '[]'); return Array.isArray(r) ? r.filter(x => x && typeof x === 'object').slice(0, 20).map(x => ({ c: String(x.c || ''), p: String(x.p || ''), w: String(x.w || '') })) : []; } catch (e) { return []; } }
-let pfRows = pfLoad();
-function pfSave() { lsSet('sih_pf', JSON.stringify(pfRows)); }
 // "27.500" -> 27500 · "27,5" -> 27.5 · "27.5" -> 27.5
 function numIn(v) {
   let t = String(v == null ? '' : v).trim().replace(/\s/g, ''); if (!t) return null;
@@ -1011,13 +1016,13 @@ function closePick() {
 }
 function markPick(i) {
   if (!pickSeries) return;
-  const s = D.stocks.find(x => x.code === (pfRows[i].c || '').trim().toUpperCase()); const cost = costOf(pfRows[i].p, s && s.price);
+  const s = D.stocks.find(x => x.code === (CC.rows[i].c || '').trim().toUpperCase()); const cost = costOf(CC.rows[i].p, s && s.price);
   if (pickLine) { try { pickSeries.removePriceLine(pickLine); } catch (e) {} pickLine = null; }
   if (cost) pickLine = pickSeries.createPriceLine({ price: cost, color: cssv('--acc'), lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: L('Giá của bạn', 'Your price') });
 }
 async function openPick(i, force) {
   const box = $('#pick' + i); if (!box) return;
-  const code = ((pfRows[i] || {}).c || '').trim().toUpperCase(), s = D.stocks.find(x => x.code === code);
+  const code = ((CC.rows[i] || {}).c || '').trim().toUpperCase(), s = D.stocks.find(x => x.code === code);
   if (!force && box.dataset.code === code && !box.hidden && code) return;
   closePick(); box.hidden = false; box.dataset.code = code;
   if (!s) {
@@ -1045,7 +1050,7 @@ async function openPick(i, force) {
     price = Math.round(price * 100) / 100;
     const txt = price.toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
     const inp = document.querySelector(`input[data-i="${i}"][data-f="p"]`); if (inp) inp.value = txt;
-    pfRows[i].p = txt; pfSave(); markPick(i);
+    CC.rows[i].p = txt; ccSave(); markPick(i);
     const m = $('#pickm' + i); if (m) m.innerHTML = L(`Đã điền <b>${esc(txt)}</b> (phiên ${dmy(t)}, nến ${nf(r[3])}–${nf(r[2])}). Chạm chỗ khác để đổi, hoặc sửa tay trong ô.`, `Filled <b>${esc(txt)}</b> (session ${dmy(t)}, range ${nf(r[3])}–${nf(r[2])}). Tap elsewhere to change it, or edit the box.`);
   });
 }
@@ -1298,37 +1303,38 @@ function renderFolio() {
 
 /* ---------- trang #danh-muc: kiểm tra cơ cấu (xem nhanh miễn phí, phương án chi tiết qua Zalo) ----------
    Dữ liệu chỉ nằm trong trình duyệt (localStorage + link). Không gửi lên Umami. */
-function ccLoad() { try { const r = JSON.parse(lsGet('sih_cc') || 'null'); if (r && Array.isArray(r.rows)) return { rows: r.rows.filter(x => x && typeof x.c === 'string').slice(0, 20).map(x => ({ c: x.c, q: String(x.q || ''), w: String(x.w || '') })), cash: String(r.cash || '') }; } catch (e) {} return { rows: [{ c: '', q: '', w: '' }, { c: '', q: '', w: '' }, { c: '', q: '', w: '' }], cash: '' }; }
+function ccLoad() { try { const r = JSON.parse(lsGet('sih_cc') || 'null'); if (r && Array.isArray(r.rows)) return { rows: r.rows.filter(x => x && typeof x.c === 'string').slice(0, 20).map(x => ({ c: x.c, q: String(x.q || ''), w: String(x.w || ''), p: String(x.p || '') })), cash: String(r.cash || '') }; } catch (e) {} return { rows: [{ c: '', q: '', w: '', p: '' }, { c: '', q: '', w: '', p: '' }, { c: '', q: '', w: '', p: '' }], cash: '' }; }
 let CC = ccLoad();
 function ccSave() { lsSet('sih_cc', JSON.stringify(CC)); }
 function ccHash() {
   const rows = CC.rows.filter(r => r.c.trim());
   const clean = v => String(v || '').replace(/[^\d.,]/g, '').replace(/,/g, '.');
-  const parts = rows.map(r => r.q ? `${r.c.trim().toUpperCase()}:${clean(r.q)}` : r.w ? `${r.c.trim().toUpperCase()}::${clean(r.w)}` : r.c.trim().toUpperCase());
+  const parts = rows.map(r => [r.c.trim().toUpperCase(), clean(r.q), r.q ? '' : clean(r.w), clean(r.p)].join(':').replace(/:+$/, ''));
   if (CC.cash) parts.push('TIEN:' + clean(CC.cash));
   return parts.length ? 'co-cau=' + parts.join(',') : 'danh-muc';
 }
 function ccFromHash(arg, fresh) {
-  // link mới #co-cau=MÃ:số lượng,…,TIEN:triệu đồng · link cũ #danh-muc=MÃ:giá mua:tỷ trọng (giá mua ngăn thập phân bằng _) → lấy mã + tỷ trọng
+  // link mới #co-cau=MÃ:số lượng::giá mua,…,TIEN:triệu đồng · link cũ #danh-muc=MÃ:giá mua:tỷ trọng (giá mua ngăn thập phân bằng _) → lấy mã + tỷ trọng
   const rows = []; let cash = '';
   arg.split(',').map(x => x.split(':')).forEach(a => {
     const c = (a[0] || '').toUpperCase();
     if (c === 'TIEN') { if (fresh) cash = a[1] || ''; return; }
     if (!/^[A-Z0-9]{2,6}$/.test(c)) return;
-    if (fresh) rows.push({ c, q: a[1] || '', w: a[2] || '' }); else rows.push({ c, q: '', w: (a[2] || '').replace(/_/g, '.') });
+    if (fresh) rows.push({ c, q: a[1] || '', w: a[2] || '', p: a[3] || '' }); else rows.push({ c, q: '', w: (a[2] || '').replace(/_/g, '.'), p: (a[1] || '').replace(/_/g, '.') });
   });
   if (rows.length) { CC = { rows: rows.slice(0, 20), cash }; ccSave(); }
 }
 const ccNum = v => { const x = parseFloat(String(v || '').replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(x) && x > 0 ? x : null; };
 function ccCalc() {
-  const rows = CC.rows.map(r => ({ c: r.c.trim().toUpperCase(), q: ccNum(r.q), w: ccNum(r.w) })).filter(r => r.c);
+  const rows = CC.rows.map(r => ({ c: r.c.trim().toUpperCase(), q: ccNum(r.q), w: ccNum(r.w), p: r.p })).filter(r => r.c);
   const useQ = rows.some(r => r.q != null);
   const items = [], unknown = [];
   rows.forEach(r => {
     const s = D.stocks.find(x => x.code === r.c);
     if (!s) { unknown.push(r.c); return; }
     const val = useQ ? (r.q != null ? r.q * s.price * 1000 : null) : r.w;
-    if (val != null) items.push({ s, c: r.c, val });
+    const cost = costOf(r.p, s.price);
+    if (val != null) items.push({ s, c: r.c, val, cost, pl: cost ? (s.price / cost - 1) * 100 : null, q: r.q });
   });
   const cashM = useQ ? ccNum(CC.cash) : null, cashV = cashM ? cashM * 1e6 : 0;
   const stockV = items.reduce((t, x) => t + x.val, 0), tot = stockV + cashV;
@@ -1336,7 +1342,10 @@ function ccCalc() {
   items.sort((a, b) => b.w - a.w);
   const groups = {}; items.forEach(x => { groups[x.s.group] = (groups[x.s.group] || 0) + x.w; });
   const gl = Object.entries(groups).map(([g, w]) => ({ g, w })).sort((a, b) => b.w - a.w);
-  return { items, unknown, useQ, cashV, cashW: tot ? cashV / tot * 100 : 0, tot, stockV, gl };
+  // điểm sức khoẻ danh mục: trung bình điểm từng mã theo tỷ trọng (chỉ phần cổ phiếu, mã chưa có điểm không tính)
+  let hw = 0, hsum = 0; items.forEach(x => { const h = hsOf(x.s); if (h != null) { hsum += h * x.w; hw += x.w; } });
+  const costV = items.reduce((t, x) => t + (x.cost && x.q ? x.cost * 1000 * x.q : 0), 0), nowV = items.reduce((t, x) => t + (x.cost && x.q ? x.val : 0), 0);
+  return { items, unknown, useQ, cashV, cashW: tot ? cashV / tot * 100 : 0, tot, stockV, gl, score: hw ? Math.round(hsum / hw) : null, plTot: costV ? (nowV / costV - 1) * 100 : null, plV: costV ? nowV - costV : null };
 }
 function ccFindings(P) {
   const out = [], f0 = v => nf(v, 0);
@@ -1346,6 +1355,8 @@ function ccFindings(P) {
   const weak = P.items.filter(x => { const h = hlOf(x.s); return h && h[0] === 0 && h[1] === 0; });
   const weakW = weak.reduce((t, x) => t + x.w, 0);
   if (weak.length && weakW >= 20) out.push({ lv: 2, t: L(`${f0(weakW)}% tiền đang nằm ở mã có cả xu hướng ngắn và dài hạn đi xuống: ${weak.map(x => `<b>${esc(x.c)}</b>`).join(', ')}.`, `${f0(weakW)}% of the money sits in stocks with both short and long trends down: ${weak.map(x => `<b>${esc(x.c)}</b>`).join(', ')}.`) });
+  const loss = P.items.filter(x => x.pl != null && x.pl <= -10);
+  if (loss.length) out.push({ lv: 2, t: L(`Đang lỗ từ 10% trở lên so với giá mua: ${loss.map(x => `<b>${esc(x.c)}</b> ${nf(x.pl, 0)}%`).join(', ')}. Đáng xem lại lý do còn giữ.`, `Down 10%+ from your buy price: ${loss.map(x => `<b>${esc(x.c)}</b> ${nf(x.pl, 0)}%`).join(', ')}. Worth revisiting why you hold.`) });
   if (n > 10) out.push({ lv: 2, t: L(`Bạn đang giữ ${n} mã. Nhiều mã quá thì khó theo dõi hết, kết quả dễ giống thị trường mà vẫn tốn công.`, `You hold ${n} stocks: hard to follow, and results tend to mirror the market anyway.`) });
   if (n > 0 && n < 3 && !(top && top.w > 30)) out.push({ lv: 2, t: L(`Danh mục chỉ có ${n} mã, rủi ro tập trung cao.`, `Only ${n} stock(s): concentrated risk.`) });
   const thin = P.items.filter(x => { const h = hlOf(x.s); return h && h[5] === 0 && x.w >= 10; });
@@ -1359,13 +1370,18 @@ function ccResult() {
   if (!P.items.length) return `<p class="small muted">${P.unknown.length ? L(`Chưa có ${P.unknown.map(esc).join(', ')} trên trang. An vẫn xem giúp được qua Zalo.`, `${P.unknown.map(esc).join(', ')} not on the site yet. An can still help on Zalo.`) : L('Bạn nhập ít nhất 1 mã và số lượng nhé.', 'Enter at least one ticker and quantity.')}</p>`;
   const F = ccFindings(P), show = F.slice(0, 3);
   const vndM = v => nf(v / 1e6, v >= 1e9 ? 0 : 1) + L(' tr', 'm');
-  const summary = P.items.map(x => `${x.c} ${nf(x.w, 0)}%`).join(', ') + (P.cashV ? `, tiền mặt ${nf(P.cashW, 0)}%` : '');
+  const summary = P.items.map(x => `${x.c} ${nf(x.w, 0)}%${x.cost ? ` giá mua ${x.cost}` : ''}`).join(', ') + (P.cashV ? `, tiền mặt ${nf(P.cashW, 0)}%` : '') + (P.score != null ? ` (điểm sức khoẻ danh mục ${P.score})` : '');
   const msg = `Chào An, mình nhờ An xem cơ cấu danh mục: ${summary}. Link: ${location.href.split('#')[0]}#${ccHash()}`;
   return `<div class="ccres">
+    ${P.score != null ? `<div class="ccscore"><div><div class="kicker">${L('Điểm sức khoẻ danh mục', 'Portfolio health score')}</div>
+      <p class="small muted" style="margin:4px 0 0">${L('Điểm sức khoẻ từng mã, tính theo tỷ trọng bạn đang cầm.', "Each stock's health score, weighted by how much you hold.")}</p></div>
+      <div class="big num">${P.score}<small>${L('điểm', 'pts')}</small></div></div>
+      <div class="hotbar" aria-hidden="true"><i style="width:${Math.max(2, P.score)}%"></i></div>` : ''}
+    ${P.plTot != null ? `<p class="ccpl">${L('Lãi/lỗ tạm tính so với giá mua', 'Unrealised P/L vs your buy prices')}: <b class="num ${P.plTot >= 0 ? 'up' : 'dn'}">${P.plTot > 0 ? '+' : ''}${nf(P.plTot, 1)}%</b> <span class="muted">(${P.plV > 0 ? '+' : ''}${vndM(P.plV)})</span></p>` : ''}
     <h3>${L('Bức tranh danh mục', 'Your portfolio at a glance')}</h3>
-    <div class="tblw"><table class="tbl cctbl"><thead><tr><th>${L('Mã', 'Ticker')}</th>${P.useQ ? `<th class="n">${L('Giá trị', 'Value')}</th>` : ''}<th class="n">${L('Tỷ trọng', 'Weight')}</th><th class="n">${L('Sức khoẻ', 'Health')}</th></tr></thead><tbody>
-      ${P.items.map(x => `<tr><td><a href="#${esc(x.c)}"><b>${esc(x.c)}</b></a> <span class="muted small">${esc(gName(x.s.group))}</span></td>${P.useQ ? `<td class="n num">${vndM(x.val)}</td>` : ''}<td class="n num">${nf(x.w, 1)}%</td><td class="n num">${hcTxt(x.s)}</td></tr>`).join('')}
-      ${P.cashV ? `<tr><td>${L('Tiền mặt', 'Cash')}</td><td class="n num">${vndM(P.cashV)}</td><td class="n num">${nf(P.cashW, 1)}%</td><td></td></tr>` : ''}
+    <div class="tblw"><table class="tbl cctbl"><thead><tr><th>${L('Mã', 'Ticker')}</th>${P.useQ ? `<th class="n">${L('Giá trị', 'Value')}</th>` : ''}<th class="n">${L('Lãi/lỗ', 'P/L')}</th><th class="n">${L('Tỷ trọng', 'Weight')}</th><th class="n">${L('Sức khoẻ', 'Health')}</th></tr></thead><tbody>
+      ${P.items.map(x => `<tr><td><a href="#${esc(x.c)}"><b>${esc(x.c)}</b></a> <span class="muted small">${esc(gName(x.s.group))}</span></td>${P.useQ ? `<td class="n num">${vndM(x.val)}</td>` : ''}<td class="n num ${x.pl == null ? '' : x.pl >= 0 ? 'up' : 'dn'}">${x.pl == null ? '–' : (x.pl > 0 ? '+' : '') + nf(x.pl, 1) + '%'}</td><td class="n num">${nf(x.w, 1)}%</td><td class="n num">${hcTxt(x.s)}</td></tr>`).join('')}
+      ${P.cashV ? `<tr><td>${L('Tiền mặt', 'Cash')}</td><td class="n num">${vndM(P.cashV)}</td><td></td><td class="n num">${nf(P.cashW, 1)}%</td><td></td></tr>` : ''}
     </tbody></table></div>
     <div class="gbars">${P.gl.map(x => `<div class="gb"><span>${esc(gName(x.g))}</span><i style="width:${Math.max(2, x.w)}%"></i><b class="num">${nf(x.w, 0)}%</b></div>`).join('')}</div>
     ${P.unknown.length ? `<p class="small muted">${L(`Chưa có trên trang nên chưa tính: ${P.unknown.map(esc).join(', ')}.`, `Not on the site, not counted: ${P.unknown.map(esc).join(', ')}.`)}</p>` : ''}
@@ -1380,25 +1396,29 @@ function ccResult() {
 }
 function renderPf(show) {
   const box = $('#pf'); if (!box) return;
+  closePick();
   const has = CC.rows.some(r => r.c.trim());
   box.innerHTML = `<div class="kicker">${L('Danh mục của bạn', 'Your portfolio')}</div><h1 style="margin-top:6px">${L('Kiểm tra cơ cấu danh mục', 'Check your portfolio mix')}</h1>
-    <p class="lead">${L('Nhập mã và số lượng cổ phiếu đang có. Tiền mặt không bắt buộc. Dữ liệu chỉ nằm trên máy của bạn.', 'Enter tickers and share counts. Cash is optional. Data stays on your device.')}</p>
+    <p class="lead">${L('Nhập mã, giá mua và số lượng đang có. <b>Quên giá mua? Chạm vào ô giá mua</b>, biểu đồ hiện ra, chạm vào chỗ bạn đã mua là giá tự điền. Dữ liệu chỉ nằm trên máy của bạn.', 'Enter ticker, buy price and shares. <b>Forgot the buy price? Tap the price box</b>, the chart appears; tap where you bought. Data stays on your device.')}</p>
     <div class="card">
       <div class="ccin">${CC.rows.map((r, i) => `<div class="ccrow">
         <input class="code" data-f="c" data-i="${i}" value="${esc(r.c)}" placeholder="${L('Mã', 'Ticker')}" aria-label="${L('Mã', 'Ticker')} ${i + 1}" autocapitalize="characters" spellcheck="false">
-        <input data-f="q" data-i="${i}" value="${esc(r.q)}" placeholder="${r.w && !r.q ? L(`tỷ trọng ${esc(r.w)}%`, `weight ${esc(r.w)}%`) : L('Số lượng cổ phiếu', 'Shares')}" aria-label="${L('Số lượng', 'Shares')} ${i + 1}" inputmode="numeric">
-        <button class="x" type="button" data-del="${i}" aria-label="${L('Xoá dòng', 'Remove row')}">×</button></div>`).join('')}
+        <input data-f="p" data-i="${i}" value="${esc(r.p || '')}" placeholder="${L('Giá mua', 'Buy price')}" aria-label="${L('Giá mua', 'Buy price')} ${i + 1}" inputmode="decimal" autocomplete="off">
+        <input data-f="q" data-i="${i}" value="${esc(r.q)}" placeholder="${r.w && !r.q ? L(`tỷ trọng ${esc(r.w)}%`, `weight ${esc(r.w)}%`) : L('Số lượng', 'Shares')}" aria-label="${L('Số lượng', 'Shares')} ${i + 1}" inputmode="numeric">
+        <button class="x" type="button" data-del="${i}" aria-label="${L('Xoá dòng', 'Remove row')}">×</button><div class="pick" id="pick${i}" hidden></div></div>`).join('')}
         <div class="ccrow cash"><span>${L('Tiền mặt (triệu đồng)', 'Cash (million VND)')}</span><input id="ccCash" value="${esc(CC.cash)}" placeholder="${L('không bắt buộc', 'optional')}" inputmode="decimal" aria-label="${L('Tiền mặt', 'Cash')}"></div>
       </div>
       <div class="pfacts"><button class="btn" type="button" id="ccAdd">${L('+ Thêm mã', '+ Add ticker')}</button><button class="btn hot" type="button" id="ccGo">${L('Xem nhanh', 'Check it')}</button>${has ? `<button class="btn" type="button" id="ccLink">${L('Copy link danh mục', 'Copy portfolio link')}</button>` : ''}</div>
       <p class="small muted" style="margin:8px 0 0">${L('Mở trang trong Zalo? Bấm "Copy link danh mục" rồi dán vào Safari/Chrome để mở lại ở đó.', 'Inside Zalo? Copy the link and paste it into Safari/Chrome to reopen.')}</p>
       <div id="ccOut">${show && has ? ccResult() : ''}</div></div>`;
-  box.querySelectorAll('input[data-f]').forEach(el => el.addEventListener('input', () => { const r = CC.rows[+el.dataset.i]; if (!r) return; r[el.dataset.f] = el.dataset.f === 'c' ? el.value.toUpperCase() : el.value; if (el.dataset.f === 'q') r.w = ''; ccSave(); }));
+  box.querySelectorAll('input[data-f]').forEach(el => el.addEventListener('input', () => { const r = CC.rows[+el.dataset.i]; if (!r) return; r[el.dataset.f] = el.dataset.f === 'c' ? el.value.toUpperCase() : el.value; if (el.dataset.f === 'q') r.w = ''; ccSave(); if (el.dataset.f === 'p') markPick(+el.dataset.i); }));
+  box.querySelectorAll('input[data-f="p"]').forEach(el => { el.addEventListener('focus', () => openPick(+el.dataset.i)); el.addEventListener('click', () => openPick(+el.dataset.i)); });
+  box.querySelectorAll('input[data-f="c"]').forEach(el => el.addEventListener('change', () => { const b = $('#pick' + el.dataset.i); if (b && !b.hidden) openPick(+el.dataset.i, true); }));
   $('#ccCash').addEventListener('input', e => { CC.cash = e.target.value; ccSave(); });
-  box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { CC.rows.splice(+b.dataset.del, 1); if (!CC.rows.length) CC.rows.push({ c: '', q: '', w: '' }); ccSave(); renderPf(true); }));
-  $('#ccAdd').addEventListener('click', () => { CC.rows.push({ c: '', q: '', w: '' }); ccSave(); renderPf(false); const ins = box.querySelectorAll('input.code'); ins[ins.length - 1].focus(); });
+  box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { CC.rows.splice(+b.dataset.del, 1); if (!CC.rows.length) CC.rows.push({ c: '', q: '', w: '', p: '' }); ccSave(); renderPf(true); }));
+  $('#ccAdd').addEventListener('click', () => { CC.rows.push({ c: '', q: '', w: '', p: '' }); ccSave(); renderPf(false); const ins = box.querySelectorAll('input.code'); ins[ins.length - 1].focus(); });
   $('#ccGo').addEventListener('click', () => {
-    CC.rows = CC.rows.map(r => ({ c: r.c.trim().toUpperCase(), q: r.q.trim(), w: r.w })); ccSave();
+    CC.rows = CC.rows.map(r => ({ c: r.c.trim().toUpperCase(), q: r.q.trim(), w: r.w, p: (r.p || '').trim() })); ccSave();
     if (!CC.rows.some(r => r.c)) { toast(L('Bạn nhập ít nhất 1 mã nhé', 'Enter at least one ticker')); return; }
     try { history.replaceState(null, '', '#' + ccHash()); } catch (e) {}
     renderPf(true); const o = $('#ccOut .ccres'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1728,7 +1748,7 @@ function renderStock(code) {
   const lvls = [...(s.resistances || []).slice().reverse(), ...(s.supports || [])];
   const strength = [L('', ''), L('yếu', 'weak'), L('vừa', 'moderate'), L('mạnh', 'strong')][s.trendStrength] || '';
   const url = location.href.split('#')[0] + '#' + s.code;
-  const inPf = pfRows.some(x => x.c.trim().toUpperCase() === s.code);
+  const inPf = CC.rows.some(x => x.c.trim().toUpperCase() === s.code);
   const keyFa = f ? (f.type === 'bank' ? ['pe', 'pb', 'roe', 'npl', 'dy', 'qoq'] : ['pe', 'pb', 'roe', 'cap', 'dy', 'qoq']) : null;
   $('#stock').innerHTML = `
     <div class="back"><a class="btn" href="#">← ${L('Trang chủ', 'Home')}</a></div>
@@ -1818,7 +1838,7 @@ function renderStock(code) {
     <section><button class="btn" id="copyLink">${L('Copy link mã này', 'Copy link to this stock')}</button></section>
     <p class="disc">${L(DISC_VI, DISC_EN)}</p>`;
   $('#addPf').addEventListener('click', () => {
-    if (!inPf) { pfRows = pfRows.filter(x => x.c.trim() || x.p.trim()); pfRows.push({ c: s.code, p: '', w: '' }); pfSave(); }
+    if (!inPf) { CC.rows = CC.rows.filter(x => x.c.trim()); CC.rows.push({ c: s.code, q: '', w: '', p: '' }); ccSave(); }
     location.hash = 'danh-muc';
   });
   $('#copyLink').addEventListener('click', () => { if (copyNow(url, () => showCopyBox(url, null))) toast(L('Đã copy link ', 'Copied link to ') + s.code); });
