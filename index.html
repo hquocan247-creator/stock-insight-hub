@@ -563,6 +563,7 @@ h1,h2,h3,.pteaser b,.tline b,.pidx b,.princ b,.rrow .nm,.step b,.hook h3{font-va
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><b>Stock Insight Hub</b><span>Hồ Quốc An</span></a>
+  <a class="hnav" id="navPf" href="#danh-muc">Chấm danh mục</a>
   <a class="hnav" id="navProj" href="#du-an" hidden>Dự án</a>
   <button class="ib" id="tLang" type="button" aria-label="English / Tiếng Việt">EN</button>
   <button class="ib" id="tTheme" type="button" aria-label="Chế độ sáng / tối">☾</button>
@@ -717,7 +718,7 @@ function setMode(m) { document.documentElement.dataset.mode = m; lsSet('sih_mode
 function paintChrome() {
   $('#tLang').textContent = LANG === 'en' ? 'VI' : 'EN';
   $('#tLang').setAttribute('aria-label', L('Chuyển sang tiếng Anh', 'Switch to Vietnamese'));
-  $('#navProj').textContent = L('Dự án', 'Projects'); $('#fProj').textContent = L('Dự án của An', "An's projects");
+  $('#navProj').textContent = L('Dự án', 'Projects'); $('#navPf').textContent = L('Chấm danh mục', 'Score portfolio'); $('#fProj').textContent = L('Dự án của An', "An's projects");
   $('#tTheme').setAttribute('aria-label', L('Đổi chế độ sáng / tối', 'Toggle light / dark mode'));
   $('#fdiscEn').hidden = LANG !== 'en';
   const bn = { home: L('Trang chủ', 'Home'), market: L('Thị trường', 'Market'), pf: L('Danh mục', 'Portfolio') };
@@ -1093,7 +1094,7 @@ function highlights(compact) {
   const hi = D.stocks.filter(s => s.range52w && s.range52w.high && s.price >= s.range52w.high * 0.97);
   const lo = D.stocks.filter(s => s.range52w && s.range52w.low && s.price <= s.range52w.low * 1.03);
   const gs = groupStats();
-  if (top.length) items.push(['g', L('Đi ngược thị trường', 'Bucking the trend'), L(`${top.length} mã tăng mạnh nhất phiên:`, `Top ${top.length} gainers:`), top.map(s => tk(s, ' ' + pctSpan(s.chgPct))), false]);
+  if (top.length) items.push(['g', (D.market.vnindex.chg < 0 ? L('Đi ngược thị trường', 'Bucking the trend') : L('Dẫn đầu', 'Leaders')), L(`${top.length} mã tăng mạnh nhất phiên:`, `Top ${top.length} gainers:`), top.map(s => tk(s, ' ' + pctSpan(s.chgPct))), false]);
   if (bot.length) items.push(['r', L('Bị bán mạnh', 'Sold hardest'), L('các mã giảm sâu nhất:', 'biggest decliners:'), bot.map(s => tk(s, ' ' + pctSpan(s.chgPct))), false]);
   if (best.length) items.push(['', L('Điểm cao nhất theo bộ tiêu chí của An', "Highest on An's criteria"), L('điểm theo bộ lọc An dùng để chọn mã mỗi ngày:', "scores on the filter An uses to pick stocks daily:"), best.map(s => tk(s, ` <span class="num" style="color:var(--hot);font-weight:600">${pickOf(s.code).score}</span>`)), false]);
   if (spike.length) items.push(['y', L('Dòng tiền đổ vào bất thường', 'Unusual volume'), L('khối lượng gấp nhiều lần trung bình 20 phiên:', 'volume many times the 20-session average:'), spike.map(s => tk(s, ` <span class="muted num">×${f1(s.vol / s.vol20)}</span>`)), true]);
@@ -1124,7 +1125,7 @@ function scoreCard(code, where) {
     <div class="sub"><span>${L(`đạt <b>${k}/${n}</b> bước lọc của An`, `passes <b>${k}/${n}</b> of An's filter steps`)}</span>
       <span class="lab" style="color:${gCol(p.label)}">${gTxt(p.label)}</span></div>
     <ul class="sclist">${p.steps.map((v, i) => `<li class="${v ? 'ok' : 'no'}"><i aria-hidden="true">${v ? '✓' : '·'}</i><span>${esc(names[i] || '')}${v ? '' : `<span class="sr"> – ${L('chưa đạt', 'not yet')}</span>`}</span></li>`).join('')}</ul>
-    ${st.nOk === 0 ? `<div class="scdry">${L(`Phiên ${esc(dmy(D.lastSession))} chưa mã nào trong ${D.stocks.length} mã đạt đủ bộ lọc. Thị trường đang yếu nên điểm chung đều thấp, đứng ngoài cũng là một lựa chọn.`, `No stock out of ${D.stocks.length} passed the full filter on ${esc(dmy(D.lastSession))}. The market is weak, so scores are low across the board.`)}</div>` : ''}
+    ${st.nOk === 0 ? `<div class="scdry">${L(`Phiên ${esc(dmy(st.asOf || D.lastSession))} chưa mã nào trong ${D.stocks.length} mã đạt đủ bộ lọc. Thị trường đang yếu nên điểm chung đều thấp, đứng ngoài cũng là một lựa chọn.`, `No stock out of ${D.stocks.length} passed the full filter on ${esc(dmy(st.asOf || D.lastSession))}. The market is weak, so scores are low across the board.`)}</div>` : ''}
     <div class="acts"><a class="btn hot js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-code="${esc(code)}" data-pos="${where}" data-msg="${esc(planMsg(code, p.score))}">${L(`Xem kế hoạch cho mã ${esc(code)}`, `See the plan for ${esc(code)}`)}</a>
       ${where === 'trang-ma' ? '' : `<a class="lnk" href="#${esc(code)}">${L('Xem chi tiết mã', 'Stock details')} →</a>`}</div>
   </div>`;
@@ -1227,7 +1228,7 @@ function renderHome(scoreCode) {
     </section>
 
     <section style="margin-top:40px">
-      <div class="kicker">${L('Thị trường hôm nay', 'Market today')} · ${L('phiên', 'session')} ${esc(dayName(D.lastSession))} ${esc(dmy(D.lastSession))}</div>
+      <div class="kicker">${L('Thị trường hôm nay', 'Market today')} · ${esc(mktStamp())}</div>
       <h2>${esc(H.h)}</h2>
       ${marketRow()}
       <a class="more" href="#thi-truong">${L('Xem chi tiết thị trường', 'Market details')} →</a>
@@ -1259,7 +1260,7 @@ function renderMarket() {
   $('#market').innerHTML = `${backBtn()}
     ${viewbar(`<span class="pill">${L('Tự cập nhật 8h sáng', 'Auto-updated 8am')}</span>`)}
     <section class="subhead">
-      <div class="kicker">${L('Thị trường', 'Market')} · ${L('phiên', 'session')} ${esc(dayName(D.lastSession))} ${esc(dmy(D.lastSession))}</div>
+      <div class="kicker">${L('Thị trường', 'Market')} · ${esc(mktStamp())}</div>
       <h1>${esc(H.h)}</h1><p class="lead">${esc(H.sub)}</p>
     </section>
     <section>
@@ -1270,8 +1271,8 @@ function renderMarket() {
           <div class="breadth" role="img" aria-label="${L(`${b.up} mã tăng, ${b.down} mã giảm, ${b.flat} mã đứng giá`, `${b.up} up, ${b.down} down, ${b.flat} flat`)}"><i style="width:${b.up / tot * 100}%;background:var(--up)"></i><i style="width:${b.flat / tot * 100}%;background:var(--ref)"></i><i style="width:${b.down / tot * 100}%;background:var(--dn)"></i></div></div>
         <div class="stat hl"><div class="k">${L('Giữ xu hướng tăng', 'In an uptrend')}</div><div class="v num">${nUp}</div><div class="c muted">${L(`trên ${D.stocks.length} mã, giá nằm trên MA50 và MA200`, `of ${D.stocks.length} stocks, above MA50 and MA200`)}</div></div>
       </div>
-      <p class="note">${esc(LANG === 'en' ? enSummary(m) : m.summary)}</p>
-      <div class="small muted" style="margin-top:8px">${L('Cập nhật', 'Updated')} ${esc(vnTime(D.generatedAt))} · ${L('dữ liệu phiên', 'data from session')} ${esc(dmy(D.lastSession))}</div>
+      ${LIVE && LIVE.date > D.lastSession ? '' : `<p class="note">${esc(LANG === 'en' ? enSummary(m) : m.summary)}</p>`}
+      <div class="small muted" style="margin-top:8px">${LIVE && inSession() ? L(`Giá cập nhật mỗi phút trong phiên (lúc ${LIVE.time.slice(0, 5)}) · điểm, xu hướng và nhận định theo phiên ${dmy(D.lastSession)}`, `Prices refresh every minute during the session (at ${LIVE.time.slice(0, 5)}) · scores, trends and notes from session ${dmy(D.lastSession)}`) : `${L('Cập nhật', 'Updated')} ${esc(vnTime(D.generatedAt))} · ${L('dữ liệu phiên', 'data from session')} ${esc(dmy(D.lastSession))}`}</div>
     </section>
     <section>
       <div class="kicker">${L('Đọc trong 30 giây', '30-second read')}</div><h2>${L('Điểm nhấn sáng nay', "Today's highlights")}</h2><hr class="rule">
@@ -1394,10 +1395,10 @@ function renderStock(code) {
     <section class="shead" style="margin-top:20px">
       <div class="kicker" style="width:100%">${esc(gName(s.group))}${s.vn30 ? ' · VN30' : ''}</div>
       <h1>${esc(s.code)}</h1>
-      <div class="px num ${c}">${nf(s.price)}</div>
-      <div class="ch num ${c}">${arrow(s.chg)} ${sgn(s.chg)}${nf(s.chg)} (${pctTxt(s.chgPct)})</div>
+      <div class="px num ${c}" id="spx">${nf(s.price)}</div>
+      <div class="ch num ${c}" id="sch">${arrow(s.chg)} ${sgn(s.chg)}${nf(s.chg)} (${pctTxt(s.chgPct)})</div>
       <div class="co">${esc(s.name)}${LANG === 'vi' ? ' · ' + esc(s.sector) : ''}</div>
-      <div class="small muted num">${L('KL', 'Vol')} ${volTxt(s.vol)} · ${L('TB 20 phiên', '20-session avg')} ${volTxt(s.vol20)} · ${L('phiên', 'session')} ${esc(dmy(s.date))}</div>
+      <div class="small muted num">${L('KL', 'Vol')} <span id="svol">${volTxt(s.vol)}</span> · ${L('TB 20 phiên', '20-session avg')} ${volTxt(s.vol20)} · <span id="sstamp">${esc(stockStamp(s))}</span></div>
     </section>
 
     <section class="stockscore">
@@ -1597,7 +1598,7 @@ function route(keepScroll) {
   if (chart && R.page !== 'stock') { try { chart.remove(); } catch (e) {} chart = null; }
   if (R.page !== 'pfpage') closePick();
   PAGES.forEach(p => { const el = $('#' + p); el.hidden = p !== R.page; if (p !== R.page && p !== 'proj') el.innerHTML = ''; });
-  $('#navProj').classList.toggle('on', R.page === 'proj');
+  $('#navProj').classList.toggle('on', R.page === 'proj'); $('#navPf').classList.toggle('on', R.page === 'pfpage');
   const navKey = { home: 'home', market: 'market', pfpage: 'pf' }[R.page] || '';
   document.querySelectorAll('#bnav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === navKey));
   top.dataset.code = ''; top.textContent = L('Hỏi An', 'Ask An');
@@ -1627,6 +1628,62 @@ window.addEventListener('hashchange', () => route());
 document.addEventListener('focusin', e => { if (e.target.matches('input, textarea, select')) document.body.classList.add('kb'); });
 document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches || !a.matches('input, textarea, select')) document.body.classList.remove('kb'); }, 60));
 
+/* ---------- giá trực tiếp trong phiên (qua trạm Cloudflare của An, 14/12/2026) ----------
+   Trong giờ giao dịch (T2–T6, 9:00–15:05 giờ VN) và khi khách đang mở trang: mỗi phút lấy giá khớp + VN-Index, VN30.
+   Chỉ đổi giá, % thay đổi, khối lượng, độ rộng. Điểm chấm mã, xu hướng, MA, RSI, nhận định vẫn theo phiên đã đóng cửa.
+   Trạm lỗi hoặc chưa có địa chỉ thì trang dùng số trong data.json như cũ. */
+const LIVE_URL = 'https://sih-gia.hquocan247.workers.dev/';
+let LIVE = null;
+function vnClock() {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const g = k => (p.find(x => x.type === k) || {}).value;
+  return { wd: g('weekday'), day: `${g('year')}-${g('month')}-${g('day')}`, m: +g('hour') * 60 + +g('minute') };
+}
+function inSession() { const c = vnClock(); return c.wd !== 'Sat' && c.wd !== 'Sun' && c.m >= 9 * 60 && c.m <= 15 * 60 + 5; }
+function stockStamp(s) { return LIVE && LIVE.time && LIVE.date === vnClock().day && inSession() ? L(`giá lúc ${LIVE.time.slice(0, 5)}`, `price at ${LIVE.time.slice(0, 5)}`) : L('phiên', 'session') + ' ' + dmy(LIVE ? LIVE.date : s.date); }
+function mktStamp() {
+  const d = LIVE ? LIVE.date : D.lastSession;
+  if (LIVE && LIVE.time && d === vnClock().day && inSession()) return L(`đang trong phiên · giá lúc ${LIVE.time.slice(0, 5)}`, `live session · prices at ${LIVE.time.slice(0, 5)}`);
+  return L('phiên', 'session') + ' ' + dayName(d) + ' ' + dmy(d);
+}
+async function livePull() {
+  if (!LIVE_URL || !D || document.hidden) return;
+  try {
+    const r = await fetch(LIVE_URL + '?c=' + D.stocks.map(s => s.code).join(','), { cache: 'no-store' });
+    if (r.ok) liveApply(await r.json());
+  } catch (e) { /* mạng lỗi: giữ số cũ */ }
+}
+function liveApply(j) {
+  if (!j || !j.s || !j.date || j.date < D.lastSession) return;
+  let n = 0;
+  D.stocks.forEach(s => { const q = j.s[s.code]; if (!q || !(q[0] > 0)) return; s.price = q[0] / 1000; s.chg = q[1] / 1000; s.chgPct = q[2]; s.vol = q[3]; n++; });
+  if (n < 10) return;
+  const ix = (k, o) => { const v = j.i && j.i[k]; if (v && v[3] === j.date) { o.close = v[0]; o.chg = v[1]; o.chgPct = v[2]; } };
+  ix('VNINDEX', D.market.vnindex); ix('VN30', D.market.vn30);
+  const b = { up: 0, down: 0, flat: 0 }; D.stocks.forEach(s => { if (s.chg > 0) b.up++; else if (s.chg < 0) b.down++; else b.flat++; });
+  D.market.breadth = b;
+  const changed = !LIVE || LIVE.time !== j.time || LIVE.date !== j.date;
+  LIVE = { date: j.date, time: j.time };
+  if (changed) liveRefresh();
+}
+function liveRefresh() {
+  const a = document.activeElement;
+  if (a && a.matches && a.matches('input, textarea, select')) return;        // khách đang gõ: để lần sau
+  if (!$('#copybox').hidden) return;
+  const R = parseHash();
+  if (R.page === 'home' || R.page === 'market' || R.page === 'all') { route(true); return; }
+  if (R.page === 'stock') {
+    const s = D.stocks.find(x => x.code === R.code), px = $('#spx'), ch = $('#sch'); if (!s || !px || !ch) return;
+    const c = cls(s.chg, s.chgPct);
+    px.className = 'px num ' + c; px.textContent = nf(s.price);
+    const st = $('#sstamp'); if (st) st.textContent = stockStamp(s);
+    const sv = $('#svol'); if (sv) sv.textContent = volTxt(s.vol);
+    ch.className = 'ch num ' + c; ch.textContent = `${arrow(s.chg)} ${sgn(s.chg)}${nf(s.chg)} (${pctTxt(s.chgPct)})`;
+  }
+}
+setInterval(() => { if (inSession()) livePull(); }, 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && inSession()) livePull(); });
+
 /* ---------- tải dữ liệu ---------- */
 (async () => {
   paintChrome();
@@ -1638,6 +1695,7 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
     $('#loading').hidden = true;
     paintChrome();
     route();
+    livePull();   // lấy giá mới nhất ngay khi mở trang (cả ngoài giờ: ra giá đóng cửa phiên gần nhất)
     if (!window.LightweightCharts) window.addEventListener('load', () => { if (location.hash && D) route(true); });
   } catch (e) {
     $('#loading').hidden = true; $('#error').hidden = false;
