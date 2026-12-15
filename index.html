@@ -732,6 +732,11 @@ img.avatar{object-fit:cover;padding:0;display:block}
   .locks .lk .fx.small.muted{display:none}
   .locks .lk.open{grid-template-columns:52px 1fr auto auto}
 }
+.fhow{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:4px;font-size:14.5px}
+.fhow ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;color:var(--tx2)}
+.fhist{margin:28px 0}
+.fhist h2{font-size:22px;margin:0 0 8px}
+.fhist .hd{display:block}
 </style>
 </head>
 <body>
@@ -1305,6 +1310,19 @@ function folioRows(F) {
       <span class="fx small">${hs != null ? L(`sức khoẻ <b>${hs}</b>`, `health <b>${hs}</b>`) : ''} →</span></a>`;
   }).join('');
 }
+// mọi mã đã rời danh mục, lãi lỗ ghi đủ, mới nhất ở trên
+function folioHist(F) {
+  const H = Array.isArray(F.hist) ? F.hist : [], pct = v => (v > 0 ? '+' : '') + nf(v, 1) + '%', c = v => v > 0 ? 'up' : v < 0 ? 'dn' : '', dm = d => esc(dmy(d).slice(0, 5));
+  const head = `<h2>${L('Đã từng khuyến nghị', 'Past recommendations')}</h2>`;
+  if (!H.length) return `<section class="fhist">${head}<p class="small muted">${L('Chưa có mã nào rời danh mục. Mã nào rời sẽ được ghi ở đây, lãi hay lỗ đều ghi.', 'No stock has left the list yet. Every exit is logged here, gain or loss.')}</p></section>`;
+  const up = H.filter(x => x.pl > 0).length, dn = H.filter(x => x.pl < 0).length, avg = H.reduce((a, x) => a + x.pl, 0) / H.length;
+  return `<section class="fhist">${head}
+    <p>${L(`${H.length} mã đã rời danh mục: ${up} lãi, ${dn} lỗ, trung bình <b class="num ${c(avg)}">${pct(avg)}</b> mỗi mã.`, `${H.length} exits: ${up} up, ${dn} down, average <b class="num ${c(avg)}">${pct(avg)}</b> each.`)}</p>
+    <div class="tblw"><table class="tbl cctbl"><thead><tr><th>${L('Mã', 'Ticker')}</th><th class="n">${L('Vào', 'In')}</th><th class="n">${L('Rời', 'Out')}</th><th class="n">${L('Lãi/lỗ', 'P/L')}</th></tr></thead><tbody>
+    ${H.map(x => `<tr><td>${x.lock ? `🔒 <span class="small muted">${L('đang khoá', 'locked')}</span>` : `<a href="#tra-${esc(x.t)}"><b>${esc(x.t)}</b></a>`}</td><td class="n num">${x.lock ? '' : nf(x.vao, 2)}<span class="small muted hd">${dm(x.d)}</span></td><td class="n num">${x.lock ? '' : nf(x.ra, 2)}<span class="small muted hd">${dm(x.x)}</span></td><td class="n num ${c(x.pl)}">${pct(x.pl)}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="small muted">${L('Giá vào và giá rời là giá đóng cửa của phiên đó. Chưa trừ phí, thuế.', 'In and out prices are that session’s close. Before fees and taxes.')}</p></section>`;
+}
 function renderFolio() {
   const F = D.folio, pct1 = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
   const msg = 'Chào An, mình muốn nhận danh mục khuyến nghị tuần này.';
@@ -1317,16 +1335,21 @@ function renderFolio() {
   const W = F.week;
   $('#folio').innerHTML = `${backBtn()}
     <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
-      <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn, xét lại sau mỗi phiên. 2 mã mạnh nhất chỉ gửi 1:1 qua Zalo, 3 mã còn lại công khai bên dưới.`, `The top ${F.n} names on An's private filter, equal weight, reviewed after every session. The 2 strongest are shared 1:1 on Zalo; the other 3 are public below.`)}</p></section>
+      <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn. 2 mã mạnh nhất chỉ gửi 1:1 qua Zalo, 3 mã còn lại công khai bên dưới.`, `The top ${F.n} names on An's private filter, equal weight. The 2 strongest are shared 1:1 on Zalo; the other 3 are public below.`)}</p></section>
     <section class="locks">${folioRows(F)}</section>
     ${folioLive(F) ? `<p class="small muted">${L(`3 mã công khai: ${esc(mktStamp())}. 2 mã khoá và kết quả cả danh mục: theo giá đóng cửa ${esc(dmy(F.updated))}.`, `Public names: ${esc(mktStamp())}. Locked names and the portfolio total: close of ${esc(dmy(F.updated))}.`)}</p>` : ''}
     ${F.total && F.total.vni != null ? `<p class="ftot">${L(`Từ ${esc(dmy(F.since))} tới nay: danh mục <b class="num ${F.total.ret >= 0 ? 'up' : 'dn'}">${pct1(F.total.ret)}</b>, VN-Index <b class="num ${F.total.vni >= 0 ? 'up' : 'dn'}">${pct1(F.total.vni)}</b>.`, `Since ${esc(dmy(F.since))}: portfolio <b class="num">${pct1(F.total.ret)}</b>, VN-Index <b class="num">${pct1(F.total.vni)}</b>.`)}</p>` : ''}
+    <div class="fhow"><b>${L('Danh mục cập nhật thế nào?', 'How is this updated?')}</b><ul>
+      <li>${L('Trong phiên: danh sách mã giữ nguyên, chỉ giá và lãi/lỗ của 3 mã công khai chạy theo thị trường.', 'During the session: the list stays fixed; only prices and P/L of the 3 public names move.')}</li>
+      <li>${L('Sau giờ đóng cửa: bộ lọc xếp hạng lại. Mã còn trong 5 hạng đầu được giữ, kèm giá vào cũ.', 'After the close: the filter re-ranks. Names still in the top 5 stay, with their original in price.')}</li>
+      <li>${L('Mã tụt khỏi 5 hạng đầu thì rời danh mục và được ghi vào bảng “Đã từng khuyến nghị” bên dưới.', 'Names that drop out leave the list and are logged under “Past recommendations” below.')}</li></ul></div>
     <div class="fmeta"><span>${L('Cập nhật theo giá đóng cửa phiên', 'Prices as of the close of')} <b>${esc(dmy(F.updated))}</b></span><span>${L('Tuần này đổi', 'Changed this week')} <b class="num">${F.changesWeek}</b> ${L('mã', 'stocks')}</span><span>${L('Bắt đầu theo dõi từ', 'Tracked since')} <b>${esc(dmy(F.since))}</b></span></div>
     <section class="fres">${W ? `
       <div class="stat"><div class="k">${L('Cả danh mục', 'Whole portfolio')}</div><div class="v num ${W.ret >= 0 ? 'up' : 'dn'}">${pct1(W.ret)}</div></div>
       <div class="stat"><div class="k">VN-Index</div><div class="v num ${W.vni >= 0 ? 'up' : 'dn'}">${pct1(W.vni)}</div></div>
       <p class="small muted" style="grid-column:1/-1;margin:0">${L(`Tính từ ${esc(dmy(F.since))} tới phiên ${esc(dmy(W.asOf))}, chốt mỗi cuối tuần, làm tròn. Chưa trừ phí, thuế. Kết quả đã qua không bảo đảm kết quả sau này.`, `From ${esc(dmy(F.since))} to ${esc(dmy(W.asOf))}, closed each week, rounded. Before fees and taxes. Past results do not guarantee future ones.`)}</p>`
       : `<p style="grid-column:1/-1;margin:0">${L(`Kết quả tuần đầu sẽ chốt vào cuối tuần này. Số được tính thật từ ngày ${esc(dmy(F.since))}, không dùng số chạy thử quá khứ.`, `The first weekly result closes at the end of this week. Counted live from ${esc(dmy(F.since))}, no back-tested numbers.`)}</p>`}</section>
+    ${folioHist(F)}
     <section>${cta}<p class="small muted" style="margin-top:10px">${L('Bấm nút: câu nhắn được copy sẵn, Zalo mở ra, bạn dán và gửi là xong.', 'Tap: the message is copied, Zalo opens, paste and send.')}</p></section>`;
 }
 
@@ -1422,7 +1445,7 @@ function ccResult() {
     <div class="hclock"><span aria-hidden="true">🔒</span><div><b>${L('Phương án cụ thể', 'The specific plan')}</b>: ${L('giảm mã nào, giữ mã nào, thay bằng gì, theo kiểu đầu tư của bạn. Phần này An làm 1:1.', 'which to trim, which to keep, what to switch to, for your style. An does this 1:1.')}</div></div>
     <div class="acts" style="margin-top:14px"><a class="btn hot js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-pos="danh-muc" data-msg="${esc(msg)}">${L('Gửi danh mục cho An', 'Send your portfolio to An')}</a>
       <a class="lnk" href="#kieu-dau-tu">${L('Chưa biết mình hợp kiểu nào? Làm quiz 1 phút', 'Not sure of your style? 1-minute quiz')} →</a></div>
-    <p class="small muted" style="margin-top:10px">${L('Giá theo đóng cửa phiên', 'Prices at the close of')} ${esc(dmy(D.lastSession))}. ${L('Kết quả mang tính tham khảo, không phải khuyến nghị mua bán mã cụ thể.', 'For reference only, not a recommendation on any stock.')}</p>
+    <p class="small muted" style="margin-top:10px">${L('Giá', 'Prices')}: ${esc(mktStamp())}. ${L('Điểm sức khoẻ theo giá đóng cửa phiên', 'Health scores at the close of')} ${esc(dmy(D.lastSession))}. ${L('Kết quả mang tính tham khảo, không phải khuyến nghị mua bán mã cụ thể.', 'For reference only, not a recommendation on any stock.')}</p>
   </div>`;
 }
 function renderPf(show) {
