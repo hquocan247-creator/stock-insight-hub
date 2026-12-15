@@ -34,6 +34,32 @@
         "ruleEn": "Accumulates solid companies slowly and holds them."
       }
     ],
-    "updatedAt": "2026-12-15T19:46:18+07:00"
+    "updatedAt": "2026-12-15T19:46:18+07:00",
+    "hist": [
+      {
+        "d": "2026-12-07",
+        "trader": 0.74,
+        "office": 0.73,
+        "long": 0.6
+      },
+      {
+        "d": "2026-12-11",
+        "trader": 0.43,
+        "office": -0.27,
+        "long": 0.26
+      },
+      {
+        "d": "2026-12-14",
+        "trader": 0.86,
+        "office": -0.8,
+        "long": -0.04
+      },
+      {
+        "d": "2026-12-15",
+        "trader": 0.69,
+        "office": -0.34,
+        "long": 1.16
+      }
+    ]
   }
 }

@@ -737,6 +737,76 @@ img.avatar{object-fit:cover;padding:0;display:block}
 .fhist{margin:28px 0}
 .fhist h2{font-size:22px;margin:0 0 8px}
 .fhist .hd{display:block}
+/* ===== tranh vẽ + màu Bảng đua (15/12) ===== */
+:root{--c-trader:#C42A78;--c-office:#6D4BD8;--c-long:#0B8578}
+[data-theme=dark]{--c-trader:#F9A8D0;--c-office:#C4B5FD;--c-long:#5EEAD4}
+.artsvg{display:block;width:100%;height:100%;font-family:var(--sans)}
+.hero2.withart{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:32px 0}
+.hero2.withart h1{font-size:38px}
+.hero2 .art{border-radius:10px;overflow:hidden;aspect-ratio:480/330}
+.ways .way{overflow:hidden}
+.wart{margin:-20px -22px 16px;aspect-ratio:360/168;overflow:hidden}
+.way1{display:grid;grid-template-columns:1fr 300px;column-gap:26px}
+.way1>*{grid-column:1}
+.way1>.wart{grid-column:2;grid-row:1/4;margin:-20px -22px -20px 0;aspect-ratio:auto;min-height:190px}
+.way1>#scOut{grid-column:1/-1}
+.way1:has(#scOut:not(:empty))>.wart{margin-bottom:0}
+.more4 a{padding:0 0 14px;overflow:hidden}
+.more4 a b,.more4 a span{padding:0 16px}
+.more4 .mart{aspect-ratio:360/168;margin-bottom:9px}
+.subhead.hasart{display:grid;grid-template-columns:1fr 320px;column-gap:30px;align-content:center}
+.subhead.hasart>*{grid-column:1}
+.subhead.hasart>.art{grid-column:2;grid-row:1/9;align-self:center;border-radius:10px;overflow:hidden;aspect-ratio:360/200}
+.qstart .art{border-radius:10px;overflow:hidden;aspect-ratio:480/300;max-width:520px;margin:24px 0 0}
+.artband{position:relative;height:196px;margin:18px 0 0;border-radius:10px;overflow:hidden;background:#2C4468}
+.artband p{position:absolute;left:0;top:0;bottom:0;width:62%;display:flex;align-items:center;margin:0;padding:0 20% 0 24px;font-size:20px;font-weight:600;line-height:1.4;color:#fff;background:linear-gradient(90deg,#2C4468 76%,transparent)}
+.artband .artsvg{position:absolute;right:0;width:48%}
+.rtrack{border-radius:10px;overflow:hidden;margin:26px 0 0}
+.rcap{margin:8px 0 0}
+.race.col{border:0;display:grid;gap:12px;margin:24px 0 0}
+.race.col .rrow{grid-template-columns:92px 1.3fr 1fr 150px;padding:16px 20px 16px 0;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:6px solid var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 10%,var(--card));overflow:hidden}
+.race.col .rface{align-self:stretch;display:flex;align-items:flex-end;justify-content:center;margin:-16px 0}
+.race.col .rface svg{width:92px;height:100px;display:block}
+.race.col .nm{color:var(--c)}
+.race.col .nm small{font-size:13px;font-weight:600;color:var(--tx2);margin-left:8px}
+.race.col .bar{height:6px;border-radius:3px;overflow:hidden}
+.race.col .bar i{background:var(--c)}
+.race.col .pc{font-size:36px}
+.race.col .pc.up{color:var(--up)}.race.col .pc.dn{color:var(--dn)}
+.rchart{margin:26px 0 22px;padding:18px 18px 10px;border:var(--bd);border-radius:8px;background:var(--card)}
+.rchart h3{margin:0 0 8px;font-size:19px}
+.rchart svg{display:block;width:100%;height:auto}
+@keyframes artbob{50%{transform:translateY(-2.5px)}}
+@keyframes artspin{to{transform:rotate(360deg)}}
+@keyframes artdrift{50%{transform:translateX(12px)}}
+@keyframes artrain{to{transform:translate(-6px,18px)}}
+@keyframes rdraw{from{opacity:0}to{opacity:1}}
+.bob{animation:artbob .9s ease-in-out infinite}.bob.slow{animation-duration:2.2s}
+.spin{animation:artspin 1.6s linear infinite}.spinslow{animation:artspin 40s linear infinite}
+.drift{animation:artdrift 14s ease-in-out infinite}.rain{animation:artrain .9s linear infinite}
+.rl{animation:rdraw .9s ease-out}
+@media (max-width:767px){
+  .hero2.withart{grid-template-columns:1fr;gap:20px;padding:24px 0}
+  .hero2.withart h1{font-size:29px}
+  .way1{display:block}
+  .wart,.way1>.wart{margin:-20px -22px 14px;aspect-ratio:360/168;min-height:0}
+  .way1>.wart{aspect-ratio:360/194}
+  .more4 a b,.more4 a span{padding:0 12px}
+  .subhead.hasart{grid-template-columns:1fr}
+  .subhead.hasart>.art{grid-column:1;grid-row:auto;margin:14px 0 0;aspect-ratio:360/170}
+  .artband{height:128px}.artband p{width:58%;font-size:14.5px;padding:0 9% 0 14px}.artband .artsvg{width:64%}
+  .race.col .rrow{grid-template-columns:66px 1fr auto;gap:8px 10px;padding:14px 14px 14px 0}
+  .race.col .rface{grid-row:1;align-items:flex-start;margin:-6px 0 0}.race.col .rface svg{width:66px;height:80px}
+  .race.col .money{grid-column:1/-1;padding-left:14px}
+  .race.col .pc{font-size:25px}.race.col .pc small{font-size:9px;letter-spacing:.06em;max-width:84px;margin-left:auto}
+  .rchart{padding:14px 10px 8px}
+}
+.books3 svg{display:block;width:100%;height:104px;margin:0 auto 6px}
+.qrider{width:190px;height:162px;display:block;margin:0 0 6px}
+.books3>div{border-top:4px solid var(--c)!important}
+@media (max-width:767px){.books3 svg{height:78px}.qrider{width:150px;height:128px}}
+.artband p{background:none;z-index:1}
+.artband .artsvg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
 </style>
 </head>
 <body>
@@ -1240,15 +1310,16 @@ function aboutAn() {
 function renderHome(lookCode) {
   const v = D.market.vnindex;
   $('#home').innerHTML = `
-    <section class="hero2">
+    <section class="hero2 withart"><div>
       <div class="kicker">Stock Insight Hub · Hồ Quốc An</div>
       <h1>${L('Đừng hỏi mã nào lên. Hỏi mình hợp cách đầu tư nào trước.', "Don't ask which stock will rise. Ask which way of investing fits you first.")}</h1>
       <p class="lead">${L('7 câu, 1 phút, so với 3 sổ An đang chạy thật.', '7 questions, 1 minute, matched against the 3 real books An runs.')}</p>
-      <a class="btn soft bigbtn" href="#kieu-dau-tu">${L('Nhấn vào đây', 'Start here')} →</a>
+      <a class="btn soft bigbtn" href="#kieu-dau-tu">${L('Nhấn vào đây', 'Start here')} →</a></div>
+      <div class="art">${artTrio()}</div>
     </section>
 
     <section class="ways">
-      <div class="way way1">
+      <div class="way way1"><div class="wart">${artHealth()}</div>
         <div class="kicker">${L('Tra 1 mã', 'Check one stock')}</div>
         <h2>${L('Mã bạn đang cầm có khoẻ không?', 'Is the stock you hold healthy?')}</h2>
         <form class="scform" id="scForm" autocomplete="off" role="search">
@@ -1259,17 +1330,17 @@ function renderHome(lookCode) {
         </form>
         <div id="scOut"></div>
       </div>
-      <a class="way" href="#danh-muc"><div class="kicker">${L('Danh mục của bạn', 'Your portfolio')}</div>
+      <a class="way" href="#danh-muc"><div class="wart">${artBasket()}</div><div class="kicker">${L('Danh mục của bạn', 'Your portfolio')}</div>
         <h3>${L('Kiểm tra cơ cấu danh mục', 'Check your portfolio mix')}</h3>
         <p>${L('Nhập mã và giá mua, xem điểm sức khoẻ cả danh mục và những điểm nên xem lại.', 'Enter tickers and buy prices, see the portfolio health score and what to review.')}</p><span class="go">→</span></a>
-      ${CFG.showFolio ? `<a class="way" href="#danh-muc-an"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div>
+      ${CFG.showFolio ? `<a class="way" href="#danh-muc-an"><div class="wart">${artLixi()}</div><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div>
         <h3>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h3>
         <p>${L('Kết quả cả danh mục so với VN-Index, cập nhật mỗi tuần.', 'Whole-portfolio result versus the VN-Index, updated weekly.')}</p><span class="go">→</span></a>` : ''}
     </section>
 
     <nav class="more4" aria-label="${L('Xem thêm', 'More')}">
-      <a href="#thi-truong"><b>${L('Thị trường hôm nay', 'Market today')}</b><span>${L('VN-Index, nhóm ngành, mã tăng giảm mạnh', 'Index, sectors, big movers')}</span></a>
-      ${CFG.showChallengeLink ? `<a href="#du-an"><b>${L('Bảng đua 3 sổ', 'The 3-book race')}</b><span>${L('300 triệu, 3 cách đầu tư, tới Tết', '300m, 3 ways to invest, to Tết')}</span></a>` : ''}
+      <a href="#thi-truong"><div class="mart">${artMarket()}</div><b>${L('Thị trường hôm nay', 'Market today')}</b><span>${L('VN-Index, nhóm ngành, mã tăng giảm mạnh', 'Index, sectors, big movers')}</span></a>
+      ${CFG.showChallengeLink ? `<a href="#du-an"><div class="mart">${artRaceMini()}</div><b>${L('Bảng đua 3 sổ', 'The 3-book race')}</b><span>${L('300 triệu, 3 cách đầu tư, tới Tết', '300m, 3 ways to invest, to Tết')}</span></a>` : ''}
     </nav>
     <p class="mline">${L('Thị trường', 'Market')}: VN-Index <span class="${v.chgPct > 0 ? 'up' : v.chgPct < 0 ? 'dn' : ''} num">${pctTxt(v.chgPct)}</span> · ${esc(mktStamp())} · <a href="#thi-truong">${L('Xem chi tiết', 'Details')} →</a></p>
     ${aboutAn()}`;
@@ -1546,7 +1617,7 @@ function renderQuiz() {
     box.innerHTML = `${backBtn()}<section class="qz qstart"><div class="kicker">${L('Bạn là nhà đầu tư kiểu gì?', 'What kind of investor are you?')}</div>
       <h1>${L('7 câu, 1 phút: bạn hợp với sổ nào trong 3 sổ An đang chạy thật?', '7 questions, 1 minute: which of An\'s 3 real portfolios fits you?')}</h1>
       <p class="lead">${L('Không cần khai danh mục, không lưu dữ liệu.', 'No holdings needed, nothing is stored.')}</p>
-      <div class="books3">${BOOKS.map(b => `<div><span aria-hidden="true">${b.icon}</span><b>${esc(L(b.vi, b.en))}</b></div>`).join('')}</div>
+      <div class="books3">${BOOKS.map(b => `<div style="--c:var(--c-${b.key})"><svg viewBox="-96 -146 200 150" aria-hidden="true">${rider(b.key)}</svg><b>${esc(L(b.vi, b.en))}</b></div>`).join('')}</div>
       <button class="btn hot bigbtn" type="button" id="qzGo">${L('Bắt đầu', 'Start')}</button></section>`;
     $('#qzGo').addEventListener('click', () => { QS = { step: 0, ans: Array(n).fill(null), cap: null }; track('quiz_start'); renderQuiz(); window.scrollTo(0, 0); });
     return;
@@ -1577,7 +1648,8 @@ function renderQuiz() {
   const tetDays = PJ && PJ.race && PJ.race.tet ? Math.max(0, Math.ceil((new Date(PJ.race.tet + 'T00:00:00+07:00') - Date.now()) / 864e5)) : null;
   box.innerHTML = `${backBtn()}<section class="qz qres">
     <div class="kicker">${L('Kết quả của bạn', 'Your result')}</div>
-    <h1>${L('Bạn hợp sổ', 'You fit the')} <span class="hotx">${B.icon} ${esc(L(B.vi, B.en))}</span>${LANG === 'en' ? ' book' : ''}</h1>
+    <svg class="qrider" viewBox="-96 -146 200 150" aria-hidden="true">${rider(B.key)}</svg>
+    <h1>${L('Bạn hợp sổ', 'You fit the')} <span class="hotx">${esc(L(B.vi, B.en))}</span>${LANG === 'en' ? ' book' : ''}</h1>
     <div class="fit">${order.map(k => `<div class="fr${k === R.best ? ' on' : ''}"><span>${BOOKS[k].icon} ${esc(L(BOOKS[k].vi, BOOKS[k].en))}</span><i><b style="width:${R.pct[k]}%"></b></i><em class="num">${R.pct[k]}%</em></div>`).join('')}</div>
     <p class="lead">${esc(L(B.dvi, B.den))}</p>
     ${bk ? `<div class="bookcard"><div class="kicker">${L(`Sổ ${B.vi} của An đang chạy thật`, `An's real ${B.en} book`)}</div>
@@ -1622,6 +1694,110 @@ function quizImage(B, pct) {
   if (!url) { toast(L('Máy chưa tạo được ảnh, bạn chụp màn hình giúp An nhé', 'Could not make the image, please take a screenshot')); return; }
   const a = document.createElement('a'); a.href = url; a.download = 'ket-qua-kieu-dau-tu.png';
   const ov = $('#imgbox'); $('#imgboxImg').src = url; $('#imgboxDl').href = url; ov.hidden = false;
+}
+
+/* ---------- tranh vẽ riêng của trang (SVG tự vẽ, không dùng ảnh ngoài) ---------- */
+let artN = 0;
+const BKC = { trader: ['#F472B6', '#FB7BA5'], office: ['#A78BFA', '#60A5FA'], long: ['#2DD4BF', '#38BDF8'] };
+const skin = '#F3C6A0', ink = '#23303A';
+const limb = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const face = (x, y, hair) => `<circle cx="${x}" cy="${y}" r="14" fill="${skin}"/>${hair}<circle cx="${x + 7}" cy="${y}" r="1.8" fill="${ink}"/><path d="M${x + 4} ${y + 6}q4 3 7 0" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${x + 2}" cy="${y + 4}" r="2.4" fill="#F09A7E" opacity=".6"/>`;
+// nhân vật: bánh xe / chân chạm đất ở y=0, mặt quay sang phải
+function rider(k) {
+  if (k === 'trader') return `<g class="bob">
+    ${limb('M-84 -70H-62M-92 -46H-66M-82 -22H-62', '#fff', 3).replace('<path', '<path opacity=".55"')}
+    <path d="M-12 -92Q-30 -100 -48 -90Q-34 -86 -14 -84Z" fill="#FDE68A"/>
+    <path d="M-52 -26Q-50 -46 -22 -46H2Q8 -24 24 -22L34 -62H44L48 -24Q46 -12 28 -12H-24Q-52 -12 -52 -26Z" fill="#EC4899"/>
+    <path d="M-50 -30H-18" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="-46" y="-54" width="46" height="9" rx="4.5" fill="${ink}"/>
+    <circle cx="46" cy="-54" r="5" fill="#FDE047"/>${limb('M39 -62L29 -72', ink, 4)}
+    ${limb('M-14 -54L14 -48L14 -22H22', '#33475B', 10)}${limb('M-16 -58L-8 -84', '#FBCFE8', 23)}${limb('M-5 -84L10 -70L29 -71', '#F9A8D4', 8)}
+    ${face(-1, -108, '')}<path d="M-19 -108A18 18 0 0 1 16 -113Q18 -108 22 -108Z" fill="#BE185D"/><path d="M-12 -119q8 -7 18 -3" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/></g>
+    ${[-34, 38].map(x => `<g transform="translate(${x} -14)"><g class="spin"><circle r="13" fill="${ink}"/><circle r="6" fill="#CBD5E1"/><path d="M-6 0H6M0 -6V6" stroke="${ink}" stroke-width="1.6"/></g></g>`).join('')}`;
+  if (k === 'office') return `${[-38, 38].map(x => `<g transform="translate(${x} -21)"><g class="spin"><circle r="20" fill="none" stroke="${ink}" stroke-width="4"/><path d="M-19 0H19M0 -19V19M-13 -13L13 13M13 -13L-13 13" stroke="#E2E8F0" stroke-width="1.1"/></g></g>`).join('')}
+    ${limb('M-38 -21L0 -21L26 -58L-10 -54L-38 -21M-10 -54L0 -21M38 -21L26 -58L24 -68L34 -71', '#7C3AED', 4.5)}<ellipse cx="-12" cy="-58" rx="11" ry="4" fill="${ink}"/>
+    <g class="bob"><path d="M36 -68H58L55 -50H39Z" fill="#C08457"/><rect x="40" y="-78" width="14" height="11" rx="1.5" fill="#94A3B8"/>
+    <rect x="-30" y="-98" width="19" height="30" rx="6" fill="#4C1D95"/>${limb('M-9 -64L13 -48L5 -18H12', '#33475B', 10)}${limb('M-8 -68L2 -92', '#F8FAFC', 22)}
+    <path d="M9 -96L13 -90L10 -74L5 -80Z" fill="#7C3AED"/>${limb('M5 -90L18 -76L32 -71', '#E2E8F0', 8)}
+    ${face(9, -116, `<path d="M-6 -114Q-8 -133 10 -132Q24 -132 23 -121Q12 -125 5 -120Q0 -118 -6 -110Z" fill="${ink}"/>`)}</g>`;
+  return `<g class="bob slow">${limb('M-50 -50Q-66 -40 -60 -20', '#5B6B7A', 4)}<circle cx="-60" cy="-18" r="4" fill="${ink}"/>
+    ${[-36, -18, 22, 38].map((x, i) => `<rect x="${x - 6}" y="-28" width="12" height="28" rx="5" fill="${i % 2 ? '#6D7F8F' : '#53626F'}"/><rect x="${x - 6}" y="-6" width="12" height="6" rx="2" fill="${ink}"/>`).join('')}
+    <path d="M-54 -44Q-50 -68 -14 -66Q30 -70 48 -54Q54 -30 30 -24H-34Q-56 -24 -54 -44Z" fill="#6D7F8F"/>
+    <path d="M44 -62Q62 -74 78 -56Q86 -40 74 -35Q56 -32 46 -44Z" fill="#7B8E9E"/><ellipse cx="76" cy="-42" rx="8" ry="7" fill="#A9B8C4"/><circle cx="78" cy="-43" r="1.6" fill="${ink}"/><circle cx="66" cy="-54" r="2.2" fill="${ink}"/>
+    ${limb('M58 -66Q40 -78 46 -92M66 -66Q82 -74 80 -90', '#EAD9B5', 5)}<path d="M52 -60l-13 2 8 7z" fill="#53626F"/>
+    ${limb('M74 -38Q40 -58 14 -80', '#EAD9B5', 1.8)}<path d="M-22 -68H16L20 -52H-26Z" fill="#F59E0B" opacity=".85"/>
+    ${limb('M-4 -68L12 -56L10 -38', '#33475B', 10)}${limb('M-6 -72L-4 -94', '#14B8A6', 23)}${limb('M-2 -92L8 -80L18 -82', '#0D9488', 8)}
+    ${face(0, -117, '')}<path d="M-26 -118L1 -142L28 -118Q1 -126 -26 -118Z" fill="#F3E3B8" stroke="#C9AE74" stroke-width="1.5"/>
+    <path d="M16 -84H28L26 -74H18Z" fill="#B45309"/>${limb('M22 -84V-98', '#16A34A', 2.5)}<path d="M22 -95q-12 -2 -11 -11q11 0 11 11q0 -12 12 -12q0 11 -12 12z" fill="#4ADE80"/></g>`;
+}
+const at = (x, y, s, g) => `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+const cloud = (x, y, s, o = .85) => at(x, y, s, `<path class="drift" d="M-34 10a14 14 0 0 1 4 -27a21 21 0 0 1 39 -4a16 16 0 0 1 21 31z" fill="#fff" opacity="${o}"/>`);
+function peach(x, y, s) {
+  const p = [[-30, -62], [-12, -84], [10, -70], [26, -92], [38, -60], [-42, -42], [2, -104], [22, -48], [-20, -100], [46, -78], [-4, -56], [14, -118]];
+  return at(x, y, s, limb('M0 0Q-4 -30 2 -48L-28 -70M2 -48L26 -82M2 -48L4 -96M14 -64L40 -66', '#6B4A3A', 5) + p.map(([a, b], i) => `<g transform="translate(${a} ${b}) rotate(${i * 31})">${[0, 72, 144, 216, 288].map(r => `<ellipse cx="0" cy="-5" rx="4" ry="5.6" transform="rotate(${r})" fill="${i % 3 ? '#F9A8C4' : '#FBCFE0'}"/>`).join('')}<circle r="2.2" fill="#FDE047"/></g>`).join(''));
+}
+function art(w, h, sky, body, label) {
+  const id = 'ar' + (++artN);
+  return `<svg class="artsvg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>${body}</svg>`;
+}
+// nến làm phố xa
+const candles = (x0, y, n, step, seed) => Array.from({ length: n }, (_, i) => { const a = Math.abs(Math.sin((i + 1) * seed)), b = Math.abs(Math.cos((i + 2) * seed * 1.7)), h = 18 + a * 38, t = y - 24 - b * 34 - i * 3 - h, c = a > .42 ? '#7FD6A8' : '#F2A093'; return `<path d="M${x0 + i * step} ${t - 11}V${t + h + 11}" stroke="${c}" stroke-width="2"/><rect x="${x0 + i * step - 6}" y="${t}" width="12" height="${h}" rx="1.5" fill="${c}"/>`; }).join('');
+const artTrio = () => art(480, 330, ['#2F6F7A', '#F0B98A'], `<circle cx="392" cy="112" r="38" fill="#FFE3A3"/>${cloud(90, 62, 1)}${cloud(285, 44, .7, .6)}
+  <g opacity=".6">${candles(28, 236, 14, 33, 1.3)}</g><path d="M0 238Q120 196 250 226T480 204V330H0Z" fill="#3F8C74"/><path d="M0 262Q170 236 300 254T480 242V330H0Z" fill="#2E6F60"/><path d="M0 300H480V330H0Z" fill="#33404A"/><path d="M0 315H480" stroke="#F8E7B0" stroke-width="3" stroke-dasharray="22 16"/>
+  ${peach(448, 262, .9)}${at(92, 304, .98, rider('long'))}${at(252, 304, .98, rider('office'))}${at(398, 304, .98, rider('trader'))}`, L('Ba cách đầu tư: Dài hạn cưỡi trâu, Dân văn phòng đạp xe, Trader chạy xe ga', 'Three ways to invest: a buffalo rider, a cyclist and a scooter rider'));
+const artHealth = () => art(360, 200, ['#8C4A5E', '#D98A7B'], `<circle cx="300" cy="46" r="70" fill="#fff" opacity=".08"/><circle cx="50" cy="170" r="60" fill="#fff" opacity=".08"/>
+  <rect x="128" y="26" width="118" height="156" rx="8" fill="#FFF8EE"/><rect x="164" y="16" width="46" height="20" rx="6" fill="#33475B"/>
+  <path d="M187 98C164 80 158 66 168 58Q179 51 187 64Q195 51 206 58C216 66 210 80 187 98Z" fill="#EF5F6B"/><path d="M142 76H166L173 62L183 88L191 68L197 76H232" fill="none" stroke="#33475B" stroke-width="3" stroke-linejoin="round"/>
+  ${[[118, 66, '#3FA877'], [138, 44, '#E9B44C'], [158, 54, '#3FA877']].map(([y, w, c]) => `<rect x="146" y="${y}" width="82" height="8" rx="4" fill="#E9DFD0"/><rect class="grow" x="146" y="${y}" width="${w}" height="8" rx="4" fill="${c}"/>`).join('')}
+  ${limb('M262 40Q258 84 284 88Q310 84 306 40M284 88V118Q284 156 258 156Q238 154 240 136', '#22313C', 6)}<circle cx="240" cy="128" r="13" fill="#CBD5E1" stroke="#22313C" stroke-width="5"/>
+  <g transform="translate(70 112)"><path d="M0 -62V-38M0 34V56" stroke="#8FE3B6" stroke-width="4"/><rect x="-17" y="-40" width="34" height="76" rx="6" fill="#5CC895"/><circle cx="-6" cy="-10" r="2.6" fill="${ink}"/><circle cx="7" cy="-10" r="2.6" fill="${ink}"/><path d="M-6 1q7 7 13 0" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/></g>`);
+const artBasket = () => art(360, 200, ['#4C6FA5', '#A9C4DE'], `${cloud(70, 48, .8, .5)}${cloud(300, 40, .9, .5)}<path d="M0 168Q180 150 360 168V200H0Z" fill="#5C8F6B"/>
+  ${[[134, 104, '#F9A8C4', -14], [164, 92, '#FDE68A', -4], [196, 92, '#86E0C2', 6], [226, 104, '#B9A5F8', 14]].map(([x, y, c, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -32C15 -32 20 -6 20 6A20 20 0 0 1 -20 6C-20 -6 -15 -32 0 -32Z" fill="${c}"/><ellipse cx="-7" cy="-10" rx="4" ry="9" fill="#fff" opacity=".5"/></g>`).join('')}
+  <path d="M104 112H256L240 172Q238 180 228 180H132Q122 180 120 172Z" fill="#B7793F"/><path d="M108 128H252M113 146H247M118 164H242" stroke="#8B5526" stroke-width="4"/><path d="M134 114L142 178M164 114L167 178M196 114L193 178M226 114L218 178" stroke="#D79B5C" stroke-width="4"/><rect x="98" y="106" width="164" height="13" rx="6.5" fill="#D79B5C"/>
+  <path d="M108 108C112 14 248 14 252 108" fill="none" stroke="#8B5526" stroke-width="7"/>
+  ${at(306, 172, 1, `<path d="M0 -44C15 -44 19 -18 19 -10A19 19 0 0 1 -19 -10C-19 -18 -15 -44 0 -44Z" fill="#FFF3DC"/><path d="M-19 -18L-8 -11L-2 -20L6 -10L19 -19" fill="none" stroke="#B7793F" stroke-width="2.6"/>`)}`);
+const artLixi = () => art(360, 200, ['#6E2F3C', '#C9605A'], `${peach(44, 204, 1.15)}<g opacity=".25" fill="#FDE68A">${[[120, 30], [300, 24], [336, 90], [230, 18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>
+  ${[0, 1, 2, 3, 4].map(i => `<g transform="translate(${118 + i * 48} ${120 - [0, 10, 14, 10, 0][i]}) rotate(${-14 + i * 7})"><rect x="-25" y="-44" width="50" height="88" rx="5" fill="${i < 2 ? '#A92A35' : '#E2453F'}" stroke="#F6C760" stroke-width="2"/><path d="M-25 -40Q0 -12 25 -40" fill="none" stroke="#F6C760" stroke-width="2"/>${i < 2 ? `<path d="M-7 2v-7a7 7 0 0 1 14 0v7" fill="none" stroke="#F6E3B0" stroke-width="3.4"/><rect x="-11" y="1" width="22" height="18" rx="3.5" fill="#F6C760"/><circle cy="9" r="2.6" fill="#7A1F28"/>` : `<path d="M-13 18L-4 8L3 13L13 -2M13 -2H5M13 -2V6" fill="none" stroke="#FDE9B4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`).join('')}`);
+const artMarket = () => { const up = D.market.vnindex.chgPct >= 0, bull = at(170, 180, .95, rider('long'));
+  return art(360, 200, up ? ['#3E8FB0', '#F6D59A'] : ['#3C4B63', '#8497AE'], (up ? `<g class="spinslow" style="transform-origin:296px 58px">${Array.from({ length: 10 }, (_, i) => `<path d="M296 16V6" stroke="#FFE08A" stroke-width="5" stroke-linecap="round" transform="rotate(${i * 36} 296 58)"/>`).join('')}</g><circle cx="296" cy="58" r="30" fill="#FFE08A"/>${cloud(80, 50, .9)}`
+    : `${cloud(78, 48, 1.2, .55)}${cloud(286, 44, 1.3, .6)}<g class="rain" stroke="#CFE3F5" stroke-width="2.4" stroke-linecap="round" opacity=".75">${Array.from({ length: 22 }, (_, i) => `<path d="M${14 + i * 16} ${74 + (i * 37) % 70}l-5 14"/>`).join('')}</g>`)
+    + `<path d="M0 172Q180 160 360 172V200H0Z" fill="${up ? '#4F9A6E' : '#48665F'}"/><g opacity=".75">${candles(268, 176, 3, 26, up ? .9 : 2.1)}</g>${bull}`, up ? L('Thị trường tăng: trời nắng', 'Market up: sunny') : L('Thị trường giảm: trời mưa', 'Market down: rainy')); };
+const artRaceMini = () => art(360, 200, ['#31656B', '#E7B98C'], `<circle cx="64" cy="60" r="24" fill="#FFE3A3"/>${cloud(200, 42, .8, .6)}<path d="M0 128Q120 92 220 118T360 100V200H0Z" fill="#3F8C74"/>${peach(334, 138, .75)}<path d="M0 150H360V200H0Z" fill="#33404A"/><path d="M0 182H360" stroke="#F8E7B0" stroke-width="3" stroke-dasharray="20 14"/>${at(70, 176, .74, rider('long'))}${at(178, 176, .74, rider('office'))}${at(284, 176, .74, rider('trader'))}`);
+
+/* ---------- Bảng đua: đường đua + biểu đồ, số thật từ các sổ ---------- */
+const raceTxtC = { trader: '#F9A8D0', office: '#C4B5FD', long: '#7CE7D8' };
+function raceTrack(books, tetDays) {
+  const m = innerWidth < 768, W = m ? 440 : 1000, H = m ? 430 : 440, s = m ? .68 : .84, gap = m ? 92 : 92, y0 = m ? 208 : 222, P = books.map(b => b.pct || 0);
+  let lo = Math.min(0, ...P), hi = Math.max(0, ...P); if (hi - lo < 1) hi = lo + 1;
+  const x0 = m ? 66 : 110, x1 = m ? 262 : 760, X = p => x0 + (p - lo) / (hi - lo) * (x1 - x0);
+  const lanes = books.map((b, i) => { const y = y0 + i * gap, x = X(b.pct || 0), pw = m ? 108 : 138, px = x + (m ? 62 : 84);
+    return `<path d="M0 ${y + 10}H${W}" stroke="#F8E7B0" stroke-width="2.5" stroke-dasharray="20 16" opacity=".5"/><ellipse cx="${x}" cy="${y + 1}" rx="${64 * s}" ry="5" fill="#000" opacity=".25"/>${at(x, y, s, rider(b.key))}
+      <g transform="translate(${px} ${y - 50})"><rect width="${pw}" height="42" rx="6" fill="#1E2830"/><rect width="5" height="42" rx="2.5" fill="${BKC[b.key][0]}"/><text x="14" y="17" font-size="${m ? 12 : 13}" font-weight="600" fill="${raceTxtC[b.key]}">${esc(L(b.vi, b.en))}</text><text x="14" y="35" font-size="${m ? 16 : 18}" font-weight="700" fill="${b.pct >= 0 ? '#8BE8B2' : '#FFA89B'}">${pctTxt(b.pct)}</text></g>`; }).join('');
+  const zx = X(0), hy = y0 - 62;
+  return `<div class="rtrack">${art(W, H, ['#2C6470', '#F0BC8E'], `<circle cx="${m ? 70 : 150}" cy="62" r="30" fill="#FFE3A3"/>${cloud(W * .42, 46, .9, .75)}${cloud(W * .66, 78, .6, .5)}<g opacity=".45">${candles(m ? 20 : 40, hy + 16, m ? 12 : 24, m ? 34 : 38, 1.3)}</g>
+    <path d="M0 ${hy}Q${W * .3} ${hy - 34} ${W * .55} ${hy - 6}T${W} ${hy - 22}V${H}H0Z" fill="#3F8C74"/><path d="M0 ${hy + 22}H${W}V${H}H0Z" fill="#33404A"/>${peach(W - 44, hy + 24, m ? .95 : 1.1)}
+    ${tetDays != null ? `<g transform="translate(${W - (m ? 206 : 240)} ${m ? 18 : 24})"><rect width="${m ? 136 : 146}" height="30" rx="5" fill="#C8373B"/><text x="${m ? 68 : 73}" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#FFE9B0">${L(`Còn ${tetDays} ngày tới Tết`, `${tetDays} days to Tết`).replace(/^Còn (\d+) ngày tới Tết$/, 'Tết còn $1 ngày')}</text></g>` : ''}
+    <path d="M${zx} ${hy + 24}V${H}" stroke="#fff" stroke-width="3" stroke-dasharray="7 6" opacity=".75"/><text x="${zx + 6}" y="${H - 8}" font-size="12.5" font-weight="600" fill="#fff">${L('Vạch 0%', '0% line')}</text>${lanes}`, books.map(b => L(b.vi, b.en) + ' ' + pctTxt(b.pct)).join(', '))}</div>
+    <p class="small muted rcap">${L('Vị trí trên đường đua theo đúng % lãi/lỗ trên tiền đã nạp. Bên phải vạch 0% là lãi, bên trái là lỗ.', 'Positions follow each book’s actual return. Right of the 0% line is a gain, left is a loss.')}</p>`;
+}
+function raceChart(H0, books) {
+  const H = (H0 || []).filter(h => h && h.d); if (H.length < 2) return '';
+  const m = innerWidth < 768, W = m ? 440 : 960, Hh = m ? 270 : 300, l = m ? 36 : 44, r = m ? 118 : 128, t = 18, b = 30, all = H.flatMap(h => books.map(k => h[k.key])).filter(v => v != null);
+  let lo = Math.min(0, ...all), hi = Math.max(0, ...all); const pad = Math.max(.15, (hi - lo) * .12); lo -= pad; hi += pad;
+  const T = H.map(h => +new Date(h.d)), X = i => l + (T[i] - T[0]) / (T[T.length - 1] - T[0]) * (W - l - r), Y = v => t + (hi - v) / (hi - lo) * (Hh - t - b), step = hi - lo > 12 ? 5 : hi - lo > 5 ? 2 : hi - lo > 2.2 ? 1 : .5;
+  let grid = ''; for (let g = Math.ceil(lo / step) * step; g <= hi; g += step) grid += `<path d="M${l} ${Y(g)}H${W - r}" stroke="var(--line)" stroke-width="${Math.abs(g) < 1e-9 ? 2 : 1}" ${Math.abs(g) < 1e-9 ? '' : 'stroke-dasharray="3 5"'}/><text x="${l - 7}" y="${Y(g) + 4}" text-anchor="end" font-size="12" fill="var(--tx2)">${nf(g, step < 1 ? 1 : 0)}%</text>`;
+  const every = Math.ceil(H.length / (m ? 4 : 8)), xl = H.map((h, i) => (H.length - 1 - i) % every ? '' : `<text x="${X(i)}" y="${Hh - 8}" text-anchor="middle" font-size="12" fill="var(--tx2)">${esc(dmy(h.d).slice(0, 5))}</text>`).join('');
+  const ends = books.map(k => ({ k, v: H[H.length - 1][k.key] })).filter(x => x.v != null).map(x => ({ ...x, y: Y(x.v) })).sort((a, c) => a.y - c.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 34) ends[i].y = ends[i - 1].y + 34;
+  const over = ends.length ? Math.max(0, ends[ends.length - 1].y - (Hh - b - 14)) : 0; ends.forEach(e => { e.y -= over; });
+  const lines = books.map(k => { const pts = H.map((h, i) => h[k.key] == null ? null : [X(i), Y(h[k.key])]).filter(Boolean);
+    return `<path class="rl" d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}" fill="none" stroke="var(--c-${k.key})" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 6 : 3.4}" fill="var(--c-${k.key})"/>`).join('')}`; }).join('');
+  return `<div class="rchart"><h3>${L('Lãi/lỗ qua các phiên', 'Return by session')}</h3><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L('Biểu đồ lãi/lỗ của 3 sổ', 'Return of the 3 books')}">${grid}${xl}${lines}${ends.map(e => `<text x="${W - r + 14}" y="${e.y}" font-size="13" font-weight="600" fill="var(--tx)">${esc(L(e.k.vi, e.k.en))}</text><text x="${W - r + 14}" y="${e.y + 16}" font-size="13.5" font-weight="700" fill="var(--c-${e.k.key})">${pctTxt(e.v)}</text>`).join('')}</svg><p class="small muted" style="margin:6px 0 4px">${L('Mỗi chấm là một phiên có lưu số.', 'Each dot is a session with a saved figure.')}</p></div>`;
+}
+function decorate(page) {
+  const put = (sel, html) => { const el = $(sel); if (el && !el.querySelector('.art')) { el.classList.add('hasart'); el.insertAdjacentHTML('beforeend', `<div class="art">${html}</div>`); } };
+  if (page === 'market') put('#market .subhead', artMarket());
+  else if (page === 'folio') put('#folio .subhead', artLixi());
+  else if (page === 'pfpage') { const pf = $('#pf'); if (pf && !$('#pfpage .artband')) pf.insertAdjacentHTML('beforebegin', `<div class="artband">${artBasket()}<p>${L('Đừng bỏ hết trứng vào một giỏ. Xem thử giỏ của bạn đang ra sao.', 'Don’t put all your eggs in one basket. See how yours looks.')}</p></div>`); }
 }
 
 /* ---------- bảng mã (trang #ma đủ mã) ---------- */
@@ -1960,9 +2136,9 @@ function renderProj() {
   const tetDays = R.tet ? Math.max(0, Math.ceil((new Date(R.tet + 'T00:00:00+07:00') - Date.now()) / 864e5)) : null;
   const cls = v => v == null ? 'muted' : v >= 0 ? 'up' : 'dn';
   const rows = books.map((b, i) => `
-      <div class="rrow${i === 0 ? ' first' : ''}">
-        <div class="rk">${String(i + 1).padStart(2, '0')}</div>
-        <div><div class="nm">${esc(L(b.vi, b.en))}</div><div class="rule">${esc(L(b.ruleVi, b.ruleEn))}</div>
+      <div class="rrow" style="--c:var(--c-${esc(b.key)})">
+        <div class="rface" aria-hidden="true"><svg viewBox="-80 -146 176 150">${rider(b.key)}</svg></div>
+        <div><div class="nm">${esc(L(b.vi, b.en))}<small>${L('Hạng', 'Rank')} ${i + 1}</small></div><div class="rule">${esc(L(b.ruleVi, b.ruleEn))}</div>
           <div class="lots">${Array.from({ length: b.open || 0 }, (_, k) => '<i>' + L('Lệnh ', 'Position ') + (k + 1) + '</i>').join('') || '<i>' + L('Đang cầm tiền', 'In cash') + '</i>'}</div></div>
         <div class="money">${L('Đã nạp', 'Deposited')} <b class="num">${vnd(b.deposited)}</b><br>${L('Tài sản', 'Value')} <b class="num">${vnd(b.value)}</b>
           <div class="bar"><i style="width:${b.pct == null ? 0 : Math.abs(b.pct) / maxAbs * 100}%;${b.pct != null && b.pct < 0 ? 'background:var(--dn)' : ''}"></i></div></div>
@@ -1982,7 +2158,9 @@ function renderProj() {
         <p>${L('Ba sổ với ba tính cách: Trader đánh nhanh có cắt lỗ, Dân văn phòng nạp lương mỗi tháng, Dài hạn tích lũy và nắm giữ. Xếp hạng theo phần trăm lãi trên số tiền đã nạp.', 'Three portfolios, three temperaments: a fast Trader with a stop-loss, an Office worker adding salary monthly, and a Long-term holder. Ranked by return on money deposited.')}</p>
         <div class="pmeta"><span>${L('Cập nhật theo giá phiên', 'Prices as of')} <b>${esc(dmy(R.asOf))}</b></span>${tetDays != null ? `<span>${L('Còn', '')} <b class="num">${tetDays}</b> ${L('ngày tới Tết', 'days to Tết')}</span>` : ''}</div>
       </div></div>
-      <div class="race">${rows}</div>
+      ${raceTrack(books, tetDays)}
+      <div class="race col">${rows}</div>
+      ${raceChart(R.hist, books)}
       <div class="rsum">
         <div><div class="k">${L('Tổng đã nạp', 'Total deposited')}</div><div class="v num">${vnd(dep)}</div></div>
         <div><div class="k">${L('Tổng tài sản', 'Total value')}</div><div class="v num">${vnd(val)}</div></div>
@@ -2039,6 +2217,7 @@ function route(keepScroll) {
     top.dataset.code = R.code; nz.dataset.code = R.code;
     nz.querySelector('.t').textContent = L(`Hỏi An về ${R.code}`, `Ask An about ${R.code}`); top.textContent = L('Hỏi An', 'Ask An');
   }
+  decorate(R.page);
   if (keepScroll === true) window.scrollTo(0, y);
   else window.scrollTo(0, 0);
 }
