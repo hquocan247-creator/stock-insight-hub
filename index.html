@@ -1289,6 +1289,8 @@ function renderMethod() {
 }
 
 /* ---------- trang #danh-muc-an: 5 mã khoá, chỉ công khai kết quả cả danh mục theo tuần ---------- */
+// trong phiên: 3 mã công khai tính lãi/lỗ theo giá mới; 2 mã khoá và tổng vẫn theo giá đóng cửa
+const folioLive = F => !!(LIVE && LIVE.date > F.updated);
 function folioRows(F) {
   const pct = v => v == null ? '–' : (v > 0 ? '+' : '') + nf(v, 1) + '%', cls = v => v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : '';
   const rows = Array.isArray(F.rows) && F.rows.length ? F.rows : Array.from({ length: F.n }, () => ({ lock: true }));
@@ -1296,10 +1298,10 @@ function folioRows(F) {
     if (x.lock || !x.t) return `<div class="lk"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="blur" aria-hidden="true">●●●</span>
       <span class="fx small muted">${x.d ? L(`vào ${esc(dmy(x.d).slice(0, 5))}`, `in ${esc(dmy(x.d).slice(0, 5))}`) : ''}</span>
       <span class="fx num ${cls(x.pl)}">${x.pl != null ? pct(x.pl) : ''}</span><span aria-hidden="true">🔒</span><span class="sr">${L('đã khoá', 'locked')}</span></div>`;
-    const s = D.stocks.find(y => y.code === x.t), hs = hsOf(s);
+    const s = D.stocks.find(y => y.code === x.t), hs = hsOf(s), pl = folioLive(F) && s && s.price > 0 && x.vao > 0 ? (s.price / x.vao - 1) * 100 : x.pl;
     return `<a class="lk open" href="#tra-${esc(x.t)}"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="ftk"><b>${esc(x.t)}</b>${s && s.group !== 'khac' && gName(s.group) !== 'Khác' ? ` <span class="small muted">${esc(gName(s.group))}</span>` : ''}</span>
       <span class="fx small muted">${L(`vào ${nf(x.vao, 2)} · ${esc(dmy(x.d).slice(0, 5))}`, `in ${nf(x.vao, 2)} · ${esc(dmy(x.d).slice(0, 5))}`)}</span>
-      <span class="fx num ${cls(x.pl)}">${pct(x.pl)}</span>
+      <span class="fx num ${cls(pl)}">${pct(pl)}</span>
       <span class="fx small">${hs != null ? L(`sức khoẻ <b>${hs}</b>`, `health <b>${hs}</b>`) : ''} →</span></a>`;
   }).join('');
 }
@@ -1317,6 +1319,7 @@ function renderFolio() {
     <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
       <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn, xét lại sau mỗi phiên. 2 mã mạnh nhất chỉ gửi 1:1 qua Zalo, 3 mã còn lại công khai bên dưới.`, `The top ${F.n} names on An's private filter, equal weight, reviewed after every session. The 2 strongest are shared 1:1 on Zalo; the other 3 are public below.`)}</p></section>
     <section class="locks">${folioRows(F)}</section>
+    ${folioLive(F) ? `<p class="small muted">${L(`3 mã công khai: ${esc(mktStamp())}. 2 mã khoá và kết quả cả danh mục: theo giá đóng cửa ${esc(dmy(F.updated))}.`, `Public names: ${esc(mktStamp())}. Locked names and the portfolio total: close of ${esc(dmy(F.updated))}.`)}</p>` : ''}
     ${F.total && F.total.vni != null ? `<p class="ftot">${L(`Từ ${esc(dmy(F.since))} tới nay: danh mục <b class="num ${F.total.ret >= 0 ? 'up' : 'dn'}">${pct1(F.total.ret)}</b>, VN-Index <b class="num ${F.total.vni >= 0 ? 'up' : 'dn'}">${pct1(F.total.vni)}</b>.`, `Since ${esc(dmy(F.since))}: portfolio <b class="num">${pct1(F.total.ret)}</b>, VN-Index <b class="num">${pct1(F.total.vni)}</b>.`)}</p>` : ''}
     <div class="fmeta"><span>${L('Cập nhật theo giá đóng cửa phiên', 'Prices as of the close of')} <b>${esc(dmy(F.updated))}</b></span><span>${L('Tuần này đổi', 'Changed this week')} <b class="num">${F.changesWeek}</b> ${L('mã', 'stocks')}</span><span>${L('Bắt đầu theo dõi từ', 'Tracked since')} <b>${esc(dmy(F.since))}</b></span></div>
     <section class="fres">${W ? `
@@ -2047,6 +2050,7 @@ async function livePull() {
   } catch (e) { /* mạng lỗi: giữ số cũ */ }
 }
 function liveApply(j) {
+  if (j && !j.date && j.i && j.i.VNINDEX) j.date = j.i.VNINDEX[3] || '';
   if (!j || !j.s || !j.date || j.date < D.lastSession) return;
   let n = 0;
   D.stocks.forEach(s => { const q = j.s[s.code]; if (!q || !(q[0] > 0)) return; s.price = q[0] / 1000; s.chg = q[1] / 1000; s.chgPct = q[2]; s.vol = q[3]; n++; });
@@ -2064,7 +2068,8 @@ function liveRefresh() {
   if (a && a.matches && a.matches('input, textarea, select')) return;        // khách đang gõ: để lần sau
   if (!$('#copybox').hidden) return;
   const R = parseHash();
-  if (R.page === 'home' || R.page === 'market' || R.page === 'all') { route(true); return; }
+  if (R.page === 'home' || R.page === 'market' || R.page === 'all' || R.page === 'folio') { route(true); return; }
+  if (R.page === 'pfpage') { const o = $('#ccOut'); if (o && o.innerHTML.trim()) o.innerHTML = ccResult(); return; }
   if (R.page === 'stock') {
     const s = D.stocks.find(x => x.code === R.code), px = $('#spx'), ch = $('#sch'); if (!s || !px || !ch) return;
     const c = cls(s.chg, s.chgPct);
