@@ -807,6 +807,10 @@ img.avatar{object-fit:cover;padding:0;display:block}
 @media (max-width:767px){.books3 svg{height:78px}.qrider{width:150px;height:128px}}
 .artband p{background:none;z-index:1}
 .artband .artsvg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.fpick{margin:22px 0 10px;font-size:15px}.fpick span{color:var(--tx2)}
+.ftoday{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:4px}
+.ftoday b{display:block;font-size:17px}.ftoday span{font-size:14.5px;color:var(--tx2)}.ftoday .btn{flex:none;margin:0}
+@media (max-width:767px){.ftoday{flex-direction:column;align-items:stretch}.ftoday .btn{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -1394,10 +1398,18 @@ function folioHist(F) {
     </tbody></table></div>
     <p class="small muted">${L('Giá vào và giá rời là giá đóng cửa của phiên đó. Chưa trừ phí, thuế.', 'In and out prices are that session’s close. Before fees and taxes.')}</p></section>`;
 }
+// trạng thái chốt danh sách theo giờ VN: 'done' phiên hôm nay đã chốt · 'live' đang trong ngày giao dịch, chưa chốt · 'wait' ngoài giờ/ngày nghỉ
+function folioState(F) {
+  const t = new Date(Date.now() + 7 * 36e5), day = t.toISOString().slice(0, 10), h = t.getUTCHours() + t.getUTCMinutes() / 60, dow = t.getUTCDay();
+  const P = F.pick || { d: F.updated, at: null };
+  const open = LIVE ? LIVE.date === day : dow >= 1 && dow <= 5 && h >= 9;
+  return { d: P.d, at: P.at && P.at.slice(0, 10) === P.d ? P.at.slice(11, 16) : '', st: P.d === day ? 'done' : open ? 'live' : 'wait', late: h >= 16 };
+}
 function renderFolio() {
   const F = D.folio, pct1 = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
-  const msg = 'Chào An, mình muốn nhận danh mục khuyến nghị tuần này.';
-  const cta = `<a class="btn hot bigbtn js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-pos="danh-muc-an" data-msg="${esc(msg)}">${L('Nhắn An nhận danh mục tuần này', "Message An for this week's list")}</a>`;
+  const S = F && F.n ? folioState(F) : null, td = S && S.st === 'live';
+  const msg = td ? 'Chào An, mình muốn xem danh mục khuyến nghị hôm nay.' : 'Chào An, mình muốn xem đủ 5 mã trong danh mục khuyến nghị.';
+  const cta = `<a class="btn hot bigbtn js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-pos="danh-muc-an" data-msg="${esc(msg)}">${td ? L('Nhắn An xem danh mục hôm nay', "Message An for today's list") : L('Nhắn An xem đủ 5 mã', 'Message An for all 5 names')}</a>`;
   if (!CFG.showFolio || !F || !F.n) {
     $('#folio').innerHTML = `${backBtn()}<section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
       <p class="lead">${L('Danh mục đang được chuẩn bị. Bạn nhắn An để nhận ngay khi có.', 'The list is being prepared. Message An to get it first.')}</p>${cta}</section>`;
@@ -1407,12 +1419,15 @@ function renderFolio() {
   $('#folio').innerHTML = `${backBtn()}
     <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
       <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn. 2 mã mạnh nhất chỉ gửi 1:1 qua Zalo, 3 mã còn lại công khai bên dưới.`, `The top ${F.n} names on An's private filter, equal weight. The 2 strongest are shared 1:1 on Zalo; the other 3 are public below.`)}</p></section>
+    <p class="fpick"><b>${L(`Danh sách chốt ${S.at ? esc(S.at) + ' ' : ''}ngày ${esc(dmy(S.d))}.`, `List set ${S.at ? esc(S.at) + ', ' : ''}${esc(dmy(S.d))}.`)}</b>${td ? ` <span>${S.late ? L('Danh sách hôm nay chưa chốt.', "Today's list is not set yet.") : L('Danh sách hôm nay chốt sau 15:45.', "Today's list is set after 15:45.")}</span>` : ''}</p>
     <section class="locks">${folioRows(F)}</section>
+    <section class="ftoday"><div><b>${td ? L('Muốn xem danh sách hôm nay?', "Want today's list?") : L('Muốn xem cả 2 mã đang khoá?', 'Want the 2 locked names?')}</b><span>${td ? L('Trong ngày thứ hạng còn thay đổi. An gửi riêng danh sách An đang theo dõi.', 'Ranks still move during the day. An shares the working list 1:1.') : L('An gửi riêng qua Zalo, kèm lý do từng mã.', 'An shares them 1:1 on Zalo, with the reasons.')}</span></div>${cta}</section>
     ${folioLive(F) ? `<p class="small muted">${L(`3 mã công khai: ${esc(mktStamp())}. 2 mã khoá và kết quả cả danh mục: theo giá đóng cửa ${esc(dmy(F.updated))}.`, `Public names: ${esc(mktStamp())}. Locked names and the portfolio total: close of ${esc(dmy(F.updated))}.`)}</p>` : ''}
     ${F.total && F.total.vni != null ? `<p class="ftot">${L(`Từ ${esc(dmy(F.since))} tới nay: danh mục <b class="num ${F.total.ret >= 0 ? 'up' : 'dn'}">${pct1(F.total.ret)}</b>, VN-Index <b class="num ${F.total.vni >= 0 ? 'up' : 'dn'}">${pct1(F.total.vni)}</b>.`, `Since ${esc(dmy(F.since))}: portfolio <b class="num">${pct1(F.total.ret)}</b>, VN-Index <b class="num">${pct1(F.total.vni)}</b>.`)}</p>` : ''}
     <div class="fhow"><b>${L('Danh mục cập nhật thế nào?', 'How is this updated?')}</b><ul>
       <li>${L('Trong phiên: danh sách mã giữ nguyên, chỉ giá và lãi/lỗ của 3 mã công khai chạy theo thị trường.', 'During the session: the list stays fixed; only prices and P/L of the 3 public names move.')}</li>
-      <li>${L('Sau giờ đóng cửa: bộ lọc xếp hạng lại. Mã còn trong 5 hạng đầu được giữ, kèm giá vào cũ.', 'After the close: the filter re-ranks. Names still in the top 5 stay, with their original in price.')}</li>
+      <li>${L('Sau 15:45: chốt 5 mã mới, mỗi phiên một lần. Mã còn trong 5 hạng đầu được giữ, kèm giá vào cũ.', 'After 15:45: the new 5 are set, once per session. Names still in the top 5 stay, with their original in price.')}</li>
+      <li>${L('Hôm nào An chưa chốt thì trang giữ danh sách cũ và ghi rõ ngày chốt.', 'If An has not set a new list, the old one stays, with its date shown.')}</li>
       <li>${L('Mã tụt khỏi 5 hạng đầu thì rời danh mục và được ghi vào bảng “Đã từng khuyến nghị” bên dưới.', 'Names that drop out leave the list and are logged under “Past recommendations” below.')}</li></ul></div>
     <div class="fmeta"><span>${L('Cập nhật theo giá đóng cửa phiên', 'Prices as of the close of')} <b>${esc(dmy(F.updated))}</b></span><span>${L('Tuần này đổi', 'Changed this week')} <b class="num">${F.changesWeek}</b> ${L('mã', 'stocks')}</span><span>${L('Bắt đầu theo dõi từ', 'Tracked since')} <b>${esc(dmy(F.since))}</b></span></div>
     <section class="fres">${W ? `
@@ -1421,7 +1436,7 @@ function renderFolio() {
       <p class="small muted" style="grid-column:1/-1;margin:0">${L(`Tính từ ${esc(dmy(F.since))} tới phiên ${esc(dmy(W.asOf))}, chốt mỗi cuối tuần, làm tròn. Chưa trừ phí, thuế. Kết quả đã qua không bảo đảm kết quả sau này.`, `From ${esc(dmy(F.since))} to ${esc(dmy(W.asOf))}, closed each week, rounded. Before fees and taxes. Past results do not guarantee future ones.`)}</p>`
       : `<p style="grid-column:1/-1;margin:0">${L(`Kết quả tuần đầu sẽ chốt vào cuối tuần này. Số được tính thật từ ngày ${esc(dmy(F.since))}, không dùng số chạy thử quá khứ.`, `The first weekly result closes at the end of this week. Counted live from ${esc(dmy(F.since))}, no back-tested numbers.`)}</p>`}</section>
     ${folioHist(F)}
-    <section>${cta}<p class="small muted" style="margin-top:10px">${L('Bấm nút: câu nhắn được copy sẵn, Zalo mở ra, bạn dán và gửi là xong.', 'Tap: the message is copied, Zalo opens, paste and send.')}</p></section>`;
+`;
 }
 
 /* ---------- trang #danh-muc: kiểm tra cơ cấu (xem nhanh miễn phí, phương án chi tiết qua Zalo) ----------
