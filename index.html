@@ -2297,7 +2297,30 @@ function liveRefresh() {
   }
 }
 setInterval(() => { if (inSession()) livePull(); }, 60 * 1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && inSession()) livePull(); });
+/* Trang để mở lâu: 5 phút/lần hỏi lại danh mục, điểm sức khoẻ, Bảng đua (không đổi thì máy chủ trả lời rỗng, gần như không tốn dữ liệu).
+   Quay lại từ tab khác thì cập nhật ngay, kể cả ngoài giờ giao dịch. Khách đang gõ hoặc đang làm quiz thì không vẽ lại. */
+let dataAt = Date.now(), dataBusy = false, dataWait = false;
+const canRedraw = () => { const a = document.activeElement; return !(a && a.matches && a.matches('input, textarea, select')) && $('#copybox').hidden; };
+async function dataPull(gap) {
+  if (!D || dataBusy || document.hidden || (!dataWait && Date.now() - dataAt < gap)) return;
+  dataBusy = true;
+  try {
+    const R = parseHash(), get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null);
+    const [d, p] = await Promise.all([get('data.json'), PJ ? get('projects.json') : null]);
+    dataAt = Date.now();
+    const newD = d && Array.isArray(d.stocks) && d.market && (d.generatedAt !== D.generatedAt || JSON.stringify(d.folio) !== JSON.stringify(D.folio));
+    const newP = p && p.race && JSON.stringify(p) !== JSON.stringify(PJ);
+    if (!newD && !newP) { dataWait = false; return; }
+    if (!canRedraw()) { dataWait = true; return; }   // khách đang gõ: lượt sau thử lại
+    dataWait = false;
+    if (newP) PJ = p;
+    if (newD) { D = d; LIVE = null; }
+    if (R.page === 'proj' ? newP : newD && ['home', 'market', 'all', 'folio'].includes(R.page)) route(true);
+    if (newD) await livePull();
+  } catch (e) { /* mạng lỗi: giữ số cũ */ } finally { dataBusy = false; }
+}
+setInterval(() => dataPull(5 * 60 * 1000 - 5000), 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { livePull(); dataPull(60 * 1000); } });
 
 /* ---------- tải dữ liệu ---------- */
 (async () => {
