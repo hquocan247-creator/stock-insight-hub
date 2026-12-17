@@ -1,6 +1,6 @@
 {
   "race": {
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-17",
     "tet": "2027-02-06",
     "books": [
       {
@@ -8,7 +8,7 @@
         "vi": "Trader",
         "en": "Trader",
         "deposited": 100000000,
-        "value": 100046595,
+        "value": 99326595,
         "open": 3,
         "ruleVi": "Cắt lỗ khi giảm 7% so với giá vốn, mỗi lệnh giữ tối đa 10 phiên.",
         "ruleEn": "Cuts a position at −7% from cost; each trade is held for at most 10 sessions."
@@ -18,7 +18,7 @@
         "vi": "Dân văn phòng",
         "en": "Office worker",
         "deposited": 15000000,
-        "value": 15109435,
+        "value": 15079435,
         "open": 2,
         "ruleVi": "Bắt đầu từ 0 đồng, nạp lương vào ngày 5 mỗi tháng.",
         "ruleEn": "Starts from zero and adds salary on the 5th of each month."
@@ -28,13 +28,13 @@
         "vi": "Dài hạn",
         "en": "Long-term",
         "deposited": 100000000,
-        "value": 101415510,
+        "value": 101315510,
         "open": 3,
         "ruleVi": "Tích lũy dần doanh nghiệp tốt và nắm giữ dài.",
         "ruleEn": "Accumulates solid companies slowly and holds them."
       }
     ],
-    "updatedAt": "2026-12-16T14:50:18+07:00",
+    "updatedAt": "2026-12-17T11:01:26+07:00",
     "hist": [
       {
         "d": "2026-12-07",
@@ -65,6 +65,12 @@
         "trader": 0.05,
         "office": 0.73,
         "long": 1.42
+      },
+      {
+        "d": "2026-12-17",
+        "trader": -0.67,
+        "office": 0.53,
+        "long": 1.32
       }
     ]
   }
