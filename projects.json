@@ -28,13 +28,13 @@
         "vi": "Dài hạn",
         "en": "Long-term",
         "deposited": 100000000,
-        "value": 101315510,
+        "value": 101340510,
         "open": 3,
         "ruleVi": "Tích lũy dần doanh nghiệp tốt và nắm giữ dài.",
         "ruleEn": "Accumulates solid companies slowly and holds them."
       }
     ],
-    "updatedAt": "2026-12-17T11:01:26+07:00",
+    "updatedAt": "2026-12-17T11:02:33+07:00",
     "hist": [
       {
         "d": "2026-12-07",
@@ -70,7 +70,7 @@
         "d": "2026-12-17",
         "trader": -0.67,
         "office": 0.53,
-        "long": 1.32
+        "long": 1.34
       }
     ]
   }
