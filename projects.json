@@ -8,7 +8,7 @@
         "vi": "Trader",
         "en": "Trader",
         "deposited": 100000000,
-        "value": 99386595,
+        "value": 99436595,
         "open": 3,
         "ruleVi": "Cắt lỗ khi giảm 7% so với giá vốn, mỗi lệnh giữ tối đa 10 phiên.",
         "ruleEn": "Cuts a position at −7% from cost; each trade is held for at most 10 sessions."
@@ -34,7 +34,7 @@
         "ruleEn": "Accumulates solid companies slowly and holds them."
       }
     ],
-    "updatedAt": "2026-12-17T14:02:05+07:00",
+    "updatedAt": "2026-12-17T14:08:27+07:00",
     "hist": [
       {
         "d": "2026-12-07",
@@ -68,7 +68,7 @@
       },
       {
         "d": "2026-12-17",
-        "trader": -0.61,
+        "trader": -0.56,
         "office": 0.13,
         "long": 1.04
       }
