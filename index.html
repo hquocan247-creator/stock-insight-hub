@@ -811,6 +811,7 @@ img.avatar{object-fit:cover;padding:0;display:block}
 .ftoday{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:4px}
 .ftoday b{display:block;font-size:17px}.ftoday span{font-size:14.5px;color:var(--tx2)}.ftoday .btn{flex:none;margin:0}
 @media (max-width:767px){.ftoday{flex-direction:column;align-items:stretch}.ftoday .btn{width:100%;text-align:center}}
+.fnote{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--hot);background:color-mix(in srgb,var(--hot) 8%,transparent);border-radius:4px;font-size:14.5px;color:var(--tx2)}
 </style>
 </head>
 <body>
@@ -1339,7 +1340,7 @@ function renderHome(lookCode) {
         <p>${L('Nhập mã và giá mua, xem điểm sức khoẻ cả danh mục và những điểm nên xem lại.', 'Enter tickers and buy prices, see the portfolio health score and what to review.')}</p><span class="go">→</span></a>
       ${CFG.showFolio ? `<a class="way" href="#danh-muc-an"><div class="wart">${artLixi()}</div><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div>
         <h3>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h3>
-        <p>${L('Kết quả cả danh mục so với VN-Index, cập nhật mỗi tuần.', 'Whole-portfolio result versus the VN-Index, updated weekly.')}</p><span class="go">→</span></a>` : ''}
+        <p>${D.folio && D.folio.rule === 't2' ? L('Lãi/lỗ từng mã tính như mua thật theo T+2, so với VN-Index.', 'Per-name P/L counted like a real trade with T+2, versus the VN-Index.') : L('Kết quả cả danh mục so với VN-Index, cập nhật mỗi tuần.', 'Whole-portfolio result versus the VN-Index, updated weekly.')}</p><span class="go">→</span></a>` : ''}
     </section>
 
     <nav class="more4" aria-label="${L('Xem thêm', 'More')}">
@@ -1406,6 +1407,7 @@ function folioState(F) {
   return { d: P.d, at: P.at && P.at.slice(0, 10) === P.d ? P.at.slice(11, 16) : '', st: P.d === day ? 'done' : open ? 'live' : 'wait', late: h >= 16 };
 }
 function renderFolio() {
+  if (CFG.showFolio && D.folio && D.folio.rule === 't2' && D.folio.n) return renderFolioT2();
   const F = D.folio, pct1 = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
   const S = F && F.n ? folioState(F) : null, td = S && S.st === 'live';
   const msg = td ? 'Chào An, mình muốn xem danh mục khuyến nghị hôm nay.' : 'Chào An, mình muốn xem đủ 5 mã trong danh mục khuyến nghị.';
@@ -1419,6 +1421,7 @@ function renderFolio() {
   $('#folio').innerHTML = `${backBtn()}
     <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
       <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, chia đều vốn. 2 mã mạnh nhất chỉ gửi 1:1 qua Zalo, 3 mã còn lại công khai bên dưới.`, `The top ${F.n} names on An's private filter, equal weight. The 2 strongest are shared 1:1 on Zalo; the other 3 are public below.`)}</p></section>
+    <p class="fnote">⚠️ ${L('Danh sách do bộ lọc chọn tự động theo số liệu, chưa xét thanh khoản hay mức độ quen thuộc của doanh nghiệp. Vì vậy có thể có mã giao dịch ít hoặc ít người biết tới. Bạn cân nhắc kỹ, hoặc nhắn An trước khi xuống tiền.', 'The list is picked automatically from the numbers and does not check liquidity or how well known a company is. Some names may trade thinly or be little known. Weigh them carefully, or message An before you invest.')}</p>
     <p class="fpick"><b>${L(`Danh sách chốt ${S.at ? esc(S.at) + ' ' : ''}ngày ${esc(dmy(S.d))}.`, `List set ${S.at ? esc(S.at) + ', ' : ''}${esc(dmy(S.d))}.`)}</b>${td ? ` <span>${S.late ? L('Danh sách hôm nay chưa chốt.', "Today's list is not set yet.") : L('Danh sách hôm nay chốt sau 15:45.', "Today's list is set after 15:45.")}</span>` : ''}</p>
     <section class="locks">${folioRows(F)}</section>
     <section class="ftoday"><div><b>${td ? L('Muốn xem danh sách hôm nay?', "Want today's list?") : L('Muốn xem cả 2 mã đang khoá?', 'Want the 2 locked names?')}</b><span>${td ? L('Trong ngày thứ hạng còn thay đổi. An gửi riêng danh sách An đang theo dõi.', 'Ranks still move during the day. An shares the working list 1:1.') : L('An gửi riêng qua Zalo, kèm lý do từng mã.', 'An shares them 1:1 on Zalo, with the reasons.')}</span></div>${cta}</section>
@@ -1813,6 +1816,79 @@ function decorate(page) {
   if (page === 'market') put('#market .subhead', artMarket());
   else if (page === 'folio') put('#folio .subhead', artLixi());
   else if (page === 'pfpage') { const pf = $('#pf'); if (pf && !$('#pfpage .artband')) pf.insertAdjacentHTML('beforebegin', `<div class="artband">${artBasket()}<p>${L('Đừng bỏ hết trứng vào một giỏ. Xem thử giỏ của bạn đang ra sao.', 'Don’t put all your eggs in one basket. See how yours looks.')}</p></div>`); }
+}
+
+/* ---------- danh mục tính theo T+2 (18/12): mua giá mở cửa phiên sau ngày chốt, hàng về chiều T+2 ---------- */
+const dm5 = d => esc(dmy(d).slice(0, 5));
+const pctS = v => v == null ? '–' : (v > 0 ? '+' : '') + nf(v, 1) + '%', clsS = v => v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : '';
+// mã công khai đã mua: trong phiên tính theo giá đang chạy; mã khoá và mã chưa mua giữ số đóng cửa
+function t2pl(x, F) {
+  if (x.lock || !x.t || x.vao == null) return x.pl;
+  const s = D.stocks.find(y => y.code === x.t);
+  return folioLive(F) && s && s.price > 0 ? (s.price / x.vao - 1) * 100 : x.pl;
+}
+function t2buy(x, F) {
+  if (x.vao == null && x.pl == null) return LIVE && LIVE.date === x.buy ? L(`mua giá mở cửa hôm nay ${dm5(x.buy)}`, `bought at today's open, ${dm5(x.buy)}`) : L(`mua giá mở cửa ${dm5(x.buy)}`, `buy at the ${dm5(x.buy)} open`);
+  return (x.vao != null ? L(`mua ${nf(x.vao, 2)} · ${dm5(x.buy)}`, `in ${nf(x.vao, 2)} · ${dm5(x.buy)}`) : L(`mua ${dm5(x.buy)}`, `in ${dm5(x.buy)}`))
+    + (x.due > F.updated ? L(` · hàng về chiều ${dm5(x.due)}`, ` · shares arrive ${dm5(x.due)} pm`) : '');
+}
+function t2cell(x, F) {
+  if (x.vao == null && x.pl == null) return `<span class="fx small" style="color:var(--tx3)">${L('chờ mua', 'to buy')}</span>`;
+  const pl = t2pl(x, F); return `<span class="fx num ${clsS(pl)}">${pctS(pl)}</span>`;
+}
+function t2Rows(F) {
+  return F.rows.map((x, i) => {
+    if (x.lock || !x.t) return `<div class="lk"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="blur" aria-hidden="true">●●●</span>
+      <span class="fx small muted">${t2buy(x, F)}</span>${t2cell(x, F)}<span aria-hidden="true">🔒</span><span class="sr">${L('đã khoá', 'locked')}</span></div>`;
+    const s = D.stocks.find(y => y.code === x.t), hs = hsOf(s);
+    return `<a class="lk open" href="#tra-${esc(x.t)}"><span class="no">${L('Mã', 'Stock')} #${i + 1}</span><span class="ftk"><b>${esc(x.t)}</b>${s && s.group !== 'khac' && gName(s.group) !== 'Khác' ? ` <span class="small muted">${esc(gName(s.group))}</span>` : ''}</span>
+      <span class="fx small muted">${t2buy(x, F)}</span>${t2cell(x, F)}
+      <span class="fx small">${hs != null ? L(`sức khoẻ <b>${hs}</b>`, `health <b>${hs}</b>`) : ''} →</span></a>`;
+  }).join('');
+}
+const t2tk = x => x.lock || !x.t ? `🔒 <span class="small muted">${L('đang khoá', 'locked')}</span>` : `<a href="#tra-${esc(x.t)}"><b>${esc(x.t)}</b></a>`;
+function t2List(F) {
+  const X = F.list || [], head = `<h2>${L('Các mã đã vào danh mục', 'Every name on the list')}</h2>`;
+  if (!X.length) return '';
+  const now = x => { if (x.lock || !x.t || x.vao == null) return x.now; const s = D.stocks.find(y => y.code === x.t); return folioLive(F) && s && s.price > 0 ? (s.price / x.vao - 1) * 100 : x.now; };
+  const pend = t => `<span class="small" style="color:var(--tx3)">${t}</span>`;
+  return `<section class="fhist">${head}
+    <div class="tblw"><table class="tbl cctbl"><thead><tr><th>${L('Mã', 'Ticker')}</th><th class="n">${L('Vào danh mục', 'Added')}</th><th class="n">${L('Lãi/lỗ ngày hàng về', 'P/L when shares arrive')}</th><th class="n">${L('Rớt khỏi danh mục', 'Dropped')}</th><th class="n">${L('Lãi/lỗ tới hôm nay', 'P/L to date')}</th></tr></thead><tbody>
+    ${X.map(x => { const n = now(x); return `<tr><td>${t2tk(x)}</td>
+      <td class="n num">${dm5(x.d)}<span class="small muted hd">${x.vao != null ? L(`mua ${nf(x.vao, 2)}`, `in ${nf(x.vao, 2)}`) : x.lock && x.buy <= F.updated ? L(`mua ${dm5(x.buy)}`, `in ${dm5(x.buy)}`) : L(`mua mở cửa ${dm5(x.buy)}`, `buy at ${dm5(x.buy)} open`)}</span></td>
+      <td class="n num ${clsS(x.ve)}">${x.ve != null ? `<b>${pctS(x.ve)}</b><span class="small muted hd">${dm5(x.due)}</span>` : pend(L(`về chiều ${dm5(x.due)}`, `arrive ${dm5(x.due)}`))}</td>
+      <td class="n num">${x.out ? dm5(x.out) : pend(L('còn trong danh mục', 'still listed'))}</td>
+      <td class="n num ${clsS(n)}">${n != null ? pctS(n) : pend(L('chờ mua', 'to buy'))}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="small muted">${L(`Lãi/lỗ tính từ giá mua (giá mở cửa phiên sau ngày vào danh mục). “Ngày hàng về”: theo giá đóng cửa chiều hôm hàng về, sớm nhất bán được. “Tới hôm nay”: theo giá phiên gần nhất, cho người vẫn còn cầm. Chưa trừ phí, thuế.`, `P/L from the buy price (next open after the list date). “When shares arrive”: that afternoon's close, the earliest you can sell. “To date”: latest price, for those still holding. Before fees and taxes.`)}</p></section>`;
+}
+function t2Total(F) {
+  const T = F.total || {};
+  if (!T.n) return `<p class="ftot">${L(`Chưa có mã nào về hàng. Kết quả tính thật từ ${esc(dmy(F.since))}, không dùng số chạy thử quá khứ.`, `No completed trades yet. Counted live from ${esc(dmy(F.since))}, no back-tested numbers.`)}</p>`;
+  return `<p class="ftot">${L(`Từ ${esc(dmy(F.since))}: <b>${T.n}</b> mã đã về hàng, ${T.up} lãi, ${T.dn} lỗ. Lãi/lỗ ngày hàng về trung bình <b class="num ${clsS(T.avg)}">${pctS(T.avg)}</b> mỗi mã.`, `Since ${esc(dmy(F.since))}: <b>${T.n}</b> names settled, ${T.up} up, ${T.dn} down, average P/L on arrival <b class="num ${clsS(T.avg)}">${pctS(T.avg)}</b>.`)}${T.vni != null ? L(` VN-Index trong đúng các khoảng thời gian đó: <b class="num ${clsS(T.vni)}">${pctS(T.vni)}</b>.`, ` VN-Index over the same periods: <b class="num ${clsS(T.vni)}">${pctS(T.vni)}</b>.`) : ''}</p>`;
+}
+function renderFolioT2() {
+  const F = D.folio, S = folioState(F), td = S.st === 'live';
+  const msg = td ? 'Chào An, mình muốn xem danh mục khuyến nghị hôm nay.' : 'Chào An, mình muốn xem đủ 5 mã trong danh mục khuyến nghị.';
+  const cta = `<a class="btn hot bigbtn js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-pos="danh-muc-an" data-msg="${esc(msg)}">${td ? L('Nhắn An xem danh mục hôm nay', "Message An for today's list") : L('Nhắn An xem đủ 5 mã', 'Message An for all 5 names')}</a>`;
+  $('#folio').innerHTML = `${backBtn()}
+    <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
+      <p class="lead">${L(`${F.n} mã đứng đầu bộ lọc riêng của An, mỗi mã cùng một số tiền. 2 mã mạnh nhất chỉ gửi 1:1 qua Zalo, 3 mã còn lại công khai bên dưới.`, `The top ${F.n} names on An's private filter, the same amount in each. The 2 strongest are shared 1:1 on Zalo; the other 3 are public below.`)}</p></section>
+    <p class="fnote">⚠️ ${L('Danh sách do bộ lọc chọn tự động theo số liệu, chưa xét thanh khoản hay mức độ quen thuộc của doanh nghiệp. Vì vậy có thể có mã giao dịch ít hoặc ít người biết tới. Bạn cân nhắc kỹ, hoặc nhắn An trước khi xuống tiền.', 'The list is picked automatically from the numbers and does not check liquidity or how well known a company is. Some names may trade thinly or be little known. Weigh them carefully, or message An before you invest.')}</p>
+    <p class="fpick"><b>${L(`Danh sách chốt ${S.at ? esc(S.at) + ' ' : ''}ngày ${esc(dmy(S.d))}.`, `List set ${S.at ? esc(S.at) + ', ' : ''}${esc(dmy(S.d))}.`)}</b>${td ? ` <span>${S.late ? L('Danh sách hôm nay chưa chốt.', "Today's list is not set yet.") : L('Danh sách hôm nay chốt sau 15:45.', "Today's list is set after 15:45.")}</span>` : ''}</p>
+    <section class="locks">${t2Rows(F)}</section>
+    <section class="ftoday"><div><b>${td ? L('Muốn xem danh sách hôm nay?', "Want today's list?") : L('Muốn xem cả 2 mã đang khoá?', 'Want the 2 locked names?')}</b><span>${td ? L('Trong ngày thứ hạng còn thay đổi. An gửi riêng danh sách An đang theo dõi.', 'Ranks still move during the day. An shares the working list 1:1.') : L('An gửi riêng qua Zalo, kèm lý do từng mã.', 'An shares them 1:1 on Zalo, with the reasons.')}</span></div>${cta}</section>
+    ${folioLive(F) ? `<p class="small muted">${L(`Mã công khai: ${esc(mktStamp())}. Mã khoá và các con số tổng: theo giá đóng cửa ${esc(dmy(F.updated))}.`, `Public names: ${esc(mktStamp())}. Locked names and totals: close of ${esc(dmy(F.updated))}.`)}</p>` : ''}
+    ${t2Total(F)}
+    <div class="fhow"><b>${L('Kết quả được tính thế nào?', 'How results are counted')}</b><ul>
+      <li>${L('Sau 15:45 mỗi phiên, An chốt 5 mã đứng đầu. Trong phiên danh sách giữ nguyên.', 'After 15:45 each session An sets the top 5. The list does not change during the session.')}</li>
+      <li>${L('Mua theo giá mở cửa phiên kế tiếp, vì danh sách ra sau giờ đóng cửa.', 'Bought at the next session’s open, since the list comes out after the close.')}</li>
+      <li>${L('Hàng về chiều T+2. Cột “Lãi/lỗ ngày hàng về” là kết quả nếu bán ngay chiều hôm đó, sớm nhất có thể. Mã rớt khỏi danh mục trước ngày hàng về thì vẫn phải cầm tới ngày đó.', 'Shares arrive on the afternoon of T+2. A name that drops out is sold at the next open if the shares are in; otherwise it is held until they arrive and sold at that day’s close.')}</li>
+      <li>${L('Cột “Lãi/lỗ tới hôm nay” dành cho người vẫn còn cầm, tính theo giá phiên gần nhất.', '“P/L to date” is for those still holding, at the latest price.')}</li>
+      <li>${L('Vì phải chờ hàng về, có lúc số mã đang cầm nhiều hơn 5.', 'Because of T+2, at times more than 5 names are held.')}</li></ul></div>
+    ${t2List(F)}
+    <p class="small muted">${L('Kết quả đã qua không bảo đảm kết quả sau này.', 'Past results do not guarantee future ones.')}</p>
+`;
 }
 
 /* ---------- bảng mã (trang #ma đủ mã) ---------- */
