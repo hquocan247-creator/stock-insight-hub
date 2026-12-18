@@ -4,5 +4,5 @@
   "showFolio": true,
   "identity": { "showEmployer": true, "employerName": "", "licenseNo": "", "photo": "an.jpg" },
   "showChallengeLink": true,
-  "analytics": { "enabled": false, "umamiWebsiteId": "" }
+  "analytics": { "enabled": true, "umamiWebsiteId": "19c4a5dc-58eb-4674-8c0c-03e33adf2d57" }
 }
