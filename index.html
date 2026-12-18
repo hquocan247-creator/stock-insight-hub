@@ -1341,7 +1341,7 @@ function renderHome(lookCode) {
         <p>${L('Nhập mã và giá mua, xem điểm sức khoẻ cả danh mục và những điểm nên xem lại.', 'Enter tickers and buy prices, see the portfolio health score and what to review.')}</p><span class="go">→</span></a>
       ${CFG.showFolio ? `<a class="way" href="#danh-muc-an"><div class="wart">${artLixi()}</div><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div>
         <h3>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h3>
-        <p>${D.folio && D.folio.rule === '2p' ? L('Chỉ gồm mã đứng top 5 hai phiên liền. Lãi hay lỗ đều ghi.', 'Only names in the top 5 two sessions running. Gains and losses both shown.') : D.folio && D.folio.rule === 't2' ? L('Lãi/lỗ từng mã tính như mua thật theo T+2, so với VN-Index.', 'Per-name P/L counted like a real trade with T+2, versus the VN-Index.') : L('Kết quả cả danh mục so với VN-Index, cập nhật mỗi tuần.', 'Whole-portfolio result versus the VN-Index, updated weekly.')}</p><span class="go">→</span></a>` : ''}
+        <p>${D.folio && D.folio.rule === '2p' ? L('Chỉ gồm mã lọt top 5 hai lần trong 4 phiên. Lãi hay lỗ đều ghi.', 'Only names in the top 5 twice within 4 sessions. Gains and losses both shown.') : D.folio && D.folio.rule === 't2' ? L('Lãi/lỗ từng mã tính như mua thật theo T+2, so với VN-Index.', 'Per-name P/L counted like a real trade with T+2, versus the VN-Index.') : L('Kết quả cả danh mục so với VN-Index, cập nhật mỗi tuần.', 'Whole-portfolio result versus the VN-Index, updated weekly.')}</p><span class="go">→</span></a>` : ''}
     </section>
 
     <nav class="more4" aria-label="${L('Xem thêm', 'More')}">
@@ -1894,6 +1894,7 @@ function renderFolioT2() {
 }
 
 /* ---------- danh mục luật 2 phiên (18/12): top 5 chiều phiên trước + còn top 5 lúc 13:00 phiên này ---------- */
+const P2_BACK = '2026-12-18';   // các lượt tới ngày này được tính lại từ danh sách đã lưu
 function p2now(x, F) {
   if (x.lock || !x.t) return x.now;
   const s = D.stocks.find(y => y.code === x.t);
@@ -1915,7 +1916,7 @@ function p2List(F) {
   return `<section class="fhist"><h2>${L('Lịch sử khuyến nghị', 'Recommendation history')}</h2>
     <div class="tblw"><table class="tbl cctbl p2tb"><thead><tr><th>${L('Mã', 'Ticker')}</th><th class="n">${L('Ngày khuyến nghị', 'Date')}</th><th class="n">${L('Giá vào', 'Entry price')}</th><th class="n">${L('Lãi/lỗ T+2', 'P/L at T+2')}</th><th class="n">${L('Lãi/lỗ hiện tại', 'P/L now')}</th></tr></thead><tbody>
     ${F.list.map(x => { const n = p2now(x, F); return `<tr><td>${t2tk(x)}${x.out ? `<span class="small muted hd">${L(`rớt ${dm5(x.out)}`, `dropped ${dm5(x.out)}`)}</span>` : ''}</td>
-      <td class="n num">${dm5(x.d)}<span class="small muted hd">${esc(x.at)}</span></td>
+      <td class="n num">${dm5(x.d)}<span class="small muted hd">${x.d <= P2_BACK ? L('tính lại', 'recomputed') : esc(x.at)}</span></td>
       <td class="n num">${x.lock ? '🔒' : nf(x.vao, 2)}</td>
       <td class="n num ${clsS(x.ve)}">${x.ve != null ? `<b>${pctS(x.ve)}</b><span class="small muted hd">${dm5(x.due)}</span>` : pend(L(`chờ ${dm5(x.due)}`, `due ${dm5(x.due)}`))}</td>
       <td class="n num ${clsS(n)}">${n != null ? `<b>${pctS(n)}</b>` : pend(L('ghi sau phiên', 'after close'))}</td></tr>`; }).join('')}
@@ -1929,18 +1930,18 @@ function renderFolio2P() {
   const cta = `<a class="btn hot bigbtn js-zalo" href="${ZALO}" target="_blank" rel="noopener" data-pos="danh-muc-an" data-msg="${esc(msg)}">${nLock ? L('Nhắn An xem đủ các mã', 'Message An for every name') : L('Nhắn An', 'Message An')}</a>`;
   $('#folio').innerHTML = `${backBtn()}
     <section class="subhead"><div class="kicker">${L('Danh mục của An', "An's portfolio")}</div><h1>${L('Danh mục khuyến nghị', 'Recommended portfolio')}</h1>
-      <p class="lead">${L('Chỉ gồm mã đứng top 5 bộ lọc của An hai phiên liền, mỗi mã cùng một số tiền. Mã đang ở hạng 1 và 2 được gửi 1:1 qua Zalo, các mã còn lại công khai.', "Only names in the top 5 of An's filter two sessions running, the same amount in each. Names ranked 1 and 2 are shared 1:1 on Zalo; the rest are public.")}</p></section>
+      <p class="lead">${L('Chỉ gồm mã lọt top 5 bộ lọc của An hai lần trong 4 phiên, mỗi mã cùng một số tiền. Mã đang ở hạng 1 và 2 được gửi 1:1 qua Zalo, các mã còn lại công khai.', "Only names in the top 5 of An's filter twice within 4 sessions, the same amount in each. Names ranked 1 and 2 are shared 1:1 on Zalo; the rest are public.")}</p></section>
     <p class="fnote">⚠️ ${L('Danh sách do bộ lọc chọn tự động theo số liệu, chưa xét thanh khoản hay mức độ quen thuộc của doanh nghiệp. Vì vậy có thể có mã giao dịch ít hoặc ít người biết tới. Bạn cân nhắc kỹ, hoặc nhắn An trước khi xuống tiền.', 'The list is picked automatically from the numbers and does not check liquidity or how well known a company is. Some names may trade thinly or be little known. Weigh them carefully, or message An before you invest.')}</p>
-    <p class="fpick"><b>${F.pm ? L(`Lần xét gần nhất: ${esc(F.pm.at)} ngày ${esc(dmy(F.pm.d))}.`, `Last check: ${esc(F.pm.at)}, ${esc(dmy(F.pm.d))}.`) : L(`Danh mục bắt đầu từ ngày ${esc(dmy(F.since))}.`, `The list starts on ${esc(dmy(F.since))}.`)}</b>${today ? '' : ` <span>${L('Mã mới được cập nhật lúc 13:00 phiên tới.', 'New names are added at 13:00 next session.')}</span>`}</p>
-    ${F.rows.length ? `<section class="locks">${p2Rows(F)}</section>` : `<section class="locks"><div style="background:var(--card);border:var(--bd);padding:22px 16px"><b>${L('Chưa có mã nào đủ 2 phiên.', 'No name has made it two sessions running.')}</b><br><span class="small muted">${L('Có ngày danh mục trống. Khi có mã đủ điều kiện, mã sẽ hiện ở đây sau 13:00.', 'Some days the list is empty. A name that qualifies appears here after 13:00.')}</span></div></section>`}
+    <p class="fpick"><b>${F.pm && F.pm.d > P2_BACK ? L(`Lần xét gần nhất: ${esc(F.pm.at)} ngày ${esc(dmy(F.pm.d))}.`, `Last check: ${esc(F.pm.at)}, ${esc(dmy(F.pm.d))}.`) : L(`Danh mục bắt đầu từ ngày ${esc(dmy(F.since))}.`, `The list starts on ${esc(dmy(F.since))}.`)}</b>${today ? '' : ` <span>${L('Mã mới được cập nhật lúc 13:00 phiên tới.', 'New names are added at 13:00 next session.')}</span>`}</p>
+    ${F.rows.length ? `<section class="locks">${p2Rows(F)}</section>` : `<section class="locks"><div style="background:var(--card);border:var(--bd);padding:22px 16px"><b>${L('Chưa có mã nào lọt top 5 đủ 2 lần.', 'No name has made the top 5 twice yet.')}</b><br><span class="small muted">${L('Có ngày danh mục trống. Khi có mã đủ điều kiện, mã sẽ hiện ở đây sau 13:00.', 'Some days the list is empty. A name that qualifies appears here after 13:00.')}</span></div></section>`}
     <section class="ftoday"><div><b>${nLock ? L(`Muốn xem ${nLock} mã đang khoá?`, `Want the ${nLock} locked name${nLock > 1 ? 's' : ''}?`) : L('Cần hỏi về một mã cụ thể?', 'Have a ticker in mind?')}</b><span>${nLock ? L('An gửi riêng qua Zalo, kèm lý do từng mã.', 'An shares them 1:1 on Zalo, with the reasons.') : L('An trả lời riêng qua Zalo.', 'An replies 1:1 on Zalo.')}</span></div>${cta}</section>
     ${T.n ? `<p class="ftot">${L(`Từ ${esc(dmy(first))}: <b>${T.n}</b> mã đã về hàng, ${T.up} lãi, ${T.dn} lỗ. Lãi/lỗ ngày hàng về trung bình <b class="num ${clsS(T.avg)}">${pctS(T.avg)}</b> mỗi mã.`, `Since ${esc(dmy(first))}: <b>${T.n}</b> names settled, ${T.up} up, ${T.dn} down, average P/L on arrival <b class="num ${clsS(T.avg)}">${pctS(T.avg)}</b>.`)}</p>` : `<p class="ftot">${L('Chưa có mã nào về hàng.', 'No shares have arrived yet.')}</p>`}
     <div class="fhow"><b>${L('Kết quả được tính thế nào?', 'How results are counted')}</b><ul>
-      <li>${L('Chiều phiên 1 (sau 15:45) mã đứng trong top 5. Tới 13:00 phiên 2 vẫn còn trong top 5 thì vào danh mục.', 'A name is in the top 5 after the close of session 1. If it is still there at 13:00 in session 2, it is added.')}</li>
-      <li>${L('Giá mua là giá tại lúc xét, khoảng 13:00 phiên 2.', 'The buy price is the price at that check, around 13:00 in session 2.')}</li>
+      <li>${L('Lần 1: mã nằm trong top 5 lúc chốt chiều (sau 15:45). Lần 2: trong 3 phiên kế tiếp, mã có mặt trong top 5 lúc 13:00 thì vào danh mục. Hai lần liền nhau hay ngắt quãng đều tính.', 'First: the name is in the top 5 after the close. Second: it is in the top 5 at 13:00 in any of the next 3 sessions, and is added. Back-to-back or with gaps both count.')}</li>
+      <li>${L('Giá vào là giá lúc xuất hiện lần 2, khoảng 13:00 phiên đó, chốt một lần và không đổi. Mã rớt ra rồi quay lại trước khi hàng về thì giữ nguyên giá vào cũ.', 'The entry price is the price at the second appearance, around 13:00, fixed once. A name that drops out and returns before its shares arrive keeps its original entry price.')}</li>
       <li>${L('Sau 15:45 mã không còn trong top 5 thì rớt khỏi danh mục. Hàng về chiều T+2, nên rớt sớm hơn vẫn phải cầm tới ngày đó.', 'A name outside the top 5 after 15:45 is dropped. Shares arrive on the afternoon of T+2, so an earlier drop still means holding until then.')}</li>
       <li>${L('Mã nào đã vào danh mục đều nằm trong bảng, lãi hay lỗ cũng giữ lại.', 'Every name ever added stays in the table, gain or loss.')}</li>
-      <li>${L(`Danh mục tính lại từ ngày ${esc(dmy(F.since))}. Kết quả chạy thử theo cách chọn cũ không tính vào đây.`, `Counting restarted on ${esc(dmy(F.since))}. Trial results under the earlier method are not included.`)}</li></ul></div>
+      <li>${L('Luật này áp dụng từ 18/12/2026. Các lượt từ 14/12 tới 18/12 ghi “tính lại”: áp luật này lên danh sách đã lưu, dùng top 5 cuối ngày vì lúc đó chưa lưu top 5 lúc 13:00, nên không phải khuyến nghị đã đăng vào thời điểm đó.', 'This rule applies from 18/12/2026. Entries from 14/12 to 18/12 marked “recomputed” apply the rule to saved lists, using the end-of-day top 5 because the 13:00 top 5 was not stored; they were not published at the time.')}</li></ul></div>
     ${p2List(F)}
     <p class="small muted">${L('Kết quả đã qua không bảo đảm kết quả sau này.', 'Past results do not guarantee future ones.')}</p>
 `;
