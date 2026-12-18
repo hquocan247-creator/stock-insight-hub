@@ -8,7 +8,7 @@
         "vi": "Trader",
         "en": "Trader",
         "deposited": 100000000,
-        "value": 99806595,
+        "value": 99416595,
         "open": 3,
         "ruleVi": "Cắt lỗ khi giảm 7% so với giá vốn, mỗi lệnh giữ tối đa 10 phiên.",
         "ruleEn": "Cuts a position at −7% from cost; each trade is held for at most 10 sessions."
@@ -18,7 +18,7 @@
         "vi": "Dân văn phòng",
         "en": "Office worker",
         "deposited": 15000000,
-        "value": 14979435,
+        "value": 14949435,
         "open": 2,
         "ruleVi": "Bắt đầu từ 0 đồng, nạp lương vào ngày 5 mỗi tháng.",
         "ruleEn": "Starts from zero and adds salary on the 5th of each month."
@@ -28,13 +28,13 @@
         "vi": "Dài hạn",
         "en": "Long-term",
         "deposited": 100000000,
-        "value": 100735510,
+        "value": 100655510,
         "open": 3,
         "ruleVi": "Tích lũy dần doanh nghiệp tốt và nắm giữ dài.",
         "ruleEn": "Accumulates solid companies slowly and holds them."
       }
     ],
-    "updatedAt": "2026-12-18T09:03:22+07:00",
+    "updatedAt": "2026-12-18T10:17:01+07:00",
     "hist": [
       {
         "d": "2026-12-07",
@@ -74,9 +74,9 @@
       },
       {
         "d": "2026-12-18",
-        "trader": -0.19,
-        "office": -0.14,
-        "long": 0.74
+        "trader": -0.58,
+        "office": -0.34,
+        "long": 0.66
       }
     ]
   }
