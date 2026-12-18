@@ -1833,7 +1833,7 @@ function t2buy(x, F) {
     + (x.due > F.updated ? L(` · hàng về chiều ${dm5(x.due)}`, ` · shares arrive ${dm5(x.due)} pm`) : '');
 }
 function t2cell(x, F) {
-  if (x.vao == null && x.pl == null) return `<span class="fx small" style="color:var(--tx3)">${L('chờ mua', 'to buy')}</span>`;
+  if (x.vao == null && x.pl == null) return `<span class="fx small" style="color:var(--tx3)">${LIVE && LIVE.date === x.buy ? L('ghi sau phiên', 'after close') : L('chờ mua', 'to buy')}</span>`;
   const pl = t2pl(x, F); return `<span class="fx num ${clsS(pl)}">${pctS(pl)}</span>`;
 }
 function t2Rows(F) {
@@ -1858,7 +1858,7 @@ function t2List(F) {
       <td class="n num">${dm5(x.d)}<span class="small muted hd">${x.vao != null ? L(`mua ${nf(x.vao, 2)}`, `in ${nf(x.vao, 2)}`) : x.lock && x.buy <= F.updated ? L(`mua ${dm5(x.buy)}`, `in ${dm5(x.buy)}`) : L(`mua mở cửa ${dm5(x.buy)}`, `buy at ${dm5(x.buy)} open`)}</span></td>
       <td class="n num ${clsS(x.ve)}">${x.ve != null ? `<b>${pctS(x.ve)}</b><span class="small muted hd">${dm5(x.due)}</span>` : pend(L(`về chiều ${dm5(x.due)}`, `arrive ${dm5(x.due)}`))}</td>
       <td class="n num">${x.out ? dm5(x.out) : pend(L('còn trong danh mục', 'still listed'))}</td>
-      <td class="n num ${clsS(n)}">${n != null ? pctS(n) : pend(L('chờ mua', 'to buy'))}</td></tr>`; }).join('')}
+      <td class="n num ${clsS(n)}">${n != null ? pctS(n) : pend(LIVE && LIVE.date === x.buy ? L('ghi sau phiên', 'after close') : L('chờ mua', 'to buy'))}</td></tr>`; }).join('')}
     </tbody></table></div>
     <p class="small muted">${L(`Lãi/lỗ tính từ giá mua (giá mở cửa phiên sau ngày vào danh mục). “Ngày hàng về”: theo giá đóng cửa chiều hôm hàng về, sớm nhất bán được. “Tới hôm nay”: theo giá phiên gần nhất, cho người vẫn còn cầm. Chưa trừ phí, thuế.`, `P/L from the buy price (next open after the list date). “When shares arrive”: that afternoon's close, the earliest you can sell. “To date”: latest price, for those still holding. Before fees and taxes.`)}</p></section>`;
 }
