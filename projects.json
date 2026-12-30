@@ -18,7 +18,7 @@
         "vi": "Dân văn phòng",
         "en": "Office worker",
         "deposited": 15000000,
-        "value": 14639435,
+        "value": 14649435,
         "open": 2,
         "ruleVi": "Bắt đầu từ 0 đồng, nạp lương vào ngày 5 mỗi tháng.",
         "ruleEn": "Starts from zero and adds salary on the 5th of each month."
@@ -28,13 +28,13 @@
         "vi": "Dài hạn",
         "en": "Long-term",
         "deposited": 100000000,
-        "value": 97270795,
+        "value": 97210795,
         "open": 3,
         "ruleVi": "Tích lũy dần doanh nghiệp tốt và nắm giữ dài.",
         "ruleEn": "Accumulates solid companies slowly and holds them."
       }
     ],
-    "updatedAt": "2026-12-30T11:06:14+07:00",
+    "updatedAt": "2026-12-30T11:12:41+07:00",
     "hist": [
       {
         "d": "2026-12-07",
@@ -123,8 +123,8 @@
       {
         "d": "2026-12-30",
         "trader": -2.96,
-        "office": -2.4,
-        "long": -2.73
+        "office": -2.34,
+        "long": -2.79
       }
     ]
   }
