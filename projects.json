@@ -1,6 +1,6 @@
 {
   "race": {
-    "asOf": "2027-01-01",
+    "asOf": "2026-12-31",
     "tet": "2027-02-06",
     "books": [
       {
@@ -34,7 +34,7 @@
         "ruleEn": "Accumulates solid companies slowly and holds them."
       }
     ],
-    "updatedAt": "2027-01-01T14:12:54+07:00",
+    "updatedAt": "2027-01-02T17:06:10+07:00",
     "hist": [
       {
         "d": "2026-12-07",
